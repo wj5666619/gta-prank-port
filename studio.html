@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prank Port Studio · 配置编辑器</title>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/studio.css">
+<script src="config.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="mark">P</span>
+    <div>
+      <b>Prank Port Studio</b>
+      <i>改文案、换素材、调时长，导出 config.js</i>
+    </div>
+  </div>
+  <div class="actions">
+    <button type="button" id="btn-preview" class="primary">预览</button>
+    <button type="button" id="btn-export">下载 config.js</button>
+    <label class="btn-file">导入<input type="file" id="file-import" accept=".js,.json,.txt"></label>
+    <button type="button" id="btn-clear" class="ghost">清除预览</button>
+  </div>
+</header>
+
+<div class="hint" id="hint">
+  编辑会自动保存为<b>本机预览配置</b>（只存在你当前浏览器里）。点“预览”打开首页看效果；点“下载 config.js”拿到可以提交到仓库的文件。
+</div>
+
+<main class="wrap">
+  <div class="col-main">
+
+    <section class="panel">
+      <h2>品牌与文案</h2>
+      <div class="fields">
+        <label class="field"><span>浏览器标题</span><input data-path="brand.title"></label>
+        <label class="field small"><span>Logo 上行</span><input data-path="brand.line1"></label>
+        <label class="field small"><span>Logo 下行</span><input data-path="brand.line2"></label>
+        <label class="field"><span>启动条左侧文案</span><input data-path="brand.portNote"></label>
+        <label class="field"><span>PLAY 按钮文案</span><input data-path="brand.playLabel"></label>
+        <label class="field"><span>右下角署名小字</span><input data-path="brand.affiliation"></label>
+        <label class="field"><span>页脚 handle 文案</span><input data-path="brand.followLabel"></label>
+        <label class="field"><span>页脚 handle 链接</span><input data-path="brand.followUrl"></label>
+        <label class="field"><span>页脚计数标签</span><input data-path="brand.countLabel"></label>
+        <label class="field small"><span>计数起始值</span><input data-path="brand.countStart" data-kind="number" type="number"></label>
+        <label class="field small"><span>在线人数</span><input data-path="brand.onlineStart" data-kind="number" type="number"></label>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>加载页 <em>复刻段</em></h2>
+      <p class="note">多张插画轮播，模拟参考站的多场景 loading 画面。建议 16:9、2000px 宽以内。</p>
+      <div class="list" id="list-art"></div>
+      <button type="button" class="add" data-add="art">+ 添加一张插画</button>
+      <div class="fields">
+        <label class="field small"><span>进度时长（秒）</span><input data-path="loading.duration" data-kind="number" type="number" step="0.5"></label>
+        <label class="field small"><span>可提前开始（%）</span><input data-path="loading.readyAt" data-kind="number" type="number"></label>
+        <label class="field small"><span>裁切焦点</span><input data-path="loading.focus"></label>
+        <label class="field wide"><span>假加载阶段文案（每行一条）</span><textarea data-path="loading.stages" data-kind="lines" rows="8"></textarea></label>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>封面 <em>复刻段</em></h2>
+      <div class="list" id="list-cover"></div>
+    </section>
+
+    <section class="panel">
+      <h2>过场字卡 <em>复刻段</em></h2>
+      <p class="note">黑底字卡，按顺序播放。标题里可用 <code>{brand}</code> 占位。</p>
+      <div class="list" id="list-cinema"></div>
+      <button type="button" class="add" data-add="cinema">+ 添加一张字卡</button>
+    </section>
+
+    <section class="panel">
+      <h2>整蛊内容 <em>自定义段</em></h2>
+      <p class="note">这里才是“整蛊”的核心：图片、视频、音频、网页、文字卡随便混排，按秒数推进。</p>
+      <div class="fields">
+        <label class="field wide"><span>背景音乐地址</span><input data-path="prank.bgm"></label>
+        <label class="field small"><span>音量（0–1）</span><input data-path="prank.bgmVolume" data-kind="number" type="number" step="0.1" min="0" max="1"></label>
+      </div>
+      <div class="list" id="list-items"></div>
+      <button type="button" class="add" data-add="items">+ 添加一段内容</button>
+    </section>
+
+    <section class="panel">
+      <h2>结尾 <em>自定义段</em></h2>
+      <div class="fields">
+        <label class="field"><span>大字标题</span><input data-path="ending.title"></label>
+        <label class="field"><span>副标题</span><input data-path="ending.subtitle"></label>
+        <label class="field small"><span>重播按钮</span><input data-path="ending.replayLabel"></label>
+        <label class="field small"><span>分享按钮</span><input data-path="ending.shareLabel"></label>
+        <label class="field wide"><span>底部小字</span><input data-path="ending.note"></label>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>音效 <em>全流程</em></h2>
+      <p class="note">默认全部由浏览器实时合成（WebAudio），仓库里没有一个音频文件，也没有第三方素材授权问题。想换成自己的音效：放进 <code>assets/media/</code>，在下方对应那一条填地址即可同名覆盖。</p>
+      <div class="fields">
+        <label class="check"><input type="checkbox" data-path="sound.enabled" data-kind="bool"><span>启用音效</span></label>
+        <label class="field"><span>总音量（0–1）</span><input type="number" data-path="sound.master" data-kind="number" min="0" max="1" step="0.05"></label>
+        <label class="field"><span>界面音效</span><input type="number" data-path="sound.ui" data-kind="number" min="0" max="1" step="0.05"></label>
+        <label class="field"><span>环境底音</span><input type="number" data-path="sound.beds" data-kind="number" min="0" max="1" step="0.05"></label>
+        <label class="field"><span>加载页底音</span>
+          <select data-path="sound.loadingBed">
+            <option value="boot">boot · 低频轰鸣</option>
+            <option value="none">关闭</option>
+          </select>
+        </label>
+        <label class="field"><span>封面 / 过场底音</span>
+          <select data-path="sound.menuBed">
+            <option value="pad">pad · 菜单氛围</option>
+            <option value="none">关闭</option>
+          </select>
+        </label>
+      </div>
+      <div class="list" id="list-cues" style="margin-top:12px"></div>
+      <button type="button" class="add" id="cue-all">依次试听全部</button>
+    </section>
+
+    <section class="panel">
+      <h2>其他</h2>
+      <div class="fields">
+        <label class="field wide"><span>分享链接（留空用当前地址）</span><input data-path="options.shareUrl"></label>
+        <label class="check"><input type="checkbox" data-path="options.muted" data-kind="bool"><span>默认静音</span></label>
+        <label class="check"><input type="checkbox" data-path="options.letterbox" data-kind="bool"><span>20:9 画框留白</span></label>
+        <label class="check"><input type="checkbox" data-path="options.showVisitorCount" data-kind="bool"><span>显示假访客数</span></label>
+      </div>
+    </section>
+
+  </div>
+
+  <aside class="col-side">
+    <div class="card">
+      <h3>当前状态</h3>
+      <div class="cover-thumb" id="cover-thumb"></div>
+      <dl class="summary" id="summary"></dl>
+    </div>
+    <div class="card tips">
+      <h3>素材放哪</h3>
+      <p>把文件丢进 <code>assets/media/</code>，地址写 <code>assets/media/你的文件.mp4</code> 即可。也支持直接填外链 <code>https://…</code>。</p>
+      <p>小图可以直接用“本地”按钮内嵌，但会让 <code>config.js</code> 变大，不推荐放大视频。</p>
+      <p>视频建议 H.264 MP4、1080p 以内；第一次播放需要用户点击（已由 PLAY 按钮解决）。</p>
+      <p>音效默认是实时合成的，不用准备任何文件；要换成自己的 WAV，填 <code>sound.files</code> 里的同名地址即可。</p>
+    </div>
+    <div class="card tips">
+      <h3>合规提醒</h3>
+      <p>这是一个整蛊模板：别用别人的商标、角色、影视素材做门面，整蛊内容也要避免违法、恐吓和骚扰。页面上保留了“这是整蛊”的退出与免责入口。</p>
+    </div>
+  </aside>
+</main>
+
+<input type="file" id="file-pick" accept="image/*,video/*,audio/*" hidden>
+<div class="toast" id="toast" hidden></div>
+
+<script src="assets/js/sfx.js" defer></script>
+<script src="assets/js/studio.js" defer></script>
+</body>
+</html>

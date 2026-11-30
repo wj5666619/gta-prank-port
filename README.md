@@ -1,3 +1,316 @@
-# prank-port
+# Prank Port · 假 3A 启动器整蛊模板
 
-init
+一个纯静态、零依赖的整蛊网站模板：**前段（加载页 / 封面 / 片头 / 七步首次设置页）直接使用参考站同一批视频与图片素材、并按量出的数值复刻版式；尾段（整蛊内容）完全由你的图片、视频、音频和文字卡驱动。** 全流程带一套 WebAudio 实时合成的音效层，仓库里没有任何音频文件。
+
+> **复刻边界**：加载页视频、左上角字标、封面 key art、封面动态标题、PLAY 后的片头，全部指向参考站 `grandtheftgta.com` 自己的素材地址（`config.js → media`），仓库只存外链、不下载、不转存、不打包；网络不通时自动回落到 `assets/img` 里的自制插画，不会黑屏。版式、字号、间距、动画节奏按页面量出的数值还原。整蛊段和结局不抄内容，只借用同样的排版语言——图片、视频、音频、字卡都是你自己的。
+>
+> 片头按参考站节奏只走前 39 秒（37s 切 PRESENTS 字幕场、39s 收片），不会播完那段 4 分钟的主档。
+>
+> 片头之前插了一段**七步首次设置页**（navigation / type / subtitles / brightness / finish / legal / terms），文案、结构、键盘提示与参考站一致；选项结果只记在本地（`localStorage`），不改任何画面参数——它只是整蛊的一部分。不想要这段，地址加 `?nosetup=1` 即可跳过。
+
+默认的尾段就是 Rickroll：`assets/media/rickroll.mp4` + 一张 `RICKROLLED` 字卡。这个视频/音乐是**作者自己的二创片段**，版权归作者，仓库里不带、需要你放入自己的素材（见 [`assets/media/README.md`](assets/media/README.md)）；没放时会自动退化成文字卡，不会黑屏。
+
+浏览器打开就是这张脸 —— 加载视频 + 左上角字标 + 假加载阶段 + 6px 进度条 + `READY TO START`：
+
+![加载页](docs/shot-loading.jpg)
+
+加载完给你一张封面，中间一个 `PLAY`，两边写着"反向工程的浏览器移植版"和"与 Rockstar 无关"：
+
+![封面](docs/shot-cover.jpg)
+
+按下 PLAY 先播参考站同一段片头视频（studio → opening），页脚的 Share on X、FOLLOW 和假访客数同时亮起：
+
+![片头](docs/shot-cinema.jpg)
+
+studio 播完会弹出复刻的七步设置页——选完才真正开片：
+
+![设置页](docs/shot-menu.jpg)
+
+
+然后 —— 到你自己的整蛊内容：
+
+![整蛊内容](docs/shot-prank.jpg)
+
+最后落到可换标题的结局页：
+
+![结局](docs/shot-ending.jpg)
+
+想改什么，用 `studio.html` 图形化编辑，改完导出 `config.js`：
+
+![Studio](docs/shot-studio.jpg)
+
+音效不用准备任何素材，默认就是实时合成的；`studio.html` 里可以逐条试听、调音量、换成自己的 WAV：
+
+![音效面板](docs/shot-sound.jpg)
+
+---
+
+## 快速开始
+
+```bash
+# 方式一：直接双击 index.html（字体已内嵌，file:// 下也能正常显示）
+# 方式二：本地静态服务器（推荐，预览/分享更接近线上）
+python -m http.server 8080
+# 然后打开 http://localhost:8080
+```
+
+改内容有三种方式，从轻到重：
+
+1. 直接编辑根目录 `config.js`，刷新页面。
+2. 打开 `studio.html`，可视化改文案/素材/时长，点「预览」看效果，点「下载 config.js」导出文件替换。
+3. 把图片视频丢进 `assets/media/`，在配置里写相对路径。
+
+---
+
+## 目录结构
+
+```
+prank-port/
+├── index.html              # 启动流程（加载 → 封面 → 过场 → 整蛊 → 结局）
+├── studio.html             # 配置编辑器
+├── config.js               # 唯一配置入口
+├── assets/
+│   ├── css/
+│   │   ├── app.css         # 复刻外壳 + 整蛊舞台 + 结局
+│   │   ├── setup.css       # 七步首次设置页（#menu）
+│   │   ├── fonts.css       # Barlow Condensed / Kumbh Sans（base64 内嵌）
+│   │   └── studio.css
+│   ├── js/
+│   │   ├── launch.js       # 流程状态机
+│   │   ├── setup.js        # 设置页（7 步、键盘/鼠标、localStorage）
+│   │   ├── sfx.js          # 音效层（WebAudio 实时合成，无音频文件）
+│   │   └── studio.js       # 编辑器逻辑
+│   ├── fonts/              # 字体源文件（保留，方便替换）
+│   ├── img/                # 自制插画：封面 + 3 张加载图 + favicon
+│   └── media/              # 放你的整蛊素材（见 README）
+├── docs/                   # README 截图
+└── .github/workflows/pages.yml
+```
+
+---
+
+## 配置速查
+
+### `brand` 文案与署名
+
+| 字段 | 作用 | 默认 |
+| --- | --- | --- |
+| `title` | 浏览器标题 | `Prank Port` |
+| `line1 / line2` | 左上角字标两行 | `Prank` / `PORT` |
+| `portNote` | 启动条左侧小字 | `Reverse-engineered browser port` |
+| `playLabel` | 封面主按钮 | `PLAY PRANK` |
+| `affiliation` | 右下角免责小字 | `Unaffiliated with Rockstar Games` |
+| `followLabel / followUrl` | 页脚 handle 文案与链接 | 自行替换 |
+| `countLabel` | 假访客计数标签 | `PRANK'S COUNT` |
+
+### `media` 前段真实素材（外链）
+
+复刻段用到的视频/图片都在这里，默认指向参考站 CDN，**仓库不存文件**：
+
+| 字段 | 用途 |
+| --- | --- |
+| `base` | 视频 CDN 根地址 |
+| `loading` | 加载页全屏视频（默认 1080 档 ~50MB，流式播放） |
+| `title` | 封面上的动态标题层 |
+| `film.studio` | PLAY 之后第一段（约 15s） |
+| `film.opening` | 片头主档（只取前 `openingStop` 秒） |
+| `openingStop` | 收片时间点，默认 39（对齐参考站 37s 切场、39s 收片） |
+| `poster` / `logo` / `cover` | 加载页海报、左上角字标、封面 key art |
+| `localPoster` / `localCover` | 断网兜底图 |
+
+想完全自托管/离线，把对应 mp4/webp 下载到 `assets/media/site/`，再把这里改成相对路径即可（注意体积与素材授权）。
+
+### `setup` 首次设置页
+
+| 字段 | 说明 | 默认 |
+| --- | --- | --- |
+| `enabled` | 是否在 studio 播完后弹出七步设置页 | `true` |
+| `remember` | 把选项结果存进 `localStorage`（键 `prankPort:setup`） | `true` |
+
+七步依次是 `navigation / type / subtitles / brightness / finish / legal / terms`，全部支持方向键、`Enter`、`Esc`；亮度页 `R` 恢复默认 15，legal 的 Photosensitivity 一行有 5 秒倒计时才能继续。这些选项目前**只记录、不改画面**——保留它的意义是整蛊链路和参考站一致。
+
+### `loading` 加载页
+
+| 字段 | 说明 |
+| --- | --- |
+| `art[]` | 断网兜底用的加载插画，自动轮播 + 缓慢推近（16:9，≤2000px 宽） |
+| `focus` | 裁切焦点，默认 `65%`；`media.loading` 生效时改由视频按 12s 换焦点 |
+| `duration` | 进度跑满所需秒数，默认 16 |
+| `readyAt` | 到多少 % 就允许提前 `Start`，默认 36（复刻参考站行为） |
+| `stages[]` | 左下角假加载阶段文案，循环播放 |
+
+### `cinema` 过场字卡
+
+只在前段视频加载失败时作为降级使用：`{ type:'text', title, subtitle, duration }` 数组，`title` 里可用 `{brand}` 占位。
+
+### `prank` 整蛊内容
+
+```js
+prank: {
+  bgm: 'assets/media/bgm.mp3',   // 可留空
+  bgmVolume: 0.8,
+  items: [
+    { type: 'text',  title: 'GOTCHA', body: '……', duration: 3 },
+    { type: 'image', src: 'assets/media/cat.jpg', caption: '字幕', duration: 4 },
+    { type: 'video', src: 'assets/media/rickroll.mp4', loop: false }, // 不写 duration = 等播完
+    { type: 'audio', src: 'assets/media/laugh.mp3', title: '听', duration: 5 },
+    { type: 'embed', src: 'https://…' },
+  ],
+}
+```
+
+| 字段 | 适用 | 说明 |
+| --- | --- | --- |
+| `type` | 全部 | `text` / `image` / `video` / `audio` / `embed` |
+| `src` | 除 text | 相对路径或 `https://` 外链 |
+| `title / body` | text、audio | 大字标题与说明 |
+| `caption` | image、video | 左下角字幕 |
+| `duration` | 全部 | 停留秒数；视频留空则播完自动前进 |
+| `loop` | video、audio | 循环播放 |
+| `keepMuted` | video | 强制静音（避免浏览器拦截） |
+| `fallbackTitle / fallbackBody` | image、video | 素材 404 或解码失败时显示的文字卡，避免黑屏 |
+
+出厂默认只放两段：`assets/media/rickroll.mp4`（等播完自动前进）+ 一张 `RICKROLLED` 字卡。视频文件不在仓库里，**由你自己放入**；没放的时候会显示 `fallbackTitle / fallbackBody` 的那张卡，不会出现黑屏或白屏。
+
+### `ending` 结局与 `options`
+
+`ending.title` 默认 `WASTED`，可改成 `PRANKED` / `GG` 等；`options` 控制默认静音、20:9 画框留白、假访客数显示、分享链接。
+
+### `sound` 音效
+
+全流程声音由 `assets/js/sfx.js` 用 WebAudio 实时合成，仓库里没有一个音频文件，所以不牵扯任何素材授权；想换成自己的声音，填 `sound.files` 的同名地址即可覆盖。
+
+| 字段 | 说明 | 默认 |
+| --- | --- | --- |
+| `enabled` | 总开关 | `true` |
+| `master` | 总音量 0–1 | `0.85` |
+| `ui` | 界面音效音量 | `0.7` |
+| `beds` | 环境底音音量 | `0.55` |
+| `loadingBed` | 加载页底音：`boot` / `none` | `boot` |
+| `menuBed` | 封面与过场底音：`pad` / `none` | `pad` |
+| `files` | cue → 音频地址，覆盖合成音 | 空 |
+| `volumes` | 例 `{ confirm: 0.8 }`，单条音量 | 空 |
+
+触发点（cue 命名与参考站的 UI 音一一对应）：
+
+| cue | 什么时候响 |
+| --- | --- |
+| `ready` | 进度到 `readyAt`，`READY TO START` 亮起 |
+| `confirm` | 点 START / PLAY / 页脚链接 |
+| `whoosh` | 加载→封面、PLAY→过场、过场→整蛊 |
+| `sting` / `glitch` | 第一张字卡、第一段整蛊内容 |
+| `tab` | 字卡切换、文字卡与网页段 |
+| `option` / `adjust` | 图片与视频段 / 音频段与全屏 |
+| `down` | Esc 跳过当前段 |
+| `impact` | 落到 WASTED |
+| `up` | 悬停按钮、页脚链接 |
+| `tick` | 预留节拍音，默认不触发 |
+
+换成自己的音效：
+
+```js
+sound: {
+  enabled: true,
+  files: {
+    confirm: 'assets/media/ui/confirm.wav',
+    impact: 'assets/media/ui/boom.wav',
+  },
+  volumes: { confirm: 0.8 },
+}
+```
+
+- 文件放 `assets/media/ui/`，按 cue 同名对应；没填的回落到合成音。
+- 建议 44.1kHz 单声道 WAV、单条 ≤ 200KB；`file://` 下浏览器会拦本地 `fetch`，试听请走本地服务器或线上环境。
+- **浏览器要求先有用户手势才能出声**：第一次点击/按键解锁音频后，加载页低频轰鸣才开始。页面上刻意不放任何额外控件——前段要和参考站一模一样，所以没有喇叭按钮；不想听就按 `M`（整蛊段右上角另有静音键）。
+- 静音状态记在 `localStorage`（`prankPort:muted`），重播、刷新都保持；`options.muted` 只管默认值。
+- 整蛊段的 `prank.bgm` 或视频/音频一开始播，底音会自动 duck 压低，避免两层声音打架。
+
+---
+
+## 复刻对照
+
+外壳的每一个关键数值都是按参考站点量出来的，方便你继续微调：
+
+| 元素 | 取值 |
+| --- | --- |
+| 画框比例 | `width: min(100%, 100dvh*20/9)` / `height: min(100%, 100vw*2/3)` |
+| 加载底色 | `#29273c`，页面底色 `#15101c`，画框底色 `#211f2a` |
+| 进度条 | 底部齐平，高 6px，`#ffffff30` 槽 + 白色 `scaleX` |
+| `READY TO START` | `left: 36%`，贴在进度条上方，`column-reverse` 小三角 |
+| 启动条 | `linear-gradient(to top, #120a19c7, transparent 165px)`，基线 43px |
+| PLAY 按钮 | 水平中心 `47.6%`，`font: 500 28px/1`，`padding 14px 24px`，`gap 15px`，`2px #fff8` 边框 |
+| 页脚快捷键 | `Share on X` 后跟 `X` 键帽、`FOLLOW` 后跟 `A` 键帽（`31×28`、2px 黑边），`X` / `A` 直接触发 |
+| 全屏键 | 按参考站的做法只在 `pointer: coarse` 显示，右上 44px |
+| 左上字标 | 参考站原图 `download-logo.png`（`clamp(86px,12vw,210px)`，`translate(-.586%,-12.4%)`，无旋转） |
+| 加载页视频 | `object-fit: cover`、`object-position: var(--focus) 5%`，`--focus` 按 12s 在 65/59/45/41/65% 循环 |
+| 封面 | `cover.webp` 垫底 + `title.mp4` 叠放（4.06s，播完隐藏），DOM 顺序决定层级 |
+| 片头 | `studio.mp4`（15.17s）→ `opening.mp4` 0→39s（37s 切 PRESENTS、39s 收片） |
+| 设置页 | 1920×1080 画布按画框宽度等比缩放居中；标题 `top: 444px`、`font: 500 68px/80px`，choices `top: 539px`、`612×72`，箭头 34px 圆、`#302035e6`，dots `top: 606px`，minimap `left: 30px; bottom: 75px; 344×202`，动作条 `right: 38px; bottom: 23px` |
+| 字体 | Barlow Condensed 500（`size-adjust: 115.7%`）+ Kumbh Sans 可变字重 |
+| 描边质感 | 关键小字统一 `-webkit-text-stroke: .12em #000` |
+| 页脚 | 左侧假访客数 `-webkit-text-stroke: .13em #000`，右侧 Share on X / FOLLOW |
+
+---
+
+## 与参考站的已知差异
+
+为了不把整蛊项目变成"另一个网站的原样拷贝"，下面几处是有意简化的，其余画面与节奏对齐：
+
+| 位置 | 参考站 | 本项目 |
+| --- | --- | --- |
+| 设置页背景 | `scenery.css` 95KB 纯 CSS 画的室外插画（pool / boulevard / waterway） | 同色系渐变 + 柔光占位，控件位置与数值对齐 |
+| 片头长度 | 完整 4 分钟主档 | 只播 0–39s（37s 切 PRESENTS、39s 收片），避免几百 MB 空转 |
+| `wasted` 收尾 | 独立的 `wasted.mp4` | 自绘的 `WASTED` 结局页，带重播/分享/自定义出口 |
+| 整蛊内容 | 站点自带 | 完全由你的 `prank.items` 决定（默认 Rickroll 位） |
+| 设置项生效 | 真的改按键、字幕、亮度 | 只记录选项，不改画面（这是整蛊模板，不是游戏） |
+
+---
+
+## 部署到 GitHub Pages
+
+1. 新建仓库，把整个目录推到 `main`。
+2. 仓库 **Settings → Pages → Build and deployment → Deploy from a branch → `main` / `/`**。
+3. 等一分钟，`https://<用户名>.github.io/<仓库名>/` 就是你的整蛊站。
+
+仓库里同时带了 `.github/workflows/pages.yml`，如果你更习惯 Actions 部署，把 Pages 的来源改成 **GitHub Actions** 即可。
+
+> 建议同时把仓库根目录的 `docs/shot-cover.jpg` 换成你自己的封面图，`index.html` 的 `og:image` 指向 `assets/img/cover.jpg`，分享到社交平台时就带预览卡了。
+
+---
+
+## 移动端与体验细节
+
+- 竖屏手机会弹「Rotate to landscape」提示页，转横屏自动消失。
+- 小屏把 `PLAY` 按钮居中，整块封面也可点击（避免按钮太小）。
+- `Esc` 跳过当前一段内容，`M` 静音；整蛊段右上角有静音 / SKIP；全屏键按参考站的做法只在触屏设备出现（左上角 44px）。
+- 设置页只在首次出现，结果记在 `localStorage`；想跳过整段设置直接在地址后加 `?nosetup=1`，其余流程不变。
+- 页脚两个快捷键跟参考站一致：`X` 打开分享，`A` 打开关注。
+- 尊重 `prefers-reduced-motion`：关闭推近、脉冲与动画。
+- 尊重浏览器的自动播放策略，不抢着出声：点一下才开启音效，页面不会因为静默自动播放被拦。
+- 字体走 Base64 内嵌，浏览器拦截 CDN / `file://` 打开时也不会掉字；页面底部有字体加载失败提示兜底。
+
+---
+
+## 合规与边界
+
+这个仓库只提供**外壳和机制**，不含任何第三方商标、角色或影视素材文件：
+
+- 前段（加载视频、字标、封面 key art、片头）默认以**外链**的方式引用参考站自己的 CDN 资源，仓库里只有 URL、没有文件；这些素材的版权属于原站，本项目不主张任何权利，也不做转存分发。若你不希望指向他人服务器，把 `config.js → media` 换成你自己的素材或留空（会自动退回 `assets/img` 自制插画）。
+- `assets/img/` 下的封面与加载插画都是为本项目生成的原创插画，可以自由替换成你自己的图。
+- `assets/media/rickroll.mp4` / `rickroll.mp3` 只是留给你的空位：你自己剪的视频、音乐放进去即可生效，版权仍归你，本模板不对其主张任何权利。
+- 默认文案保留了 `Unaffiliated with Rockstar Games` 之类的免责句和「MAKE YOUR OWN」出口，请按你的实际用途调整，别把它说成官方产品。
+- 整蛊内容请避开恐吓、诈骗、骚扰、违法与未成年人不宜内容；不要用他人的真实照片/隐私信息做梗。
+- 字体 Barlow Condensed、Kumbh Sans 来自 Google Fonts，遵循 SIL Open Font License 1.1。
+
+---
+
+## Roadmap
+
+- [ ] 手柄（Gamepad API）与键盘绑定设置页
+- [ ] 视频封面（`cover.art` 支持 mp4）
+- [ ] 多语言文案包
+- [ ] 一键生成分享卡（canvas）
+
+## License
+
+代码以 MIT 协议开源（见 `LICENSE`）。插画与文案可自由替换；如二次分发，请保留免责说明。

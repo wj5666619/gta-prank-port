@@ -1,0 +1,153 @@
+/* ============================================================
+   Prank Port · 唯一配置入口
+   ------------------------------------------------------------
+   整个demo只读这一个文件：改这里，刷新页面即可生效。
+   也可以用 studio.html 可视化编辑后导出本文件。
+   所有媒体路径都支持「相对路径」或「https 外链」。
+   ============================================================ */
+
+window.PRANK_CONFIG = {
+  /* ---------- 品牌 / 文案 ---------- */
+  brand: {
+    title: 'Prank Port',            // 浏览器标题
+    line1: 'Prank',                 // 左上角 logo 第一行
+    line2: 'PORT',                  // 左上角 logo 第二行（大字）
+    portNote: 'Reverse-engineered browser port',
+    affiliation: 'Unaffiliated with Rockstar Games',
+    playLabel: 'PLAY PRANK',
+    followLabel: 'FOLLOW @YOURNAME',
+    followUrl: 'https://x.com/yourname',
+    countLabel: "PRANK'S COUNT",
+    countStart: 1284000,            // 访客数起始值（会缓慢自增）
+    onlineStart: 42,
+  },
+
+  /* ---------- 参考站素材（前段 1:1 用，外链引用、不入库） ---------- */
+  // 这些视频/图片属于参考站 grandtheftgta.com，仓库里只存外链地址：
+  // 不下载、不打包、不转存，失效时自动回落到本地自制素材。
+  media: {
+    base: 'https://media.grandtheftgta.com',
+    loading: '/video/f3fc1c95fa3ee381/downloading.mp4',      // 加载页全屏视频（1080）
+    title: '/video/d5d0fc2ec4a5fd7e/title.mp4',               // 封面上的动态标题层
+    film: {
+      studio: '/video/4966028110444ecd/studio.mp4',           // PLAY 之后的第一段
+      opening: '/video/460f0469cc6221c3/opening.mp4',          // 片头 + PRESENTS
+    },
+    openingStop: 39,                                          // 参考站在 37s 切 PRESENTS、39s 收片，这里同步收尾
+    poster: 'https://grandtheftgta.com/assets/downloading-still.webp',
+    logo: 'https://grandtheftgta.com/assets/download-logo.png',
+    cover: 'https://grandtheftgta.com/assets/cover.webp',
+    localPoster: 'assets/img/loading-1.jpg',                  // 断网时的加载页兜底
+    localCover: 'assets/img/cover.jpg',                       // 断网时的封面兜底
+  },
+
+  /* ---------- PLAY 之后的首次设置（复刻段） ---------- */
+  setup: {
+    enabled: true,     // 关掉就直接从 studio 进片头
+    remember: true,    // 把导航/字号/字幕/亮度记到 localStorage
+  },
+
+  /* ---------- 加载页（复刻段） ---------- */
+  loading: {
+    // 加载插画：多张轮播，模拟参考站的多场景 loading 视频（断网/降级时使用）
+    art: [
+      'assets/img/loading-1.jpg',
+      'assets/img/loading-2.jpg',
+      'assets/img/loading-3.jpg',
+    ],
+    focus: '65%',        // 插画裁切焦点（水平）
+    duration: 16,        // 无 milestones 时：进度从 0 跑到 100% 的秒数
+    // 参考站真实的下载节奏：[秒, 完成百分比]，带停顿与回冲，整段约 60s
+    milestones: [
+      [0, 0], [3.4, 1], [7, 3], [10.5, 6], [13.3, 12], [15.8, 13],
+      [19, 18], [22.3, 26], [24.8, 27], [29, 36], [32, 45], [34.6, 46],
+      [39, 59], [42, 69], [44.4, 70], [49.2, 81], [52.1, 90], [55, 94],
+      [57.3, 95], [59.1, 99], [60, 100],
+    ],
+    readyAt: 36,         // 到 36% 就允许提前开始（复刻参考站行为）
+    stages: [            // 左下角的假加载阶段文案（与参考站同一份资产清单）
+      'Compiled world shaders (.fxc)',
+      'Street collision bounds (.ybn)',
+      'Vehicle physics fragments (.yft)',
+      'Engine audio wave packs (.awc)',
+      'Footstep and impact sounds (.awc)',
+      'Downtown map placements (.ymap)',
+      'Building models and LODs (.ydr)',
+      'Road texture dictionaries (.ytd)',
+      'Vehicle handling data (handling.meta)',
+      'Traffic paths (.ynd)',
+      'Pedestrian navigation meshes (.ynv)',
+      'Pedestrian animation clips (.ycd)',
+      'Interior ambience wave packs (.awc)',
+      'Dialogue wave packs (.awc)',
+      'Distant skyline models (.ydr)',
+    ],
+  },
+
+  /* ---------- 封面（复刻段） ---------- */
+  cover: {
+    art: 'assets/img/cover.jpg',   // 远程封面加载失败时的兜底；正常走 media.cover
+  },
+
+  /* ---------- 过场（复刻段：黑场字卡） ---------- */
+  cinema: [
+    { type: 'text', title: '{brand}', subtitle: 'PRESENTS', duration: 2.2 },
+    { type: 'text', title: 'A BROWSER PORT', subtitle: 'NO INSTALL · NO FILES · NO GAME', duration: 2.0 },
+  ],
+
+  /* ---------- 整蛊环节（自定义段） ---------- */
+  // 这里的素材由你自己提供：assets/media/ 下的视频/音频不随仓库分发。
+  // 默认走 Rickroll：视频有音轨就直接出声；文件不存在时自动换成文字卡，不会出现黑屏。
+  prank: {
+    bgm: '',            // 背景音乐，例如 'assets/media/rickroll.mp3'；留空则不播（视频自带音轨）
+    bgmVolume: 0.8,
+    items: [
+      {
+        type: 'video',
+        src: 'assets/media/rickroll.mp4',
+        caption: '',
+        fallbackTitle: 'RICKROLLED',
+        fallbackBody: '你等的那款 3A 大作，其实是我自己剪的整蛊片。',
+      },
+      {
+        type: 'text',
+        title: 'RICKROLLED',
+        body: '别生气 —— 这一段是我自己剪的。',
+        duration: 3.2,
+      },
+    ],
+  },
+
+  /* ---------- 结尾（自定义段） ---------- */
+  ending: {
+    title: 'WASTED',
+    subtitle: 'You have been pranked.',
+    replayLabel: 'PLAY AGAIN',
+    shareLabel: 'SHARE THE PRANK',
+    note: 'Unofficial parody project · not affiliated with any game publisher.',
+  },
+
+  /* ---------- 音效（复刻段与自定义段共用一套） ---------- */
+  sound: {
+    enabled: true,          // 总开关
+    master: 0.85,           // 总音量 0–1
+    ui: 0.7,                // 界面音效：点击 / 悬停 / 转场
+    beds: 0.55,             // 环境底音：加载轰鸣、菜单氛围、整蛊房间底噪
+    loadingBed: 'boot',     // 加载页底音：boot / none
+    menuBed: 'pad',         // 封面与过场底音：pad / none
+    // 想换成自己的音效文件：放进 assets/media/ 后在这里同名填地址，即可覆盖合成音
+    files: {
+      confirm: '', up: '', down: '', option: '', adjust: '', tab: '', back: '',
+      whoosh: '', sting: '', glitch: '', impact: '', ready: '', tick: '',
+    },
+    volumes: {},            // 例：{ confirm: 0.8 }，单独调某一条的音量
+  },
+
+  /* ---------- 体验开关 ---------- */
+  options: {
+    letterbox: true,        // 20:9 画框外的深色留白
+    muted: false,           // 默认有声；用户按 M 的静音选择会记在本机
+    showVisitorCount: true, // 页脚假访客数
+    shareUrl: '',           // 分享链接，留空则用当前地址
+  },
+};
