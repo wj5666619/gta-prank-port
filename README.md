@@ -10,7 +10,7 @@
 >
 > 片头之前插了一段**七步首次设置页**（navigation / type / subtitles / brightness / finish / legal / terms），文案、结构、键盘提示与参考站一致；选项结果只记在本地（`localStorage`），不改任何画面参数——它只是整蛊的一部分。不想要这段，地址加 `?nosetup=1` 即可跳过。
 
-默认的尾段就是 Rickroll：`assets/media/rickroll.mp4` + 一张 `RICKROLLED` 字卡。这个视频/音乐是**作者自己的二创片段**，版权归作者，仓库里不带、需要你放入自己的素材（见 [`assets/media/README.md`](assets/media/README.md)）；没放时会自动退化成文字卡，不会黑屏。
+默认的尾段就是 Rickroll：`assets/media/rickroll.mp4` + 一张 `RICKROLLED` 字卡。仓库自带一段 **8 秒原创占位片**（代码绘制的 80s 合成器风格字卡动画 + 程序合成的原创音轨，1280×720 / H.264 + AAC，CC0 可自由分发），开箱就能跑；换成你自己的二创剪辑时同名覆盖即可（见 [`assets/media/README.md`](assets/media/README.md)），文件缺失时仍会自动退化成文字卡，不会黑屏。
 
 浏览器打开就是这张脸 —— 加载视频 + 左上角字标 + 假加载阶段 + 6px 进度条 + `READY TO START`：
 
@@ -172,7 +172,7 @@ prank: {
 | `keepMuted` | video | 强制静音（避免浏览器拦截） |
 | `fallbackTitle / fallbackBody` | image、video | 素材 404 或解码失败时显示的文字卡，避免黑屏 |
 
-出厂默认只放两段：`assets/media/rickroll.mp4`（等播完自动前进）+ 一张 `RICKROLLED` 字卡。视频文件不在仓库里，**由你自己放入**；没放的时候会显示 `fallbackTitle / fallbackBody` 的那张卡，不会出现黑屏或白屏。
+出厂默认只放两段：`assets/media/rickroll.mp4`（等播完自动前进）+ 一张 `RICKROLLED` 字卡。仓库已带一段 8 秒原创占位（见上），替换成你自己的剪辑时同名覆盖即可；文件缺失时会显示 `fallbackTitle / fallbackBody` 的那张卡，不会出现黑屏或白屏。
 
 ### `ending` 结局与 `options`
 
@@ -299,7 +299,7 @@ sound: {
 
 - 前段（加载视频、字标、封面 key art、片头）默认以**外链**的方式引用参考站自己的 CDN 资源，仓库里只有 URL、没有文件；这些素材的版权属于原站，本项目不主张任何权利，也不做转存分发。若你不希望指向他人服务器，把 `config.js → media` 换成你自己的素材或留空（会自动退回 `assets/img` 自制插画）。
 - `assets/img/` 下的封面与加载插画都是为本项目生成的原创插画，可以自由替换成你自己的图。
-- `assets/media/rickroll.mp4` / `rickroll.mp3` 只是留给你的空位：你自己剪的视频、音乐放进去即可生效，版权仍归你，本模板不对其主张任何权利。
+- `assets/media/rickroll.mp4` / `rickroll.mp3` 默认是本项目生成的原创占位素材（纯代码绘制画面 + 程序合成音轨，CC0），不含任何第三方片段；换成你自己的剪辑时同名覆盖，版权仍归你。
 - 默认文案保留了 `Unaffiliated with Rockstar Games` 之类的免责句和「MAKE YOUR OWN」出口，请按你的实际用途调整，别把它说成官方产品。
 - 整蛊内容请避开恐吓、诈骗、骚扰、违法与未成年人不宜内容；不要用他人的真实照片/隐私信息做梗。
 - 字体 Barlow Condensed、Kumbh Sans 来自 Google Fonts，遵循 SIL Open Font License 1.1。
