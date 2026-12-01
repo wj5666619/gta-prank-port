@@ -1,9 +1,8 @@
-# Deploy to GitHub Pages
+# GitHub Pages 备用部署（主站已迁到 Cloudflare Pages：gta-prank-port.pages.dev）
+# 默认只在手动触发时跑，避免每次 push 都重复构建两份。
 name: pages
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:

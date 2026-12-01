@@ -10,9 +10,32 @@ node scripts/set-site-url.mjs https://你的域名      # 加 --no-cname 表示�
 
 ---
 
-## A. Cloudflare Pages（推荐，免服务器、免费 HTTPS）
+## A. Cloudflare Pages（主站，已上线）
 
-有三种上手方式，选一种就够。
+当前状态：
+
+| 项 | 值 |
+| --- | --- |
+| Pages 项目 | `gta-prank-port` |
+| 生产地址 | https://gta-prank-port.pages.dev/ |
+| 源 | GitHub `wj5666619/gta-prank-port` 的 `main`，push 自动构建（build 命令留空、输出目录 `/`） |
+| 自定义域名 | `minitoolbox.ipv64.de`，状态 `pending`，错误信息 `CNAME record not set` |
+
+只剩 DNS 一步，二选一：
+
+**A-a. 在 Cloudflare 激活这个子域（最省事）**
+把 `minitoolbox.ipv64.de` 这个子域在 ipv64 的 NS 委托到 Cloudflare 给的两个 NS（Cloudflare 概览页可见）。激活后 Pages 会自动把 CNAME 记录建进 Zone，证书自动签。
+
+**A-b. 直接在 ipv64 加一条 CNAME**
+在 ipv64 的 DNS 面板删掉 `minitoolbox` / `www` / `*` 三条 AAAA，再加：
+
+| 类型 | 名称 | 值 | TTL |
+| --- | --- | --- | --- |
+| CNAME | `minitoolbox` | `gta-prank-port.pages.dev` | 300 |
+
+等 Pages 里域名状态从 `pending` 变 `active`（通常几分钟），再签发 Google Trust Services 证书。
+
+> 想换项目名或换域名：`PATCH /accounts/{account}/pages/projects/gta-prank-port/domains` 删旧的加新的，或直接在面板里改。
 
 ### A1. 面板连仓库（最省事）
 

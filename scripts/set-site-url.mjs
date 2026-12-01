@@ -57,10 +57,7 @@ for (const file of targets) {
   const before = fs.readFileSync(full, 'utf8');
   let after = swap(before);
 
-  if (file === 'site.webmanifest') {
-    after = after.replace(/"start_url":\s*"[^"]*"/, `"start_url": "${origin}/"`)
-                 .replace(/"scope":\s*"[^"]*"/, `"scope": "${origin}/"`);
-  }
+  // manifest 的 start_url / scope 用相对路径 "/"，换域名不用改
 
   if (after !== before) {
     touched++;
