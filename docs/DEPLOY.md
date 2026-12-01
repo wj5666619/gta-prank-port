@@ -12,17 +12,38 @@ node scripts/set-site-url.mjs https://你的域名      # 加 --no-cname 表示�
 
 ## A. Cloudflare Pages（推荐，免服务器、免费 HTTPS）
 
+有三种上手方式，选一种就够。
+
+### A1. 面板连仓库（最省事）
+
 1. Cloudflare 控制台 → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**，授权后选 `gta-prank-port`。
 2. 构建设置全留默认即可，因为这是纯静态仓库：
    - Framework preset：`None`
    - Build command：**留空**
    - Build output directory：`/`
 3. **Custom domains** → 填 `minitoolbox.ipv64.de`。
-   - 如果这个域名已在 Cloudflare 托管（NS 指向 Cloudflare），一键就会签好证书。
-   - 如果域名还在 ipv64 的 DNS 里，需要在 ipv64 面板把这条记录的 NS/委托改成 Cloudflare，或者直接把整段子域 CNAME 到 Pages 给的 `<项目>.pages.dev`。
-4. 仓库里的 `_headers` 会被 Cloudflare Pages 自动识别：`assets/` 长缓存、HTML 与 `sw.js` 回源、附基础安全头。`404.html` 也会被当成自定义 404 页。
 
-> 这条路**不需要** `CNAME` 文件，也不需要 GitHub Pages 的工作流；`pages.yml` 可以不管它（继续给 `*.github.io` 兜底）。
+### A2. 直接上传（不想连仓库）
+
+**Workers & Pages → Create → Pages → Upload assets**，把 Release 里的 `gta-prank-port-v1.0.0.zip` 解压后整目录拖进去（或直接上传 zip），项目名填 `gta-prank-port`。之后要更新，重新传一次即可。
+
+### A3. GitHub Actions 部署（推荐长期用）
+
+仓库带了 `.github/workflows/cloudflare-pages.yml`，手动触发、不会因为缺密钥把每次 push 弄红：
+
+1. Cloudflare → **My Profile → API Tokens → Create Token**，权限给 `Cloudflare Pages: Edit`，复制 token。
+2. Cloudflare 控制台首页右侧或 URL 里可以看到 **Account ID**。
+3. 仓库 **Settings → Secrets and variables → Actions** 加两个 Secret：
+   - `CLOUDFLARE_API_TOKEN`
+   - `CLOUDFLARE_ACCOUNT_ID`
+4. **Actions → Deploy to Cloudflare Pages → Run workflow**（项目名默认 `gta-prank-port`，分支 `main`）。
+
+### 自定义域与 DNS
+
+- 如果这个域名已经**激活**在 Cloudflare（NS 已指向 Cloudflare），Custom domains 里填上就会自动签证书，缺的 DNS 记录由 Cloudflare 自己建。
+- 如果域名还在 ipv64 的 DNS（`dig` 结果与 Cloudflare 面板不一致，就是这种情况），Pages 会告诉你要加的 CNAME 目标（形如 `<项目>.pages.dev`），这时去 ipv64 面板：删掉 `minitoolbox` / `www` / `*` 的 AAAA，加一条 `CNAME minitoolbox → <项目>.pages.dev`，等验证通过即可。
+
+> 这条路**不需要** `CNAME` 文件，也不需要 GitHub Pages 的工作流；`pages.yml` 可以留着给 `*.github.io` 兜底。
 
 ---
 

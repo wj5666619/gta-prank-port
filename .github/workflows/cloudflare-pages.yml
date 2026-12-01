@@ -1,0 +1,44 @@
+name: Deploy to Cloudflare Pages
+
+# 只在手动触发时跑：没配密钥也不会让每次 push 变红。
+# 需要仓库里加两个 Secrets：CLOUDFLARE_API_TOKEN、CLOUDFLARE_ACCOUNT_ID
+# （Cloudflare 控制台 → My Profile → API Tokens → Create Token，权限选 "Cloudflare Pages: Edit"）
+# 首次运行前，先在 Cloudflare Pages 里把项目建出来，名字保持 gta-prank-port。
+
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: Cloudflare Pages 项目名
+        required: false
+        default: gta-prank-port
+      branch:
+        description: 该项目上的分支名
+        required: false
+        default: main
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 校验密钥是否就位
+        env:
+          TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$TOKEN" ] || [ -z "$ACCOUNT" ]; then
+            echo "缺少 CLOUDFLARE_API_TOKEN 或 CLOUDFLARE_ACCOUNT_ID，先到 Settings → Secrets and variables → Actions 里添加。"
+            exit 1
+          fi
+
+      - name: 上传静态文件到 Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy . --project-name=${{ inputs.project }} --branch=${{ inputs.branch }}
