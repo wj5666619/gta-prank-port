@@ -13,7 +13,7 @@
 
 一个纯静态、零依赖的整蛊网站模板：**前段（加载页 / 封面 / 片头 / 七步首次设置页）直接使用参考站同一批视频与图片素材、并按量出的数值复刻版式；尾段（整蛊内容）完全由你的图片、视频、音频和文字卡驱动。** 全流程带一套 WebAudio 实时合成的音效层，仓库里没有任何音频文件。
 
-> **复刻边界**：加载页视频、左上角字标、封面 key art、封面动态标题、PLAY 后的片头，全部指向参考站 `grandtheftgta.com` 自己的素材地址（`config.js → media`），仓库只存外链、不下载、不转存、不打包；网络不通时自动回落到 `assets/img` 里的自制插画，不会黑屏。版式、字号、间距、动画节奏按页面量出的数值还原。整蛊段和结局不抄内容，只借用同样的排版语言——图片、视频、音频、字卡都是你自己的。
+> **复刻边界**：加载页、封面动态标题、PLAY 后的 studio 与片头四段视频已压缩成 1280p 自托管在 `assets/media/cinema/`（总计约 9MB，片头只保留 0–39s），不再依赖对方的视频 CDN；左上角字标与封面 key art 仍是外链（加载失败自动回落 `assets/img` 里的自制图）。版式、字号、间距、动画节奏按页面量出的数值还原。整蛊段和结局不抄内容，只借用同样的排版语言——图片、视频、音频、字卡都是你自己的。
 >
 > 片头按参考站节奏只走前 39 秒（37s 切 PRESENTS 字幕场、39s 收片），不会播完那段 4 分钟的主档。
 >
@@ -118,22 +118,22 @@ prank-port/
 | `followLabel / followUrl` | 页脚 handle 文案与链接 | `JOIN TELEGRAM` + 项目群 |
 | `countLabel` | 假访客计数标签 | `PRANK'S COUNT` |
 
-### `media` 前段真实素材（外链）
+### `media` 前段素材（视频已自托管）
 
-复刻段用到的视频/图片都在这里，默认指向参考站 CDN，**仓库不存文件**：
+四段视频压到 1280p 放在 `assets/media/cinema/`，仓库自带、离线可跑；字标与 key art 仍走外链并带回退：
 
-| 字段 | 用途 |
-| --- | --- |
-| `base` | 视频 CDN 根地址 |
-| `loading` | 加载页全屏视频（默认 1080 档 ~50MB，流式播放） |
-| `title` | 封面上的动态标题层 |
-| `film.studio` | PLAY 之后第一段（约 15s） |
-| `film.opening` | 片头主档（只取前 `openingStop` 秒） |
-| `openingStop` | 收片时间点，默认 39（对齐参考站 37s 切场、39s 收片） |
-| `poster` / `logo` / `cover` | 加载页海报、左上角字标、封面 key art |
-| `localPoster` / `localCover` | 断网兜底图 |
+| 字段 | 用途 | 默认 |
+| --- | --- | --- |
+| `loading` | 加载页全屏视频 | `assets/media/cinema/loading.mp4`（3.0MB） |
+| `title` | 封面上的动态标题层 | `assets/media/cinema/title.mp4`（0.6MB） |
+| `film.studio` | PLAY 之后第一段 | `assets/media/cinema/studio.mp4`（4.1MB，15.2s） |
+| `film.opening` | 片头（只留前 `openingStop` 秒） | `assets/media/cinema/opening.mp4`（1.3MB，39s） |
+| `openingStop` | 收片时间点，对齐参考站 37s 切场、39s 收片 | `39` |
+| `poster` | 视频首帧海报（弱网先出图） | `assets/img/loading-1.jpg` |
+| `logo` / `cover` | 字标 / 封面 key art（外链，失败回退） | 参考站资源 |
+| `localPoster` / `localCover` | 断网兜底图 | `assets/img/loading-1.jpg` / `cover.jpg` |
 
-想完全自托管/离线，把对应 mp4/webp 下载到 `assets/media/site/`，再把这里改成相对路径即可（注意体积与素材授权）。
+想整段替换成自己的片子，直接把同名 mp4 丢进 `assets/media/cinema/`，或在 `config.js` 里改成任意相对/绝对地址。
 
 ### `setup` 首次设置页
 
@@ -323,8 +323,8 @@ sound: {
 
 这个仓库只提供**外壳和机制**，不含任何第三方商标、角色或影视素材文件：
 
-- 前段（加载视频、字标、封面 key art、片头）默认以**外链**的方式引用参考站自己的 CDN 资源，仓库里只有 URL、没有文件；这些素材的版权属于原站，本项目不主张任何权利，也不做转存分发。若你不希望指向他人服务器，把 `config.js → media` 换成你自己的素材或留空（会自动退回 `assets/img` 自制插画）。
-- `assets/img/` 下的封面与加载插画都是为本项目生成的原创插画，可以自由替换成你自己的图。
+- 前段四段视频（loading / title / studio / opening 前 39s）已压缩转存到 `assets/media/cinema/` 作为**自托管**素材，避免外链失效；这些画面内容的权利归原站，仓库只作整蛊演示用途，商用或再分发前请务必替换为你自己的素材。字标与封面 key art 仍走外链并带回退。
+- `assets/img/` 下的封面、加载插画、`og-cover.jpg` 分享封面都是本项目生成的原创插画，可以自由替换成你自己的图。
 - `assets/media/rickroll.mp4` / `rickroll.mp3` 默认是本项目生成的原创占位素材（纯代码绘制画面 + 程序合成音轨，CC0），不含任何第三方片段；换成你自己的剪辑时同名覆盖，版权仍归你。
 - 默认文案保留了 `Unaffiliated with Rockstar Games` 之类的免责句和「MAKE YOUR OWN」出口，请按你的实际用途调整，别把它说成官方产品。
 - 整蛊内容请避开恐吓、诈骗、骚扰、违法与未成年人不宜内容；不要用他人的真实照片/隐私信息做梗。
@@ -350,5 +350,7 @@ sound: {
 **双许可**：代码 MIT（`LICENSE`），本项目自制的图标 / 兜底插画 / 占位音视频 / 截图 CC0（`LICENSE-ASSETS.md`）。
 
 外链的前段素材版权归原站，不在本仓库授权范围内；使用前请先读 [`DISCLAIMER.md`](DISCLAIMER.md)。
+
+
 
 

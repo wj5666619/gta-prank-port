@@ -23,3 +23,7 @@ assets/media/*
 # 默认整蛊素材：你自己的二创，版权归你，加入仓库后随 Pages 一起发布
 !assets/media/rickroll.mp4
 !assets/media/rickroll.mp3
+
+# 前段自托管视频（1280p，约 9MB，随仓库发布）
+!assets/media/cinema/
+!assets/media/cinema/*.mp4

@@ -22,23 +22,23 @@ window.PRANK_CONFIG = {
     onlineStart: 42,
   },
 
-  /* ---------- 参考站素材（前段 1:1 用，外链引用、不入库） ---------- */
-  // 这些视频/图片属于参考站 grandtheftgta.com，仓库里只存外链地址：
-  // 不下载、不打包、不转存，失效时自动回落到本地自制素材。
+  /* ---------- 前段素材（视频已自托管，图片仍走远端 + 本地兜底） ---------- */
+  // 4 段视频已压缩转存到 assets/media/cinema/（1280p，总计约 9MB），不再依赖对方 CDN；
+  // 字标与 key art 仍为外链，加载失败会自动回落到本地自制素材。
   media: {
-    base: 'https://media.grandtheftgta.com',
-    loading: '/video/f3fc1c95fa3ee381/downloading.mp4',      // 加载页全屏视频（1080）
-    title: '/video/d5d0fc2ec4a5fd7e/title.mp4',               // 封面上的动态标题层
+    base: '',
+    loading: 'assets/media/cinema/loading.mp4',               // 加载页全屏视频 · 3.0MB
+    title: 'assets/media/cinema/title.mp4',                   // 封面动态标题层 · 0.6MB
     film: {
-      studio: '/video/4966028110444ecd/studio.mp4',           // PLAY 之后的第一段
-      opening: '/video/460f0469cc6221c3/opening.mp4',          // 片头 + PRESENTS
+      studio: 'assets/media/cinema/studio.mp4',               // PLAY 后第一段 · 4.1MB
+      opening: 'assets/media/cinema/opening.mp4',             // 只切 0–39s · 1.3MB
     },
-    openingStop: 39,                                          // 参考站在 37s 切 PRESENTS、39s 收片，这里同步收尾
-    poster: 'https://grandtheftgta.com/assets/downloading-still.webp',
+    openingStop: 39,                                          // 37s 切 PRESENTS、39s 收片
+    poster: 'assets/img/loading-1.jpg',                       // 视频首帧海报，弱网先出图
     logo: 'https://grandtheftgta.com/assets/download-logo.png',
     cover: 'https://grandtheftgta.com/assets/cover.webp',
-    localPoster: 'assets/img/loading-1.jpg',                  // 断网时的加载页兜底
-    localCover: 'assets/img/cover.jpg',                       // 断网时的封面兜底
+    localPoster: 'assets/img/loading-1.jpg',
+    localCover: 'assets/img/cover.jpg',
   },
 
   /* ---------- PLAY 之后的首次设置（复刻段） ---------- */
