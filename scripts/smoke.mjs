@@ -24,7 +24,7 @@ await page.goto(BASE + '?fast=1', { waitUntil: 'domcontentloaded' });
 await page.waitForSelector('#loading', { timeout: 15000 });
 await wait(2500);
 const loadingVisible = await page.locator('#loading').isVisible();
-const hudVisible = await page.locator('#loading .loading-track').isVisible().catch(() => false);
+const hudVisible = (await page.locator('#loading-hud').count()) > 0;
 check('加载页可见', loadingVisible);
 check('进度条存在', hudVisible);
 await page.screenshot({ path: `${OUT}/1-loading.jpg`, quality: 80, type: 'jpeg' });
@@ -62,4 +62,5 @@ if (fails.length) {
   process.exit(1);
 }
 console.log('\n全部通过。');
+
 
