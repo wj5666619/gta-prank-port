@@ -327,7 +327,7 @@ sound: {
 - 前段四段视频（loading / title / studio / opening 前 39s）已重压转存到 `assets/media/cinema/` 作为**自托管**素材，避免外链失效；这些画面内容的权利归原站，仓库只作整蛊演示用途，商用或再分发前请务必替换为你自己的素材。
 - 左上角字标 `assets/img/logo.svg`、亮度校准 `assets/img/calibration.svg`、加载插画 `loading-1..3.jpg`、`og-cover.jpg` 都是本项目自制文件，以 CC0 释出，可自由替换。
 - 封面 `assets/img/cover.jpg` 沿用参考站位图画面（权利归原站，不属于 CC0）；想彻底规避，把它换你自己的图即可，`config.cover.art` 和 `config.media.cover` 都指向同一路径。
-- `assets/media/rickroll.mp4` / `rickroll.mp3` 默认是本项目生成的原创占位素材（纯代码绘制画面 + 程序合成音轨，CC0），不含任何第三方片段；换成你自己的剪辑时同名覆盖，版权仍归你。
+- `assets/media/rickroll.mp4` / `rickroll.mp3` 默认是本项目生成的原创占位素材（纯代码绘制画面 + 程序合成音轨，CC0），不含任何第三方片段；换成你自己的剪辑时同名覆盖，版权仍归你。同时带一份同名的 `rickroll.webm`（VP9 + Opus）：Chrome / Safari 取 mp4，开源 Chromium（如 CI 里的 Playwright）取 webm，两边都能播、都能测。
 - 默认文案保留了 `Unaffiliated with Rockstar Games` 之类的免责句和「MAKE YOUR OWN」出口，请按你的实际用途调整，别把它说成官方产品。
 - 整蛊内容请避开恐吓、诈骗、骚扰、违法与未成年人不宜内容；不要用他人的真实照片/隐私信息做梗。
 - 字体 Barlow Condensed、Kumbh Sans 来自 Google Fonts，遵循 SIL Open Font License 1.1。

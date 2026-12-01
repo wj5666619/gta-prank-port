@@ -635,13 +635,26 @@
 
     if (type === 'video') {
       const video = el('video', 'prank-media');
-      video.src = item.src || '';
+      const src = item.src || '';
       video.playsInline = true;
       video.loop = !!item.loop;
       video.muted = muted;
       video.dataset.keepMuted = item.keepMuted ? '1' : '0';
       video.preload = 'auto';
       if (item.controls) video.setAttribute('controls', '');
+      // 同目录同名 .webm 作为并行源：Chrome / Safari 取 mp4，开源 Chromium（CI 冒烟）取 webm
+      if (/\.mp4(\?|$)/.test(src)) {
+        const webm = document.createElement('source');
+        webm.src = src.replace(/\.mp4(\?|$)/, '.webm$1');
+        webm.type = 'video/webm';
+        video.appendChild(webm);
+        const mp4 = document.createElement('source');
+        mp4.src = src;
+        mp4.type = 'video/mp4';
+        video.appendChild(mp4);
+      } else {
+        video.src = src;
+      }
       video.addEventListener('error', () => fallback(node, item), { once: true });
       node.appendChild(video);
       if (item.caption) node.appendChild(el('p', 'prank-caption', text(item.caption)));

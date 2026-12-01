@@ -51,18 +51,21 @@ await page.screenshot({ path: `${OUT}/2-menu.jpg`, quality: 80, type: 'jpeg' });
 await page.goto(BASE + '?phase=prank&fast=1', { waitUntil: 'domcontentloaded' });
 await page.waitForSelector('.prank-item video', { timeout: 15000 });
 await wait(900);
-check('整蛊控制条', (await page.locator('.prank-ctl').count()) === 1);
+const ctlCount = await page.locator('.prank-ctl').count();
+check('整蛊控制条', ctlCount === 1);
 // 自动播放可能被拦：点两次以内一定能落到"暂停"态
 let holdState = null;
-for (let i = 0; i < 2; i += 1) {
-  await page.locator('.ctl-toggle').click();
-  await wait(500);
-  holdState = await page.evaluate(() => {
-    const v = document.querySelector('.prank-item video');
-    const item = document.querySelector('.prank-item');
-    return { paused: !!v && v.paused, hold: item && item.dataset.hold };
-  });
-  if (holdState.paused && holdState.hold === '1') break;
+if (ctlCount === 1) {
+  for (let i = 0; i < 2; i += 1) {
+    await page.locator('.ctl-toggle').click({ timeout: 8000 }).catch(() => {});
+    await wait(500);
+    holdState = await page.evaluate(() => {
+      const v = document.querySelector('.prank-item video');
+      const item = document.querySelector('.prank-item');
+      return { paused: !!v && v.paused, hold: item && item.dataset.hold };
+    });
+    if (holdState.paused && holdState.hold === '1') break;
+  }
 }
 check('暂停生效且不自动跳过', !!holdState && holdState.paused === true && holdState.hold === '1');
 await page.screenshot({ path: `${OUT}/3-prank.jpg`, quality: 80, type: 'jpeg' });

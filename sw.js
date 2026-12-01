@@ -29,6 +29,7 @@ const MEDIA = [
   './assets/media/cinema/studio.mp4',
   './assets/media/cinema/opening.mp4',
   './assets/media/rickroll.mp4',
+  './assets/media/rickroll.webm',
 ];
 const CACHE = 'prank-port-v2';
 
