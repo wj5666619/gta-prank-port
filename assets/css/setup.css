@@ -42,27 +42,19 @@
   cursor: pointer;
 }
 
-/* 参考站的场景是纯 CSS 插画；这里用同色系渐变占位，坐标与版式不变 */
+/* 场景：按参考站的元素清单自绘的 CSS 插画（1920×1080 坐标系） */
 #menu .scenery {
   inset: 0;
   background:
     radial-gradient(120% 85% at 66% 18%, #74507f 0%, #5b3f63 46%, #452d4b 78%, #3a2740 100%);
   pointer-events: none;
+  overflow: hidden;
 }
 
-#menu .scenery--pool {
-  background:
-    radial-gradient(90% 70% at 24% 30%, #8a7f96 0%, #6a5878 42%, #423049 78%, #33253c 100%);
-}
-
-#menu .scenery--boulevard {
-  background:
-    radial-gradient(110% 80% at 70% 22%, #8b5e75 0%, #6a4258 46%, #452b41 80%, #35213a 100%);
-}
-
-#menu .scenery--waterway {
-  background:
-    radial-gradient(100% 75% at 55% 25%, #5a6f87 0%, #45536c 46%, #2f2a45 100%);
+#menu .scenery > i {
+  position: absolute;
+  display: block;
+  pointer-events: none;
 }
 
 #menu .scenery::after {
@@ -70,7 +62,159 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background-image: radial-gradient(70% 60% at 80% 10%, #ffffff1f, transparent 70%);
+  background-image: radial-gradient(70% 60% at 80% 10%, #ffffff1a, transparent 70%);
+}
+
+/* 泳池：暮色天空 + 池水 + 钢梯 + 浮鸭 */
+#menu .scenery--pool {
+  background: linear-gradient(180deg, #3a2740 0%, #553a55 34%, #7a5164 58%, #8d5f6b 68%, #2a4766 68.4%, #1d3a5e 100%);
+}
+
+.scenery--pool .scene-water-edge {
+  inset: 640px 0 auto;
+  height: 60px;
+  background: linear-gradient(180deg, #9aa0a8 0%, #6f7684 28%, #2a4c72 100%);
+  opacity: .75;
+}
+
+.scenery--pool .scene-pool-tiles {
+  inset: 700px 0 0;
+  background:
+    repeating-linear-gradient(90deg, #ffffff14 0 3px, transparent 3px 168px),
+    repeating-linear-gradient(180deg, #ffffff10 0 2px, transparent 2px 120px),
+    repeating-linear-gradient(180deg, #2c5c85 0 40%, #1f4166 100%);
+  clip-path: polygon(0 0, 1920 0, 1920 100%, 0 100%);
+  opacity: .9;
+}
+
+.scenery--pool .scene-pool-chrome {
+  inset: 690px 0 auto;
+  height: 8px;
+  background: linear-gradient(90deg, transparent, #d9e4f0aa 22%, #d9e4f0cc 50%, #d9e4f099 78%, transparent);
+  filter: blur(.5px);
+}
+
+.scenery--pool .scene-ladder-steel {
+  left: 132px;
+  top: 300px;
+  width: 250px;
+  height: 720px;
+  background:
+    repeating-linear-gradient(90deg, #25385b 0 14px, transparent 14px 84px),
+    repeating-linear-gradient(180deg, #25385b 0 12px, transparent 12px 96px);
+  clip-path: polygon(0 0, 14px 0, 18px 88%, 4px 100%, 0 92%);
+  transform: rotate(3deg);
+  opacity: .92;
+}
+
+.scenery--pool .scene-float-wash {
+  left: 1430px;
+  top: 746px;
+  width: 430px;
+  height: 150px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #cfe6ff4d, transparent 72%);
+  filter: blur(6px);
+}
+
+.scenery--pool .scene-float-shadow {
+  left: 1470px;
+  top: 874px;
+  width: 340px;
+  height: 52px;
+  border-radius: 50%;
+  background: #14304a;
+  filter: blur(16px);
+  opacity: .5;
+}
+
+.scenery--pool .scene-float-shadow-deep {
+  left: 1502px;
+  top: 892px;
+  width: 250px;
+  height: 34px;
+  border-radius: 50%;
+  background: #0d2237;
+  filter: blur(10px);
+  opacity: .55;
+}
+
+.scenery--pool .scene-float-body {
+  left: 1500px;
+  top: 726px;
+  width: 318px;
+  height: 168px;
+  border-radius: 58% 42% 50% 50% / 62% 58% 42% 38%;
+  background: linear-gradient(165deg, #fbf1e2 0%, #f0ddc6 44%, #d9bd9c 100%);
+  box-shadow: inset -20px -26px 46px #a5825c66;
+}
+
+.scenery--pool .scene-float-neck {
+  left: 1650px;
+  top: 610px;
+  width: 96px;
+  height: 150px;
+  border-radius: 44% 44% 32% 32%;
+  background: linear-gradient(180deg, #f3e2cc, #dfc3a0);
+  transform: rotate(-8deg);
+}
+
+.scenery--pool .scene-float-beak {
+  left: 1706px;
+  top: 624px;
+  width: 72px;
+  height: 34px;
+  background: linear-gradient(180deg, #f7c46a, #e2943c);
+  clip-path: polygon(0 12%, 100% 46%, 0 88%);
+}
+
+/* 林荫道：暮色天空 + 楼体立面 + 亮窗 */
+#menu .scenery--boulevard {
+  background: linear-gradient(180deg, #241a2e 0%, #3d2a45 40%, #63415a 68%, #8a5b6c 100%);
+}
+
+.scenery--boulevard .scene-facade-outline {
+  left: 0;
+  top: 120px;
+  width: 1920px;
+  height: 960px;
+  background: #2a1a33;
+  clip-path: polygon(0 26%, 12% 26%, 12% 12%, 21% 12%, 21% 0, 47% 0, 47% 16%, 58% 16%, 58% 34%, 74% 34%, 74% 20%, 88% 20%, 88% 40%, 100% 40%, 100% 100%, 0 100%);
+  opacity: .92;
+}
+
+.scenery--boulevard .scene-facade-windows {
+  left: 40px;
+  top: 150px;
+  width: 1860px;
+  height: 900px;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 34px, #ffcf985e 34px 78px, transparent 78px 118px),
+    repeating-linear-gradient(180deg, transparent 0 40px, #ffcf985e 40px 96px, transparent 96px 132px);
+  clip-path: polygon(0 24%, 11.5% 24%, 11.5% 10%, 20.5% 10%, 20.5% 0, 46.5% 0, 46.5% 14%, 57.5% 14%, 57.5% 32%, 73.5% 32%, 73.5% 18%, 87.5% 18%, 87.5% 38%, 100% 38%, 100% 100%, 0 100%);
+  opacity: .55;
+  mix-blend-mode: screen;
+}
+
+.scenery--boulevard .scene-facade-stone {
+  left: 0;
+  top: 640px;
+  width: 1920px;
+  height: 440px;
+  background:
+    repeating-linear-gradient(180deg, #ffffff12 0 2px, transparent 2px 42px),
+    linear-gradient(180deg, #2f2038, #1d1424);
+  opacity: .8;
+}
+
+.scenery--boulevard .scene-facade-fins {
+  left: 1180px;
+  top: 120px;
+  width: 740px;
+  height: 960px;
+  background: repeating-linear-gradient(90deg, #140d1a99 0 16px, transparent 16px 92px);
+  clip-path: polygon(0 30%, 100% 22%, 100% 100%, 0 100%);
+  opacity: .6;
 }
 
 #menu[data-page="brightness"] { background: #3c3e3b; }
@@ -482,3 +626,4 @@
   color: #e6d8e8;
   opacity: .8;
 }
+

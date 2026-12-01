@@ -103,7 +103,16 @@
     menu.style.setProperty('--menu-y', ((box.height - 1080 * s) / 2).toFixed(1) + 'px');
   };
 
-  const scenery = (theme) => '<div class="scenery scenery--' + theme + '" aria-hidden="true"></div>';
+  const SCENERY = {
+    violet: [],
+    pool: ['ladder-steel', 'water-edge', 'pool-tiles', 'pool-chrome', 'float-wash', 'float-body', 'float-neck', 'float-beak', 'float-shadow', 'float-shadow-deep'],
+    boulevard: ['facade-outline', 'facade-windows', 'facade-stone', 'facade-fins'],
+  };
+
+  const scenery = (theme) => {
+    const kids = (SCENERY[theme] || []).map((k) => '<i class="scene-' + k + '"></i>').join('');
+    return '<div class="scenery scenery--' + theme + '" aria-hidden="true">' + kids + '</div>';
+  };
 
   const optionPage = (key) => {
     const opt = OPTIONS[key];
@@ -192,7 +201,7 @@
     + promptBtn('back', 'Back', 'Esc')
     + '</div></div>';
 
-  const themeFor = (key) => ({ finish: 'pool', legal: 'boulevard', terms: 'waterway' })[key] || 'violet';
+  const themeFor = (key) => ({ finish: 'pool', legal: 'boulevard', terms: 'boulevard' })[key] || 'violet';
 
   const pageHTML = () => {
     const key = steps[step];

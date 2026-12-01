@@ -1,5 +1,12 @@
 # Prank Port · 假 3A 启动器整蛊模板
 
+[![在线演示](https://img.shields.io/badge/demo-live-brightgreen?style=flat-square)](https://wj5666619.github.io/gta-prank-port/)
+[![GitHub Pages](https://github.com/wj5666619/gta-prank-port/actions/workflows/pages.yml/badge.svg)](https://github.com/wj5666619/gta-prank-port/actions/workflows/pages.yml)
+[![Link Check](https://github.com/wj5666619/gta-prank-port/actions/workflows/link-check.yml/badge.svg)](https://github.com/wj5666619/gta-prank-port/actions/workflows/link-check.yml)
+[![Stars](https://img.shields.io/github/stars/wj5666619/gta-prank-port?style=flat-square)](https://github.com/wj5666619/gta-prank-port/stargazers)
+[![License: MIT](https://img.shields.io/badge/code-MIT-blue?style=flat-square)](LICENSE)
+[![Assets: CC0](https://img.shields.io/badge/assets-CC0-lightgrey?style=flat-square)](LICENSE-ASSETS.md)
+[![Telegram](https://img.shields.io/badge/Telegram-join-2CA5E0?style=flat-square&logo=telegram)](https://t.me/wj5666619gta)
 > 线上演示：https://wj5666619.github.io/gta-prank-port/
 >
 > 项目交流群（Telegram）：https://t.me/wj5666619gta
@@ -38,6 +45,10 @@ studio 播完会弹出复刻的七步设置页——选完才真正开片：
 最后落到可换标题的结局页：
 
 ![结局](docs/shot-ending.jpg)
+
+六屏连播（加载 → 封面 → 片头 → 设置页 → 整蛊 → 结局）：
+
+![全流程演示](docs/demo.gif)
 
 想改什么，用 `studio.html` 图形化编辑，改完导出 `config.js`：
 
@@ -282,6 +293,17 @@ sound: {
 
 ---
 
+## Fork 一键部署
+
+1. 右上角 **Fork** 这个仓库（想保留 Pages 就勾上 Copy the `main` branch）。
+2. 进你 fork 后的仓库 **Settings → Pages → Source 选 GitHub Actions**，回 **Actions** 页把 `Pages` 工作流点一下 **Run workflow**（不改代码也会自动跑一次）。
+3. 一分钟后访问 `https://<你的用户名>.github.io/gta-prank-port/`。
+4. 域名想换自定义的，在 **Settings → Pages → Custom domain** 填域名并开 HTTPS；仓库里 `.nojekyll` 已就位，不用改任何构建配置。
+
+> 部署只需要 Pages 权限，无需任何密钥；`scripts/check-links.mjs` 会每周一自动跑一次外链巡检（`Actions → Link Check`），外链挂了会亮红。
+
+---
+
 ## 移动端与体验细节
 
 - 竖屏手机会弹「Rotate to landscape」提示页，转横屏自动消失。
@@ -305,6 +327,7 @@ sound: {
 - 默认文案保留了 `Unaffiliated with Rockstar Games` 之类的免责句和「MAKE YOUR OWN」出口，请按你的实际用途调整，别把它说成官方产品。
 - 整蛊内容请避开恐吓、诈骗、骚扰、违法与未成年人不宜内容；不要用他人的真实照片/隐私信息做梗。
 - 字体 Barlow Condensed、Kumbh Sans 来自 Google Fonts，遵循 SIL Open Font License 1.1。
+- 完整免责声明见 [`DISCLAIMER.md`](DISCLAIMER.md)；素材许可拆分见 [`LICENSE-ASSETS.md`](LICENSE-ASSETS.md)。
 
 ---
 
@@ -313,7 +336,7 @@ sound: {
 - [ ] 手柄（Gamepad API）与键盘绑定设置页
 - [ ] 视频封面（`cover.art` 支持 mp4）
 - [ ] 多语言文案包
-- [ ] 一键生成分享卡（canvas）
+- [x] 一键生成分享卡（canvas，结局页 `SAVE SHARE CARD`）`n- [x] 结局页自定义出口（`ending.links`）`n- [x] Studio 里一键开关七步设置页 / 分享卡
 
 ## 交流与反馈
 
@@ -322,4 +345,7 @@ sound: {
 
 ## License
 
-代码以 MIT 协议开源（见 `LICENSE`）。插画与文案可自由替换；如二次分发，请保留免责说明。
+**双许可**：代码 MIT（`LICENSE`），本项目自制的图标 / 兜底插画 / 占位音视频 / 截图 CC0（`LICENSE-ASSETS.md`）。
+
+外链的前段素材版权归原站，不在本仓库授权范围内；使用前请先读 [`DISCLAIMER.md`](DISCLAIMER.md)。
+

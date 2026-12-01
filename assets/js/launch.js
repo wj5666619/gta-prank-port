@@ -754,6 +754,57 @@
   };
 
   /* ---------------- 结局 ---------------- */
+  /* 结局页分享卡：纯 canvas 生成 1200×630 PNG，无需任何外部依赖 */
+  const saveShareCard = (ending) => {
+    const brand = (CFG.brand && CFG.brand.name) || 'PRANK PORT';
+    const url = (CFG.options && CFG.options.shareUrl) || location.href.split('?')[0];
+    const cvs = document.createElement('canvas');
+    cvs.width = 1200;
+    cvs.height = 630;
+    const g = cvs.getContext('2d');
+    const bg = g.createLinearGradient(0, 0, 1200, 630);
+    bg.addColorStop(0, '#1b0f2a');
+    bg.addColorStop(0.55, '#3a1230');
+    bg.addColorStop(1, '#120a18');
+    g.fillStyle = bg;
+    g.fillRect(0, 0, 1200, 630);
+    g.strokeStyle = 'rgba(255,255,255,.10)';
+    g.lineWidth = 2;
+    for (let i = -180; i < 1400; i += 46) {
+      g.beginPath();
+      g.moveTo(i, 630);
+      g.lineTo(i + 220, 360);
+      g.stroke();
+    }
+    const grad = g.createLinearGradient(80, 0, 520, 0);
+    grad.addColorStop(0, '#59e6ff');
+    grad.addColorStop(1, '#ff4fd8');
+    g.fillStyle = grad;
+    g.font = '700 84px "Barlow Condensed", Impact, sans-serif';
+    g.fillText(brand.toUpperCase(), 80, 150);
+    g.fillStyle = '#ffffff';
+    g.font = '700 96px "Barlow Condensed", Impact, sans-serif';
+    g.fillText(String(ending.title || 'WASTED').toUpperCase(), 80, 330);
+    g.fillStyle = 'rgba(255,255,255,.72)';
+    g.font = '400 34px "Kumbh Sans", system-ui, sans-serif';
+    g.fillText(String(ending.subtitle || 'You have been pranked.'), 80, 400);
+    g.fillStyle = '#ffd7f6';
+    g.font = '600 30px "Kumbh Sans", system-ui, sans-serif';
+    g.fillText(url.replace(/^https?:\/\//, ''), 80, 500);
+    g.fillStyle = 'rgba(255,255,255,.35)';
+    g.font = '400 22px "Kumbh Sans", system-ui, sans-serif';
+    g.fillText('UNOFFICIAL PARODY · NOT AFFILIATED WITH ANY GAME PUBLISHER', 80, 570);
+    cvs.toBlob((blob) => {
+      if (!blob) { toast('分享卡生成失败，可尝试截图'); return; }
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'prank-share-card.png';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+      if (typeof toast === 'function') toast('已保存分享卡');
+    }, 'image/png');
+  };
+
   const showEnding = () => {
     if (endingShown) return;
     endingShown = true;
@@ -767,6 +818,7 @@
     if (SFX) SFX.stopBeds();
 
     const ending = CFG.ending || {};
+    const exits = Array.isArray(ending.links) ? ending.links.filter((l) => l && l.url) : [];
     const wrap = el('div');
     wrap.id = 'wasted';
     wrap.innerHTML = `
@@ -775,6 +827,8 @@
       <div class="wasted-actions">
         <button type="button" data-act="replay">${text(ending.replayLabel || 'PLAY AGAIN')}</button>
         <a href="${share ? share.href : '#'}" target="_blank" rel="noopener noreferrer">${text(ending.shareLabel || 'SHARE')}</a>
+        ${ending.shareCard === false ? '' : '<button type="button" data-act="card">SAVE SHARE CARD</button>'}
+        ${exits.map((l) => `<a href="${text(l.url)}" target="_blank" rel="noopener noreferrer">${text(l.label || 'OPEN')}</a>`).join('')}
         <a href="studio.html">MAKE YOUR OWN</a>
       </div>
       ${ending.note ? `<p class="wasted-note">${text(ending.note)}</p>` : ''}
@@ -784,6 +838,9 @@
     wrap.querySelector('[data-act="replay"]').addEventListener('click', () => {
       location.href = location.href.split('?')[0].split('#')[0];
     });
+
+    const cardBtn = wrap.querySelector('[data-act="card"]');
+    if (cardBtn) cardBtn.addEventListener('click', () => saveShareCard(ending));
 
     announce('Ending');
     if (token !== phaseToken) return;
