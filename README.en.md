@@ -165,6 +165,8 @@ Please keep pranks harmless: no scare tactics, fraud, harassment, illegal conten
 | [`SECURITY.md`](SECURITY.md) | How to report vulnerabilities, known risks |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Issue / PR conventions and checklist |
 
+Repo settings already configured: description, homepage `https://www.enqwq.cc.cd/`, 14 topics, Discussions on, latest release `v1.0.2`. Social preview ships as `docs/social-preview.jpg` (1280×640) — upload it once under **Settings → Social preview**.
+
 ## FAQ
 
 - **No sound?** Browsers need one click or key press before audio unlocks — hit START / PLAY once. The mute button sits top-right during the prank, and `M` toggles it.

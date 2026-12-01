@@ -404,6 +404,17 @@ sound: {
 | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) | 社区行为准则 |
 | `.github/ISSUE_TEMPLATE/` | Bug 与功能建议表单，提 Issue 时自动带出必填项 |
 
+### 仓库设置（维护者）
+
+| 项 | 当前值 |
+| --- | --- |
+| Description | 假 3A 游戏启动器整蛊模板（中英一句话） |
+| Homepage | https://www.enqwq.cc.cd/ |
+| Topics | `gta` `prank` `rickroll` `website-template` `static-site` `vanilla-js` `no-dependencies` `pwa` `github-pages` `cloudflare-pages` `meme` `creative-coding` `game-launcher` `april-fools` |
+| Discussions | 已开启（玩法交流、素材分享） |
+| Social preview | 仓库里备好 `docs/social-preview.jpg`（1280×640），在 **Settings → Social preview** 手动上传一次即可 |
+| Releases | `v1.0.2` 带 `gta-prank-port-v1.0.2.zip` |
+
 ## 常见问题
 
 - **打开没声音？** 浏览器要先有一次点击/按键才解锁音频，按一下 START / PLAY 就行；整蛊段右上角有静音键，`M` 也能切。
