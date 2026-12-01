@@ -720,11 +720,37 @@
         playItem(index + 1, token);
       };
       media.addEventListener('ended', advance, { once: true });
+      // 自动播放被浏览器拦截（停在 0 秒且 paused）：2.5 秒后退回文字卡继续往下走
+      after(2500, () => {
+        if (settled || token !== phaseToken) return;
+        if (!media.paused || media.currentTime > 0.2) return;
+        node.dataset.fallback = '1';
+        const note = el('h3');
+        note.textContent = item.fallbackTitle || 'PLAYBACK BLOCKED · 点任意处继续';
+        node.appendChild(note);
+        if (media.tagName === 'AUDIO') media.remove();
+        after(4200, advance);
+      });
       // 素材缺失 / 解码失败：回落文字卡已经出现，留几秒阅读就往下走
       const t0 = Date.now();
+      let blocked = 0;
       const watch = () => {
         if (settled || token !== phaseToken) return;
         if (node.dataset.fallback) { if (media.tagName === 'AUDIO') media.remove(); after(4200, advance); return; }
+        // 自动播放被浏览器拦截：3 秒内停在 0 秒且暂停，就退回文字卡往下走
+        if (media.paused && media.currentTime === 0) {
+          blocked += 1;
+          if (blocked > 15) {
+            node.dataset.fallback = '1';
+            const t = el('h3');
+            t.textContent = item.fallbackTitle || 'PLAYBACK BLOCKED';
+            node.appendChild(t);
+            after(4200, advance);
+            return;
+          }
+        } else {
+          blocked = 0;
+        }
         if (Date.now() - t0 < 4000) { after(200, watch); return; }
         // 兜底：视频过长时最多 90 秒
         after(90000, advance);
@@ -734,6 +760,21 @@
     }
     after(dur * 1000, () => { if (token === phaseToken) playItem(index + 1, token); });
   };
+
+  /* 卡死看门狗：视频因自动播放被拦或 token 被抢占停在 0 秒时，4 秒后强推下一段 */
+  let stallAt = 0;
+  let stallIdx = -1;
+  setInterval(() => {
+    if (prank.hidden || !prankStage) { stallAt = 0; stallIdx = -1; return; }
+    const v = prankStage.querySelector('video');
+    if (!v) { stallAt = 0; stallIdx = -1; return; }
+    if (!(v.paused && v.currentTime < 0.2)) { stallAt = 0; return; }
+    if (!stallAt || stallIdx !== currentPrankIndex) { stallAt = Date.now(); stallIdx = currentPrankIndex; return; }
+    if (Date.now() - stallAt > 4000) {
+      stallAt = 0;
+      playItem(currentPrankIndex + 1, phaseToken);
+    }
+  }, 1000);
 
   const skipItem = () => {
     // 首次设置页打开时，Esc 归它自己处理（返回上一步）
@@ -746,7 +787,7 @@
       fn();
       return;
     }
-    if (phaseToken < 2) return;
+    if (phaseToken < 2 && prank.hidden) return;
     const token = ++phaseToken;
     clearAll();
     cue('down');
