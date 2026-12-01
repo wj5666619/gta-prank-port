@@ -22,7 +22,7 @@
 | 项 | 值 |
 | --- | --- |
 | 在线演示 | https://www.enqwq.cc.cd/ （Cloudflare Pages，绑定本仓库 `main`，push 自动发布） |
-| 项目说明页 | https://www.enqwq.cc.cd/about.html |
+| 项目说明页 | https://www.enqwq.cc.cd/about |
 | 仓库 | https://github.com/wj5666619/gta-prank-port |
 | 版本 | `v1.0.2`，改动见 [`CHANGELOG.md`](CHANGELOG.md)，压缩包见 [Releases](https://github.com/wj5666619/gta-prank-port/releases) |
 | 技术栈 | 纯 HTML/CSS/JS，无框架、无包管理器、无构建步骤 |
@@ -73,7 +73,7 @@ studio 播完会弹出复刻的七步设置页——选完才真正开片：
 
 ![Studio](docs/shot-studio.jpg)
 
-站上还有一页项目说明 [`/about.html`](https://www.enqwq.cc.cd/about.html)：玩法、能改什么、素材来源与版权边界一次讲完，适合直接发给被整蛊的人看。
+站上还有一页项目说明 [`/about.html`](https://www.enqwq.cc.cd/about)：玩法、能改什么、素材来源与版权边界一次讲完，适合直接发给被整蛊的人看。
 
 音效不用准备任何素材，默认就是实时合成的；`studio.html` 里可以逐条试听、调音量、换成自己的 WAV：
 

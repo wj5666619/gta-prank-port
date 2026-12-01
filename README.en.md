@@ -20,7 +20,7 @@ A purely static, dependency-free, **zero-third-party-request** prank site templa
 | Item | Value |
 | --- | --- |
 | Live demo | https://www.enqwq.cc.cd/ (Cloudflare Pages, builds straight from `main`) |
-| About page | https://www.enqwq.cc.cd/about.html |
+| About page | https://www.enqwq.cc.cd/about |
 | Repository | https://github.com/wj5666619/gta-prank-port |
 | Version | `v1.0.2` — see [`CHANGELOG.md`](CHANGELOG.md) and [Releases](https://github.com/wj5666619/gta-prank-port/releases) |
 | Stack | plain HTML/CSS/JS — no framework, no package manager, no build step |
