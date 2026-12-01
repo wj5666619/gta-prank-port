@@ -1,0 +1,80 @@
+#!/usr/bin/env node
+/**
+ * 把站点地址从默认的 GitHub Pages 子路径，改成你自己的独立域名。
+ *
+ *   node scripts/set-site-url.mjs https://prank.example.com
+ *   node scripts/set-site-url.mjs https://prank.example.com --dry
+ *
+ * 会改写：index.html 的 og:url / og:image / twitter:image / canonical、
+ *        studio.html 的分享链接、robots.txt 的 Sitemap、sitemap.xml 的 loc、
+ *        site.webmanifest 的 start_url/scope、README 里的演示地址，
+ *        并写入 CNAME（GitHub Pages 认这个文件来绑定自定义域名）。
+ *
+ * 用完后记得把改动提交上去；GitHub 仓库 Settings → Pages → Custom domain
+ * 里填同一个域名，并勾上 Enforce HTTPS。
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+
+const ROOT = path.resolve(import.meta.dirname, '..');
+const OLD = 'https://wj5666619.github.io/gta-prank-port';
+
+const raw = process.argv[2];
+const dry = process.argv.includes('--dry');
+if (!raw) {
+  console.error('用法: node scripts/set-site-url.mjs https://你的域名 [--dry]');
+  process.exit(1);
+}
+
+let site;
+try {
+  site = new URL(raw);
+} catch {
+  console.error(`不是合法地址: ${raw}`);
+  process.exit(1);
+}
+if (!/^https?:$/.test(site.protocol)) {
+  console.error('只支持 http/https 地址');
+  process.exit(1);
+}
+if (site.pathname !== '/' || site.search || site.hash) {
+  console.error('只填协议加域名，不要带路径或参数，例如 https://prank.example.com');
+  process.exit(1);
+}
+
+const origin = site.origin;
+const host = site.host;
+
+/** 只替换 URL 前缀，保留后面的路径 */
+const swap = (text) => text.split(OLD).join(origin);
+
+const targets = ['index.html', 'studio.html', 'robots.txt', 'sitemap.xml', 'site.webmanifest', 'README.md'];
+let touched = 0;
+
+for (const file of targets) {
+  const full = path.join(ROOT, file);
+  if (!fs.existsSync(full)) continue;
+  const before = fs.readFileSync(full, 'utf8');
+  let after = swap(before);
+
+  if (file === 'site.webmanifest') {
+    after = after.replace(/"start_url":\s*"[^"]*"/, `"start_url": "${origin}/"`)
+                 .replace(/"scope":\s*"[^"]*"/, `"scope": "${origin}/"`);
+  }
+
+  if (after !== before) {
+    touched++;
+    const changed = before.split('\n').length;
+    if (!dry) fs.writeFileSync(full, after);
+    console.log(`${dry ? '将改' : '已改'} ${file}${dry ? `（约 ${changed} 行）` : ''}`);
+  }
+}
+
+const cname = path.join(ROOT, 'CNAME');
+if (!dry) fs.writeFileSync(cname, host + '\n');
+console.log(`${dry ? '将写' : '已写'} CNAME → ${host}`);
+
+console.log(`\n完成：站点地址 ${OLD} → ${origin}`);
+if (touched === 0) console.log('（没有文件命中旧地址，请确认之前没有手动改过）');
+console.log('下一步：git add -A && git commit -m "chore: 绑定自定义域名"，然后推送；');
+console.log('并在 GitHub 仓库 Settings → Pages → Custom domain 填同一个域名、勾上 Enforce HTTPS。');

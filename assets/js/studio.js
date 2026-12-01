@@ -374,16 +374,45 @@
   };
 
   /* ---------- 导入 / 导出 ---------- */
-  const exportConfig = () => {
+  const configText = () => {
     const body = JSON.stringify(state, null, 2);
-    const text = `/* Prank Port · config（由 studio 导出，直接替换根目录 config.js 即可） */\nwindow.PRANK_CONFIG = ${body};\n`;
-    const blob = new Blob([text], { type: 'text/javascript;charset=utf-8' });
+    return `/* Prank Port · config（由 studio 导出，直接替换根目录 config.js 即可） */\nwindow.PRANK_CONFIG = ${body};\n`;
+  };
+
+  const download = (blob, name) => {
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'config.js';
+    a.download = name;
     a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  };
+
+  const exportConfig = () => {
+    download(new Blob([configText()], { type: 'text/javascript;charset=utf-8' }), 'config.js');
     toast('已导出 config.js');
+  };
+
+  /* 导出 ZIP：config.js + 拖进来的素材，解压覆盖仓库根目录就能用 */
+  const exportZip = async () => {
+    const ff = window.fflate;
+    if (!ff) { toast('ZIP 库未加载，请用「下载 config.js」'); return; }
+    const files = { 'config.js': ff.strToU8(configText()) };
+    const notice = [];
+    for (const [name, file] of droppedFiles) {
+      const path = 'assets/media/' + name;
+      const hits = JSON.stringify(state).includes(path);
+      if (!hits) { notice.push(name); continue; }
+      try {
+        files[path] = new Uint8Array(await file.arrayBuffer());
+      } catch {
+        toast('读取失败：' + name);
+      }
+    }
+    const zipped = ff.zipSync(files, { level: 0 });
+    download(new Blob([zipped], { type: 'application/zip' }), 'prank-port-media.zip');
+    const n = Object.keys(files).length - 1;
+    toast(n ? `已导出 ZIP：config.js + ${n} 个素材` : '已导出 ZIP（只含 config.js，先拖素材进来才会带文件）');
+    if (notice.length) console.info('这些拖入的文件已不在配置里，未打包：', notice.join(', '));
   };
 
   const importFile = async (file) => {
@@ -414,6 +443,9 @@
   const btnExport = $('#btn-export');
   if (btnExport) btnExport.addEventListener('click', exportConfig);
 
+  const btnZip = $('#btn-zip');
+  if (btnZip) btnZip.addEventListener('click', exportZip);
+
   const fileImport = $('#file-import');
   if (fileImport) fileImport.addEventListener('change', () => importFile(fileImport.files[0]));
 
@@ -429,6 +461,8 @@
   /* ---------- 拖拽素材 + 主题预设 ---------- */
   const dz = $('#dropzone');
   const dzPreview = $('#drop-preview');
+  /* 拖进来的原始文件留着，导出 ZIP 时一起打包 */
+  const droppedFiles = new Map();
   const slugName = (n) => String(n || 'clip').toLowerCase()
     .replace(/[^\w.\-]+/g, '-').replace(/^-+|-+$/g, '') || 'clip';
 
@@ -446,6 +480,7 @@
         const type = ({ image: 'image', video: 'video', audio: 'audio' })[kind];
         if (!type) { toast('只支持图片 / 视频 / 音频：' + file.name); return; }
         const name = slugName(file.name);
+        droppedFiles.set(name, file);
         const item = { type, src: 'assets/media/' + name, caption: '' };
         if (!state.prank) state.prank = { items: [] };
         if (!Array.isArray(state.prank.items)) state.prank.items = [];
@@ -467,7 +502,7 @@
       renderLists();
       scheduleSave();
       paint();
-      toast('已加入整蛊段，导出后把文件放到 assets/media/');
+      toast('已加入整蛊段，点「导出 ZIP」会连素材一起打包');
     });
   }
 

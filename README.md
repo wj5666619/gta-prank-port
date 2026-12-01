@@ -10,6 +10,8 @@
 > 线上演示：https://wj5666619.github.io/gta-prank-port/
 >
 > 项目交流群（Telegram）：https://t.me/wj5666619gta
+>
+> English: [README.en.md](README.en.md) · 版本记录：[CHANGELOG.md](CHANGELOG.md)
 
 一个纯静态、零依赖、**零外链**的整蛊网站模板：**前段（加载页 / 封面 / 片头 / 七步首次设置页）使用与参考站同一批画面素材、并按量出的数值复刻版式；尾段（整蛊内容）完全由你的图片、视频、音频和文字卡驱动。** 全流程带一套 WebAudio 实时合成的音效层，仓库里没有任何音频文件；结局二维码由仓库内置的 MIT 库本地生成，断网也能扫。
 
@@ -278,9 +280,9 @@ sound: {
 | 片头长度 | 完整 4 分钟主档 | 只播 0–39s（37s 切 PRESENTS、39s 收片），避免几百 MB 空转 |
 | `wasted` 收尾 | 独立的 `wasted.mp4` | 自绘的 `WASTED` 结局页，带重播/分享/自定义出口 |
 | 整蛊内容 | 站点自带 | 完全由你的 `prank.items` 决定（默认 Rickroll 位） |
+| 设置项生效 | 真的改按键、字幕、亮度 | 只记录选项，不改画面（这是整蛊模板，不是游戏） |
 
 > 参考站当前版本已不再出现 `Pass it on` / `Y` 提示（线上 HTML 匹配 0 次），页脚只剩 `Share on X`；本项目不虚构这个交互，分享仍走页脚 `X` 键 + 结局页分享卡。
-| 设置项生效 | 真的改按键、字幕、亮度 | 只记录选项，不改画面（这是整蛊模板，不是游戏） |
 
 ---
 
@@ -340,7 +342,9 @@ sound: {
 - [ ] 手柄（Gamepad API）与键盘绑定设置页
 - [ ] 视频封面（`cover.art` 支持 mp4）
 - [ ] 多语言文案包
-- [x] 一键生成分享卡（canvas，结局页 `SAVE SHARE CARD`）`n- [x] 结局页自定义出口（`ending.links`）`n- [x] Studio 里一键开关七步设置页 / 分享卡
+- [x] 一键生成分享卡（canvas，结局页 `SAVE SHARE CARD`）
+- [x] 结局页自定义出口（`ending.links`）
+- [x] Studio 里一键开关七步设置页 / 分享卡
 
 ## 交流与反馈
 
@@ -367,6 +371,7 @@ sound: {
 
 - **主题预设**：地址加 `?preset=office`（公司年会）/ `campus`（校园社团）/ `couple`（情侣互整），整蛊段文案直接换成对应骨架；Studio 顶部「主题预设」下拉可一键套用到 `prank.items`。
 - **拖拽上传**：Studio 顶部虚线框把图片 / 视频 / 音频拖进去，会自动追加到整蛊段并在左侧预览；导出 `config.js` 后把同名文件放进 `assets/media/` 就生效。
+- **导出 ZIP**：Studio 右上角「导出 ZIP」会把当前 `config.js` 和你拖进来的素材打进一个 `prank-port-media.zip`——只打包配置里还在用的文件，解压后按目录覆盖到仓库根即可，不用再手动搬素材。
 - **二维码分享**：结局页自动生成二维码，内容就是当前地址（带 `?to=` 时也会一起带上），旁边有 `COPY LINK`。二维码由 `assets/vendor/qr/`（MIT，qrcode-generator 1.4.4）在本地画成 SVG，不请求 `api.qrserver.com` 之类的第三方服务，内网、断网、被墙环境都能扫。
 - **竖屏素材**：`assets/media/rickroll-vertical.mp4` 是 9:16 版本；不换文件也行，窄屏下 `.prank-media` 已改为 `object-fit: cover`，不会留黑边。
 - **整蛊段控制条**：视频段落右下角有迷你控制条——暂停 / 继续、可点可拖的进度条、`当前 / 总时长`；按空格暂停、按 `→` 跳过当前段。暂停时不会触发自动推进或卡死看门狗，关掉它就设 `options.prankControls: false`。
@@ -376,3 +381,5 @@ sound: {
 - **PWA 离线**：`sw.js` 缓存首屏静态资源，四段前段视频首次请求后入库，二次打开基本秒开；更新 HTML 仍是网络优先，不会卡在旧版本。
 - **冒烟测试**：`.github/workflows/smoke.yml` 用 Playwright 在每次 push 跑一遍「加载页 / 设置页（含解释文案）/ 整蛊控制条与暂停 / 结局 + 分享卡 + 本地二维码 / Studio 拖拽区」，并额外断言**所有网络请求同源**：仓库里一旦有人塞了第三方图片、字体或二维码服务，CI 立刻变红。截图作为 artifact 上传，坏了直接看红。
 - **细节**：`sitemap.xml`、`robots.txt`、`404.html`（自动回首页）；微信内打开会在底部提示「点右上角用浏览器打开」。
+- **换独立域名**：`node scripts/set-site-url.mjs https://你的域名` 会把 `og:url` / `og:image` / `canonical` / `robots.txt` / `sitemap.xml` / `site.webmanifest` / README 里的演示地址一次改完，并写好 `CNAME`；加 `--dry` 可以先看要改哪些文件。改完推送，再去仓库 **Settings → Pages** 填同一个域名并勾上 Enforce HTTPS。
+- **发版记录**：改动都记在 [`CHANGELOG.md`](CHANGELOG.md)；英文说明见 [`README.en.md`](README.en.md)。

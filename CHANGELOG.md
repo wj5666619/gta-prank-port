@@ -1,0 +1,39 @@
+# Changelog
+
+版本号遵循 [SemVer](https://semver.org/lang/zh-CN/)；只发静态站点，所以打 tag 即视为一次发布。
+
+## [1.0.0] — 2026-12-01
+
+首个完整版本：一个纯静态、零依赖、零第三方请求的假 3A 启动器整蛊模板。
+
+### 前段（复刻）
+
+- 加载页：假加载阶段日志、6px 进度条、`READY TO START`（36% 解锁，与参考站一致）、12s 换焦点的 4K→720p 自托管视频。
+- 封面：key art + `PLAY PRANK`、页脚 `Share on X` / `JOIN TELEGRAM` 键帽、假访客计数。
+- 片头：`studio.mp4`（15s）→ `opening.mp4`（0–39s，37s 切 PRESENTS），四段视频重压到 720p / 30fps，总计 5.8 MB。
+- 七步首次设置页：navigation / type / subtitles / brightness / finish / legal / terms，支持方向键、`Enter`、`Esc`，`R` 复位亮度，Photosensitivity 5 秒倒计时；背景 scenery 按同一组元素名与坐标自绘，不引用参考站 CSS。
+
+### 尾段（自定义）
+
+- `prank.items` 支持 `text` / `image` / `video` / `audio` / `embed`，可配 `duration`、`caption`、`loop`、`keepMuted`、`fallbackTitle/Body`（素材缺失时退化成字卡，不黑屏）。
+- `ending.title`、`ending.links`、`SAVE SHARE CARD`（canvas 1200×630）、本地二维码（MIT 库在仓库里算 SVG，不请求第三方）。
+- 出厂内容为 Rickroll 位：`rickroll.mp4` + 同名 `rickroll.webm`（VP9/Opus，开源 Chromium 也能播）+ 9:16 竖版，全部由本项目生成（CC0 占位），同名覆盖即可换成自己的剪辑。
+
+### 音效
+
+- `assets/js/sfx.js` 用 WebAudio 实时合成 13 条 UI cue 与 3 套底音，仓库内零音频文件；`M` 静音、状态存 `localStorage`，整蛊段有声时底音自动 duck。
+- 想用自己的声音：`sound.files` 填 cue → WAV 地址即可逐条覆盖。
+
+### 工程
+
+- **Studio**：可视化改文案/素材/时长，主题预设（office / campus / couple）、拖拽上传、预览、下载 `config.js`、**导出 ZIP**（`fflate` 打包配置 + 已拖入素材，只带仍被引用的文件）。
+- **PWA**：`sw.js` 缓存首屏；带 `?v=` 的请求网络优先，发版后不会卡在旧代码（v1.0.0 修）。
+- **CI**：`pages.yml` 发布、`smoke.yml`（Playwright 五段 + 暂停断言 + 全站同源断言）、`link-check.yml`（每周 + 配置改动时巡检外链）。
+- **细节**：`sitemap.xml` / `robots.txt` / `404.html`、微信内打开提示、`prefers-reduced-motion`、字体 base64 内嵌、整蛊段迷你控制条（暂停/继续 + 可拖进度 + 空格/`→` 快捷键，且与卡死看门狗互不干扰）。
+- **移动端**：竖屏弹 `ROTATE TO LANDSCAPE`（可「仍然竖屏继续」，记在 `localStorage`，`?rotate=0` 直接跳过）；横屏按 `min(宽,高)` 等比缩放整套 1920×1080 画布，不再被裁。
+- **自定义域名**：`scripts/set-site-url.mjs` 一条命令改完 `og:url`/`canonical`/`sitemap`/`robots`/`manifest`/README 并写 `CNAME`。
+
+### 文档与合规
+
+- 中文 `README.md` + 英文 `README.en.md`、`DISCLAIMER.md`、`CONTRIBUTING.md`、`CODE_OF_CONDUCT.md`、Issue / PR 模板。
+- 双许可：代码 MIT，自制素材 CC0；沿用的参考站画面（四段前段视频 + 封面）单独标注、不纳入 CC0，商用前请替换。

@@ -1,0 +1,129 @@
+# Prank Port · a fake triple-A launcher that ends in a prank
+
+[![Live demo](https://img.shields.io/badge/demo-live-brightgreen?style=flat-square)](https://wj5666619.github.io/gta-prank-port/)
+[![Pages](https://github.com/wj5666619/gta-prank-port/actions/workflows/pages.yml/badge.svg)](https://github.com/wj5666619/gta-prank-port/actions/workflows/pages.yml)
+[![Link check](https://github.com/wj5666619/gta-prank-port/actions/workflows/link-check.yml/badge.svg)](https://github.com/wj5666619/gta-prank-port/actions/workflows/link-check.yml)
+[![Smoke](https://github.com/wj5666619/gta-prank-port/actions/workflows/smoke.yml/badge.svg)](https://github.com/wj5666619/gta-prank-port/actions/workflows/smoke.yml)
+[![License: MIT](https://img.shields.io/badge/code-MIT-blue?style=flat-square)](LICENSE)
+[![Assets: CC0](https://img.shields.io/badge/assets-CC0-lightgrey?style=flat-square)](LICENSE-ASSETS.md)
+[![Telegram](https://img.shields.io/badge/Telegram-join-2CA5E0?style=flat-square&logo=telegram)](https://t.me/wj5666619gta)
+
+> Live: https://wj5666619.github.io/gta-prank-port/
+> Community (Telegram): https://t.me/wj5666619gta
+> 中文说明：[README.md](README.md)
+
+A purely static, dependency-free, **zero-third-party-request** prank site template. The front half — loading screen, cover, opening film, seven-step first-run setup — reproduces the reference site's layout with the same footage and measured values; the tail — the actual prank — is entirely your images, videos, audio and text cards. All sound is synthesised live with WebAudio (the repo ships no audio files), and the ending QR code is drawn locally by a bundled MIT library, so it still scans offline.
+
+![loading](docs/shot-loading.jpg)
+
+## What it does
+
+1. **Loading** — pseudo-progress bar, fake stage log, `READY TO START` at 36 % (same threshold as the reference).
+2. **Cover** — key art with a `PLAY PRANK` button and an "unaffiliated" disclaimer.
+3. **Cinema** — two self-hosted clips (15 s + first 39 s of the opening), then the seven-step setup dialog.
+4. **Setup** — navigation / type / subtitles / brightness / finish / legal / terms, keyboard-driven, results stored in `localStorage` only (they change nothing on screen; it is part of the act).
+5. **Prank** — your `prank.items`: `text` / `image` / `video` / `audio` / `embed`, each with an optional duration, caption and 404-safe fallback card.
+6. **Ending** — `WASTED` (renameable), replay, share card export, and a locally generated QR code.
+
+![ending](docs/shot-ending.jpg)
+
+## Quick start
+
+```bash
+# Option A: double-click index.html — fonts are inlined, file:// works
+# Option B: any static server (closer to production)
+python -m http.server 8080   # then open http://localhost:8080
+```
+
+Three ways to customise, lightest first:
+
+1. Edit `config.js` in the repo root and refresh.
+2. Open `studio.html`: change copy, media and timings visually, hit **Preview**, then **Download config.js** or **Export ZIP**.
+3. Drop your files into `assets/media/` and reference them by relative path.
+
+## Repo layout
+
+```
+prank-port/
+├── index.html            # loading → cover → cinema → setup → prank → ending
+├── studio.html           # visual config editor (drag & drop, presets, ZIP export)
+├── config.js             # the single source of truth
+├── assets/
+│   ├── css/              # app.css, setup.css, fonts.css (base64), studio.css
+│   ├── js/               # launch.js, setup.js, sfx.js (WebAudio only), studio.js
+│   ├── img/              # self-made logo, cover, loading art, calibration, icons
+│   ├── vendor/           # qr/ (qrcode-generator 1.4.4, MIT), zip/ (fflate 0.8.2, MIT)
+│   └── media/            # your prank media (rickroll.* placeholder included)
+├── scripts/              # check-links.mjs, smoke.mjs, set-site-url.mjs
+├── docs/                 # README screenshots + demo.gif
+└── .github/workflows/    # pages.yml, link-check.yml, smoke.yml
+```
+
+## Configuration
+
+| Key | What it does | Default |
+| --- | --- | --- |
+| `brand.title` | Browser title | `Prank Port` |
+| `brand.playLabel` | Cover CTA label | `PLAY PRANK` |
+| `brand.affiliation` | Bottom-right disclaimer | `Unaffiliated with Rockstar Games` |
+| `brand.followLabel` / `followUrl` | Footer handle + link | `JOIN TELEGRAM` + community |
+| `media.loading` / `title` | Loading video / animated cover title | `assets/media/cinema/*.mp4` |
+| `media.film.studio` / `opening` | PLAY film, opening reel | `assets/media/cinema/*.mp4` |
+| `media.openingStop` | Seconds to cut the opening | `39` |
+| `loading.readyAt` | Progress % that unlocks Start | `36` |
+| `setup.enabled` / `remember` | Show the seven-step dialog / persist choices | `true` / `true` |
+| `prank.bgm` / `bgmVolume` | Optional music under the prank | empty / `0.8` |
+| `prank.items[]` | `text` / `image` / `video` / `audio` / `embed` + `duration`, `caption`, `loop`, `keepMuted`, `fallbackTitle` | one video + one card |
+| `ending.title` | Ending headline | `WASTED` |
+| `ending.links[]` | Extra buttons under the ending | empty |
+| `options.muted` / `prankControls` / `jokeBadge` / `shareQr` | Default mute, playback controls, corner badge, ending QR | `true` |
+| `sound.enabled` / `master` / `files` / `volumes` | SFX switch, volume, cue overrides | `true` / `0.85` / `{}` |
+
+Cues (`ready`, `confirm`, `whoosh`, `sting`, `glitch`, `tab`, `option`, `adjust`, `down`, `impact`, `up`, `tick`) map to the reference site's UI sounds; point `sound.files.confirm` at a WAV to replace the synthesised one.
+
+### URL switches
+
+`?fast=1` speeds everything up · `?phase=loading|cover|cinema|menu|prank` jumps to a stage · `?to=2` starts at the 2nd prank item · `?preset=office|campus|couple` loads a copy preset · `?nosetup=1` skips the setup dialog · `?rotate=0` suppresses the portrait hint.
+
+## Deploy
+
+1. Push the folder to a repo's `main` branch.
+2. **Settings → Pages → Source: GitHub Actions** (a ready `pages.yml` is included), or deploy from the branch.
+3. Open `https://<user>.github.io/<repo>/`.
+
+Custom domain: run `node scripts/set-site-url.mjs https://your.domain` (add `--dry` first) — it rewrites `og:url`, `og:image`, `canonical`, `robots.txt`, `sitemap.xml`, `site.webmanifest` and the README demo links, and writes `CNAME`. Then set the same domain in **Settings → Pages** and tick *Enforce HTTPS*.
+
+## CI
+
+- **pages.yml** — builds and publishes on every push to `main`.
+- **smoke.yml** — Playwright walks loading → setup → prank controls (including the pause assertion) → ending + share card + local QR → Studio drop zone, and asserts **every request stays same-origin**.
+- **link-check.yml** — weekly (and on config changes) external-link sweep; red means a link died.
+
+> Playwright's bundled Chromium has no H.264, so the prank video ships both `rickroll.mp4` and `rickroll.webm`; the WebM is what keeps CI green.
+
+## Differences from the reference site
+
+| Area | Reference | This project |
+| --- | --- | --- |
+| Setup background | 95 KB hand-written `scenery.css` | CSS scenery redrawn from the same element names and coordinates |
+| Opening length | Full 4-minute reel | 0–39 s (PRESENTS cut at 37 s, out at 39 s) |
+| `wasted` | Separate `wasted.mp4` | Self-drawn `WASTED` ending page with replay / share / custom exits |
+| Prank content | Built in | Entirely your `prank.items` (Rickroll slot by default) |
+| Setup choices | Actually change input, subtitles, brightness | Recorded only — this is a prank template, not a game |
+
+## Licensing
+
+- **Code**: MIT (`LICENSE`).
+- **Self-made assets** (logo, calibration art, fallback illustrations, placeholder video/audio, screenshots): CC0 (`LICENSE-ASSETS.md`).
+- **Front-half footage** (loading / title / studio / opening) and the cover art are re-hosted for demo purposes only; rights stay with the original site. Replace them with your own material before commercial use or redistribution.
+- **Prank media**: the bundled `rickroll.*` is an original placeholder generated by this project (CC0). Your own edit stays yours.
+- Fonts: Barlow Condensed and Kumbh Sans, SIL Open Font License 1.1.
+- Full terms: [`DISCLAIMER.md`](DISCLAIMER.md).
+
+Please keep pranks harmless: no scare tactics, fraud, harassment, illegal content or anything involving minors, and never use someone's real photos or private data as the punchline.
+
+## Links
+
+- Changelog: [`CHANGELOG.md`](CHANGELOG.md)
+- 中文说明：[`README.md`](README.md)
+- Telegram: https://t.me/wj5666619gta

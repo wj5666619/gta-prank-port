@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" sizes="180x180">
 <link rel="stylesheet" href="assets/css/studio.css?v=20261201b">
 <script src="config.js?v=20261201c"></script>
-<script src="assets/js/presets.js?v=20261201b"></script>
+<script src="assets/js/presets.js?v=20261201d"></script>
 </head>
 <body>
 <header class="topbar">
@@ -22,6 +22,7 @@
   </div>
   <div class="actions">
     <button type="button" id="btn-preview" class="primary">预览</button>
+    <button type="button" id="btn-zip">导出 ZIP</button>
     <button type="button" id="btn-export">下载 config.js</button>
     <label class="btn-file">导入<input type="file" id="file-import" accept=".js,.json,.txt"></label>
     <button type="button" id="btn-clear" class="ghost">清除预览</button>
@@ -35,7 +36,7 @@
 <div class="dropzone" id="dropzone">
   <div class="dz-text">
     <b>把图片 / 视频 / 音频拖到这里</b>
-    <span>会自动追加到整蛊段；导出 config.js 后把同名文件放进 <code>assets/media/</code> 即可生效</span>
+    <span>会自动追加到整蛊段；点右上角「导出 ZIP」连素材一起打包，解压覆盖仓库即可</span>
   </div>
   <label class="dz-preset">主题预设
     <select id="preset-select">
@@ -178,10 +179,12 @@
 <input type="file" id="file-pick" accept="image/*,video/*,audio/*" hidden>
 <div class="toast" id="toast" hidden></div>
 
-<script src="assets/js/sfx.js?v=20261201b" defer></script>
-<script src="assets/js/studio.js?v=20261201b" defer></script>
+<script src="assets/vendor/zip/fflate.js?v=20261201d" defer></script>
+<script src="assets/js/sfx.js?v=20261201d" defer></script>
+<script src="assets/js/studio.js?v=20261201d" defer></script>
 </body>
 </html>
+
 
 
 

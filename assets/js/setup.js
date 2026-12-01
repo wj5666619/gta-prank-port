@@ -98,8 +98,10 @@
     const frame = document.getElementById('frame');
     if (!frame) return;
     const box = frame.getBoundingClientRect();
-    const s = box.width / 1920;
+    // 同时受宽高约束：手机横屏（844×390）按高度缩，不然 1080 的画布会上下被裁掉
+    const s = Math.min(box.width / 1920, box.height / 1080);
     menu.style.setProperty('--menu-scale', String(s));
+    menu.style.setProperty('--menu-x', ((box.width - 1920 * s) / 2).toFixed(1) + 'px');
     menu.style.setProperty('--menu-y', ((box.height - 1080 * s) / 2).toFixed(1) + 'px');
   };
 

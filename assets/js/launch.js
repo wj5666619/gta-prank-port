@@ -1145,17 +1145,30 @@
     });
   }
 
-  /* 竖屏提示 */
+  /* 竖屏提示：默认弹全屏提示劝横屏，可以「仍然竖屏继续」，选择记在本机 */
   const rotate = $('#rotate-screen');
+  const ROTATE_KEY = 'prankPort:portraitOk';
+  const rotateSkipped = () => {
+    if (params.get('rotate') === '0') return true;
+    try { return localStorage.getItem(ROTATE_KEY) === '1'; } catch { return false; }
+  };
   const checkOrientation = () => {
     if (!rotate) return;
-    const needs = isTouch && innerWidth < 820 && innerHeight > innerWidth;
+    const needs = innerWidth < 820 && innerHeight > innerWidth && !rotateSkipped();
     if (needs && !rotate.open) { try { rotate.showModal(); } catch {} }
     else if (!needs && rotate.open) rotate.close();
   };
+  const skipRotate = $('#rotate-skip');
+  if (skipRotate) skipRotate.addEventListener('click', () => {
+    try { localStorage.setItem(ROTATE_KEY, '1'); } catch { /* 忽略 */ }
+    if (rotate && rotate.open) rotate.close();
+  });
   window.addEventListener('resize', checkOrientation);
   window.addEventListener('orientationchange', checkOrientation);
+  window.addEventListener('pageshow', checkOrientation);
   checkOrientation();
+  // 有些内置浏览器首帧拿到的尺寸是 0 或旧值，半秒后再核对一次
+  setTimeout(checkOrientation, 600);
 
   /* 字体 */
   if (document.fonts && document.fonts.load) {

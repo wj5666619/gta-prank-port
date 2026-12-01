@@ -31,7 +31,7 @@ const MEDIA = [
   './assets/media/rickroll.mp4',
   './assets/media/rickroll.webm',
 ];
-const CACHE = 'prank-port-v2';
+const CACHE = 'prank-port-v3';
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
@@ -62,6 +62,17 @@ self.addEventListener('fetch', (e) => {
     })));
     return;
   }
+  // 带 ?v= 版本号的请求走「网络优先」：发版后必须能拿到新代码，离线时再退回缓存
+  const versioned = new URL(req.url).searchParams.has('v');
+  if (versioned) {
+    e.respondWith(fetch(req).then((res) => {
+      const copy = res.clone();
+      caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
+      return res;
+    }).catch(() => caches.match(req, { ignoreSearch: true })));
+    return;
+  }
+
   // 静态资源忽略 ?v= 版本号也能命中缓存（带版本只是为了让浏览器绕过 HTTP 缓存）
   e.respondWith(caches.match(req, { ignoreSearch: true }).then((hit) => hit || fetch(req)));
 });
