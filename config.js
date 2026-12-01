@@ -23,11 +23,11 @@ window.PRANK_CONFIG = {
   },
 
   /* ---------- 前段素材（全部自托管，零外链、可离线） ---------- */
-  // 4 段视频已重压到 720p / 30fps 放在 assets/media/cinema/（总计 5.8MB），
-  // 字标 logo.svg 与封面 cover.jpg 都是本仓库自制素材，不依赖任何第三方域名。
+  // 4 段视频已重压到 720p / 30fps 放在 assets/media/cinema/（总计 6.6MB，码率与参考站一致），
+  // 字标 logo.svg 为自制；封面 key art 沿用参考站画面，版权归属见 LICENSE-ASSETS.md。
   media: {
     base: '',
-    loading: 'assets/media/cinema/loading.mp4',               // 加载页全屏视频 · 2.2MB
+    loading: 'assets/media/cinema/loading.mp4?v=20261201e',   // 加载页全屏视频 · 3.0MB，与参考站同码率
     title: 'assets/media/cinema/title.mp4',                   // 封面动态标题层 · 0.35MB
     film: {
       studio: 'assets/media/cinema/studio.mp4',               // PLAY 后第一段 · 2.6MB
@@ -36,9 +36,9 @@ window.PRANK_CONFIG = {
     openingStop: 39,                                          // 37s 切 PRESENTS、39s 收片
     poster: 'assets/img/loading-1.jpg',                       // 视频首帧海报，弱网先出图
     logo: 'assets/img/logo.svg',                              // 左上角字标（自制）
-    cover: 'assets/img/cover.jpg',                            // 封面 key art（自制）
+    cover: 'assets/img/cover.jpg?v=20261201e',                // 封面 key art · 1920×1080（沿用参考站画面，见 LICENSE-ASSETS.md）
     localPoster: 'assets/img/loading-1.jpg',
-    localCover: 'assets/img/cover.jpg',
+    localCover: 'assets/img/cover.jpg?v=20261201e',
   },
 
   /* ---------- PLAY 之后的首次设置（复刻段） ---------- */
@@ -86,7 +86,7 @@ window.PRANK_CONFIG = {
 
   /* ---------- 封面（复刻段） ---------- */
   cover: {
-    art: 'assets/img/cover.jpg',   // 远程封面加载失败时的兜底；正常走 media.cover
+    art: 'assets/img/cover.jpg?v=20261201e',   // 远程封面加载失败时的兜底；正常走 media.cover
   },
 
   /* ---------- 过场（复刻段：黑场字卡） ---------- */

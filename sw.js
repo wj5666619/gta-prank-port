@@ -31,7 +31,7 @@ const MEDIA = [
   './assets/media/rickroll.mp4',
   './assets/media/rickroll.webm',
 ];
-const CACHE = 'prank-port-v3';
+const CACHE = 'prank-port-v4';
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
