@@ -1,6 +1,6 @@
 # 部署与域名
 
-站点地址已经统一改成 `https://minitoolbox.ipv64.de/`（`index.html` 的 `og:url` / `og:image` / `canonical`、`robots.txt`、`sitemap.xml`、`site.webmanifest`）。换别的域名只需一条命令：
+站点地址已经统一改成 `https://www.enqwq.cc.cd/`（`index.html` 的 `og:url` / `og:image` / `canonical`、`robots.txt`、`sitemap.xml`、`site.webmanifest`）。换别的域名只需一条命令：
 
 ```bash
 node scripts/set-site-url.mjs https://你的域名      # 加 --no-cname 表示不写 CNAME
@@ -115,7 +115,7 @@ server {
    | --- | --- | --- |
    | CNAME | `minitoolbox` | `wj5666619.github.io` |
 
-2. 跑 `node scripts/set-site-url.mjs https://minitoolbox.ipv64.de`（**不带** `--no-cname`）生成 `CNAME`，推送。
+2. 跑 `node scripts/set-site-url.mjs https://www.enqwq.cc.cd`（**不带** `--no-cname`）生成 `CNAME`，推送。
 3. 仓库 **Settings → Pages → Custom domain** 填 `minitoolbox.ipv64.de`，勾 **Enforce HTTPS**，等证书签发（通常几分钟）。
 
 > 顺序很重要：**先改 DNS，再推 `CNAME`**。反过来的话 GitHub Pages 会立刻切到自定义域名，而解析还没生效，两边都打不开。
@@ -125,9 +125,9 @@ server {
 ## 上线后自检
 
 ```bash
-curl -I https://minitoolbox.ipv64.de/                     # 200 + text/html
-curl -s https://minitoolbox.ipv64.de/config.js | head -3   # 配置能取到
-node scripts/smoke.mjs https://minitoolbox.ipv64.de/      # 五段流程 + 暂停 + 同源断言
+curl -I https://www.enqwq.cc.cd/                     # 200 + text/html
+curl -s https://www.enqwq.cc.cd/config.js | head -3   # 配置能取到
+node scripts/smoke.mjs https://www.enqwq.cc.cd/      # 五段流程 + 暂停 + 同源断言
 ```
 
 再手刷一次：加载页进度条走到底 → `READY TO START` → PLAY → 片头 → 七步设置 → 整蛊 → WASTED + 二维码。

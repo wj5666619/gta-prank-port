@@ -1,13 +1,13 @@
 # Prank Port · 假 3A 启动器整蛊模板
 
-[![在线演示](https://img.shields.io/badge/demo-live-brightgreen?style=flat-square)](https://minitoolbox.ipv64.de/)
+[![在线演示](https://img.shields.io/badge/demo-live-brightgreen?style=flat-square)](https://www.enqwq.cc.cd/)
 [![GitHub Pages](https://github.com/wj5666619/gta-prank-port/actions/workflows/pages.yml/badge.svg)](https://github.com/wj5666619/gta-prank-port/actions/workflows/pages.yml)
 [![Link Check](https://github.com/wj5666619/gta-prank-port/actions/workflows/link-check.yml/badge.svg)](https://github.com/wj5666619/gta-prank-port/actions/workflows/link-check.yml)
 [![Stars](https://img.shields.io/github/stars/wj5666619/gta-prank-port?style=flat-square)](https://github.com/wj5666619/gta-prank-port/stargazers)
 [![License: MIT](https://img.shields.io/badge/code-MIT-blue?style=flat-square)](LICENSE)
 [![Assets: CC0](https://img.shields.io/badge/assets-CC0-lightgrey?style=flat-square)](LICENSE-ASSETS.md)
 [![Telegram](https://img.shields.io/badge/Telegram-join-2CA5E0?style=flat-square&logo=telegram)](https://t.me/wj5666619gta)
-> 线上演示：https://minitoolbox.ipv64.de/
+> 线上演示：https://www.enqwq.cc.cd/
 >
 > 项目交流群（Telegram）：https://t.me/wj5666619gta
 >

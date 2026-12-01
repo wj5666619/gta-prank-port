@@ -17,7 +17,15 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
-const OLD = 'https://wj5666619.github.io/gta-prank-port';
+
+// 旧地址从 index.html 的 canonical 里读，换过几次域名也能继续用
+const idx = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+const canonical = idx.match(/<link rel="canonical" href="([^"]+)"/);
+const OLD = canonical ? new URL(canonical[1]).origin + new URL(canonical[1]).pathname.replace(/\/$/, '') : '';
+if (!OLD) {
+  console.error('index.html 里找不到 canonical，无法判断旧地址；请先手动确认。');
+  process.exit(1);
+}
 
 const raw = process.argv[2];
 const dry = process.argv.includes('--dry');
@@ -48,7 +56,7 @@ const host = site.host;
 /** 只替换 URL 前缀，保留后面的路径 */
 const swap = (text) => text.split(OLD).join(origin);
 
-const targets = ['index.html', 'studio.html', 'robots.txt', 'sitemap.xml', 'site.webmanifest', 'README.md'];
+const targets = ['index.html', 'studio.html', 'robots.txt', 'sitemap.xml', 'site.webmanifest', 'README.md', 'README.en.md', 'docs/DEPLOY.md'];
 let touched = 0;
 
 for (const file of targets) {

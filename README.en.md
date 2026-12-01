@@ -8,7 +8,7 @@
 [![Assets: CC0](https://img.shields.io/badge/assets-CC0-lightgrey?style=flat-square)](LICENSE-ASSETS.md)
 [![Telegram](https://img.shields.io/badge/Telegram-join-2CA5E0?style=flat-square&logo=telegram)](https://t.me/wj5666619gta)
 
-> Live: https://minitoolbox.ipv64.de/
+> Live: https://www.enqwq.cc.cd/
 > Community (Telegram): https://t.me/wj5666619gta
 > 中文说明：[README.md](README.md)
 
