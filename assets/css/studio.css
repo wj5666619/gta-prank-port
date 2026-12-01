@@ -291,3 +291,29 @@ select { appearance: none; background-image: linear-gradient(#140f1c, #140f1c); 
   .col-side { position: static; }
   .topbar { flex-direction: column; align-items: flex-start; }
 }
+
+/* 拖拽区 + 主题预设 */
+.dropzone {
+  margin: 14px auto 0;
+  width: min(1180px, calc(100% - 48px));
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px 18px;
+  align-items: center;
+  padding: 16px 18px;
+  border: 1px dashed rgba(255, 255, 255, .22);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .03);
+  transition: border-color .2s ease, background .2s ease;
+}
+.dropzone.is-over { border-color: #ff7ad9; background: rgba(255, 122, 217, .08); }
+.dropzone .dz-text b { display: block; font-size: 15px; color: #fff; }
+.dropzone .dz-text span { display: block; margin-top: 4px; font-size: 12px; color: #9d92a6; }
+.dropzone code { color: #ffb8ec; }
+.dz-preset { font-size: 12px; color: #bdb0c4; display: flex; align-items: center; gap: 8px; }
+.dz-preset select { background: #1a1222; color: #fff; border: 1px solid rgba(255,255,255,.16); border-radius: 6px; padding: 6px 8px; }
+.drop-preview { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; }
+.drop-preview:empty { display: none; }
+.drop-preview figure { margin: 0; width: 104px; }
+.drop-preview img, .drop-preview video { width: 104px; height: 64px; object-fit: cover; border-radius: 6px; background: #000; }
+.drop-preview figcaption { font-size: 11px; color: #9d92a6; margin-top: 4px; word-break: break-all; }

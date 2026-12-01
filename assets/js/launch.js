@@ -595,7 +595,10 @@
     prankStage.innerHTML = '';
   };
 
-  const items = (CFG.prank.items || []).slice();
+  // ?preset=office|campus|couple 用预设主题包替换整蛊段文案（素材仍可自己换）
+  const presetKey = params.get('preset');
+  const preset = presetKey && window.PRANK_PRESETS ? window.PRANK_PRESETS[presetKey] : null;
+  const items = (preset && Array.isArray(preset.items) ? preset.items : (CFG.prank.items || [])).slice();
 
   /* 素材缺失时的优雅回落：不显示空白/黑屏，换成可读的文字卡 */
   const fallback = (node, item) => {
@@ -898,6 +901,30 @@
     const cardBtn = wrap.querySelector('[data-act="card"]');
     if (cardBtn) cardBtn.addEventListener('click', () => saveShareCard(ending));
 
+    // 结局页二维码：扫码即可把同一条梗发给朋友（?to= 直达会一起带过去）
+    if (ending.shareQr !== false) {
+      const target = (CFG.options && CFG.options.shareUrl) || location.href.split('#')[0];
+      const qr = document.createElement('div');
+      qr.className = 'share-qr';
+      qr.innerHTML = `
+        <div class="qr-head">扫码直达 · 把这条梗发给朋友</div>
+        <img class="qr-img" alt="分享二维码" width="150" height="150"
+             src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=8&data=${encodeURIComponent(target)}">
+        <code class="qr-url">${text(target.replace(/^https?:\/\//, ''))}</code>
+        <button type="button" class="qr-copy" data-act="copy">COPY LINK</button>
+      `;
+      wrap.appendChild(qr);
+      qr.querySelector('.qr-img').addEventListener('error', () => { qr.classList.add('is-failed'); });
+      qr.querySelector('.qr-copy').addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(target);
+          toast('链接已复制');
+        } catch {
+          toast('复制失败，请手动选中');
+        }
+      });
+    }
+
     announce('Ending');
     if (token !== phaseToken) return;
   };
@@ -1050,6 +1077,22 @@
   } else {
     const count = $('#visitor-count');
     if (count) count.hidden = true;
+  }
+
+  /* ---------------- PWA 离线缓存 ---------------- */
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => { /* 忽略：file:// 或不支持时不影响主流程 */ });
+    });
+  }
+
+  /* ---------------- 微信内提示 ---------------- */
+  if (/MicroMessenger/i.test(navigator.userAgent)) {
+    const tip = el('div', 'wechat-tip');
+    tip.id = 'wechat-tip';
+    tip.innerHTML = '微信内无法全屏播放，点右上角 ··· 选择「在浏览器打开」';
+    document.body.appendChild(tip);
+    setTimeout(() => tip.classList.add('is-out'), 9000);
   }
 
   /* ---------------- 调试入口 ---------------- */

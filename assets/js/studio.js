@@ -426,6 +426,64 @@
     toast('已清除本机预览配置，首页将回到 config.js 的内容');
   });
 
+  /* ---------- 拖拽素材 + 主题预设 ---------- */
+  const dz = $('#dropzone');
+  const dzPreview = $('#drop-preview');
+  const slugName = (n) => String(n || 'clip').toLowerCase()
+    .replace(/[^\w.\-]+/g, '-').replace(/^-+|-+$/g, '') || 'clip';
+
+  if (dz) {
+    const over = (on) => dz.classList.toggle('is-over', on);
+    ['dragenter', 'dragover'].forEach((ev) => dz.addEventListener(ev, (e) => { e.preventDefault(); over(true); }));
+    ['dragleave', 'dragend'].forEach((ev) => dz.addEventListener(ev, () => over(false)));
+    dz.addEventListener('drop', (e) => {
+      e.preventDefault();
+      over(false);
+      const files = Array.from((e.dataTransfer && e.dataTransfer.files) || []);
+      if (!files.length) return;
+      files.forEach((file) => {
+        const kind = String(file.type || '').split('/')[0];
+        const type = ({ image: 'image', video: 'video', audio: 'audio' })[kind];
+        if (!type) { toast('只支持图片 / 视频 / 音频：' + file.name); return; }
+        const name = slugName(file.name);
+        const item = { type, src: 'assets/media/' + name, caption: '' };
+        if (!state.prank) state.prank = { items: [] };
+        if (!Array.isArray(state.prank.items)) state.prank.items = [];
+        state.prank.items.push(item);
+        const url = URL.createObjectURL(file);
+        if (dzPreview) {
+          const fig = document.createElement('figure');
+          if (type === 'video') {
+            fig.innerHTML = '<video src="' + url + '" muted playsinline preload="metadata"></video><figcaption></figcaption>';
+          } else if (type === 'audio') {
+            fig.innerHTML = '<figcaption class="audio-chip">♪ </figcaption>';
+          } else {
+            fig.innerHTML = '<img alt="" src="' + url + '"><figcaption></figcaption>';
+          }
+          fig.querySelector('figcaption').textContent = name;
+          dzPreview.appendChild(fig);
+        }
+      });
+      renderLists();
+      scheduleSave();
+      paint();
+      toast('已加入整蛊段，导出后把文件放到 assets/media/');
+    });
+  }
+
+  const presetSel = $('#preset-select');
+  if (presetSel) presetSel.addEventListener('change', () => {
+    const key = presetSel.value;
+    const pack = key && window.PRANK_PRESETS ? window.PRANK_PRESETS[key] : null;
+    if (!pack) { toast('未选择预设'); return; }
+    state.prank = state.prank || {};
+    state.prank.items = JSON.parse(JSON.stringify(pack.items));
+    renderLists();
+    scheduleSave();
+    paint();
+    toast('已套用「' + pack.label + '」文案骨架，素材可继续替换');
+  });
+
   /* ---------- 初始化 ---------- */
   const cueAll = $('#cue-all');
   if (cueAll) cueAll.addEventListener('click', () => {

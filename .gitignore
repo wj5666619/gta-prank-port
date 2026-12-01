@@ -27,3 +27,9 @@ assets/media/*
 # 前段自托管视频（1280p，约 9MB，随仓库发布）
 !assets/media/cinema/
 !assets/media/cinema/*.mp4
+
+# 冒烟测试产物
+smoke/
+package.json
+package-lock.json
+!assets/media/rickroll-vertical.mp4

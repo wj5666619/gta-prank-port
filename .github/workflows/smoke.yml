@@ -1,0 +1,33 @@
+name: Smoke
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Playwright
+        run: |
+          npm init -y >/dev/null 2>&1
+          npm i -D playwright@1.49.1
+          npx playwright install --with-deps chromium
+      - name: Serve site
+        run: |
+          npx --yes http-server . -p 8099 -c-1 > /tmp/server.log 2>&1 &
+          sleep 6
+          curl -sf http://127.0.0.1:8099/index.html > /dev/null
+      - name: Run smoke
+        run: node scripts/smoke.mjs http://127.0.0.1:8099/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: smoke-screens
+          path: smoke/
+          if-no-files-found: ignore

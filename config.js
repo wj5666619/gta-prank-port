@@ -125,6 +125,7 @@ window.PRANK_CONFIG = {
     replayLabel: 'PLAY AGAIN',
     shareLabel: 'SHARE THE PRANK',
     shareCard: true,   // 结局页生成 1200×630 分享卡（纯 canvas，无依赖）
+    shareQr: true,     // 结局页显示二维码 + 复制链接
     // 自定义出口：加多少条就渲染多少个按钮，例如
     // links: [{ label: 'JOIN TELEGRAM', url: 'https://t.me/wj5666619gta' }],
     links: [],

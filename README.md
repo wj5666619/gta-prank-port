@@ -360,3 +360,16 @@ sound: {
 - `?to=2`：跳过前面所有段落，直接从第 2 段整蛊内容开始（1 起算，越界自动夹到首/尾），适合把某个梗单独发给朋友。
 - `options.jokeBadge`：整蛊段左上角 `JUST A PRANK` 角标，默认开；关掉它画面更"像真的"，但对方更容易当真，慎用。
 - 仓库已带 Issue 表单（Bug / 功能建议）、PR 自查清单与 `CODE_OF_CONDUCT.md`；外链巡检除了每周一，改到 `config.js` 或巡检脚本时也会自动跑。
+
+## 预设、拖拽与分享
+
+- **主题预设**：地址加 `?preset=office`（公司年会）/ `campus`（校园社团）/ `couple`（情侣互整），整蛊段文案直接换成对应骨架；Studio 顶部「主题预设」下拉可一键套用到 `prank.items`。
+- **拖拽上传**：Studio 顶部虚线框把图片 / 视频 / 音频拖进去，会自动追加到整蛊段并在左侧预览；导出 `config.js` 后把同名文件放进 `assets/media/` 就生效。
+- **二维码分享**：结局页自动生成二维码，内容就是当前地址（带 `?to=` 时也会一起带上），旁边有 `COPY LINK`。
+- **竖屏素材**：`assets/media/rickroll-vertical.mp4` 是 9:16 版本；不换文件也行，窄屏下 `.prank-media` 已改为 `object-fit: cover`，不会留黑边。
+
+## 离线与工程
+
+- **PWA 离线**：`sw.js` 缓存首屏静态资源，四段前段视频首次请求后入库，二次打开基本秒开；更新 HTML 仍是网络优先，不会卡在旧版本。
+- **冒烟测试**：`.github/workflows/smoke.yml` 用 Playwright 在每次 push 跑一遍「加载页 / 设置页 / 结局 + 分享卡 + 二维码 / Studio 拖拽区」，截图作为 artifact 上传，坏了直接看红。
+- **细节**：`sitemap.xml`、`robots.txt`、`404.html`（自动回首页）；微信内打开会在底部提示「点右上角用浏览器打开」。
