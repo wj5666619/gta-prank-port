@@ -4,7 +4,7 @@
 [![GitHub Pages](https://github.com/wj5666619/gta-prank-port/actions/workflows/pages.yml/badge.svg)](https://github.com/wj5666619/gta-prank-port/actions/workflows/pages.yml)
 [![Smoke](https://github.com/wj5666619/gta-prank-port/actions/workflows/smoke.yml/badge.svg)](https://github.com/wj5666619/gta-prank-port/actions/workflows/smoke.yml)
 [![Link Check](https://github.com/wj5666619/gta-prank-port/actions/workflows/link-check.yml/badge.svg)](https://github.com/wj5666619/gta-prank-port/actions/workflows/link-check.yml)
-[![Version](https://img.shields.io/badge/version-1.0.1-informational?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.0.2-informational?style=flat-square)](CHANGELOG.md)
 [![Stars](https://img.shields.io/github/stars/wj5666619/gta-prank-port?style=flat-square)](https://github.com/wj5666619/gta-prank-port/stargazers)
 [![License: MIT](https://img.shields.io/badge/code-MIT-blue?style=flat-square)](LICENSE)
 [![Assets: CC0](https://img.shields.io/badge/assets-CC0-lightgrey?style=flat-square)](LICENSE-ASSETS.md)
@@ -24,7 +24,7 @@
 | 在线演示 | https://www.enqwq.cc.cd/ （Cloudflare Pages，绑定本仓库 `main`，push 自动发布） |
 | 项目说明页 | https://www.enqwq.cc.cd/about.html |
 | 仓库 | https://github.com/wj5666619/gta-prank-port |
-| 版本 | `v1.0.1`，改动见 [`CHANGELOG.md`](CHANGELOG.md)，压缩包见 [Releases](https://github.com/wj5666619/gta-prank-port/releases) |
+| 版本 | `v1.0.2`，改动见 [`CHANGELOG.md`](CHANGELOG.md)，压缩包见 [Releases](https://github.com/wj5666619/gta-prank-port/releases) |
 | 技术栈 | 纯 HTML/CSS/JS，无框架、无包管理器、无构建步骤 |
 | 首屏体积 | HTML + CSS + JS 原始 231 KB（字体 base64 内嵌，gzip 后约 90 KB）；前段视频按需加载，全站素材合计 10.9 MB |
 | 浏览器 | Chrome / Edge / Safari 15+ / Firefox 100+；iOS 需横屏 |
