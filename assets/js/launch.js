@@ -1111,12 +1111,12 @@
         playTitleMotion();
         break;
       }
-      case 'cinema': {
+      case 'menu': {
         phaseToken = 2; loading.classList.add('is-out'); hud.hidden = true;
         stopFocusCycle();
         if (loadingVideo) { try { loadingVideo.pause(); } catch { /* 忽略 */ } }
         cover.hidden = true; footer.hidden = false;
-        runCinema(2);
+        if (window.PRANK_SETUP) window.PRANK_SETUP.open(); else runCinema(2);
         break;
       }
       case 'prank': {

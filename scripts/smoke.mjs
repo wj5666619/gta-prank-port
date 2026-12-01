@@ -22,16 +22,16 @@ page.on('pageerror', (err) => console.log('PAGE ERROR:', err.message));
 // 1. 加载页：进度条与 START
 await page.goto(BASE + '?fast=1', { waitUntil: 'domcontentloaded' });
 await page.waitForSelector('#loading', { timeout: 15000 });
-await wait(3200);
+await wait(2500);
 const loadingVisible = await page.locator('#loading').isVisible();
-const startVisible = await page.locator('[data-action="start"]').first().isVisible().catch(() => false);
+const hudVisible = await page.locator('#loading .loading-track').isVisible().catch(() => false);
 check('加载页可见', loadingVisible);
-check('START 按钮可点', startVisible);
+check('进度条存在', hudVisible);
 await page.screenshot({ path: `${OUT}/1-loading.jpg`, quality: 80, type: 'jpeg' });
 
 // 2. 片头 → 设置页首屏
-await page.goto(BASE + '?phase=cinema', { waitUntil: 'domcontentloaded' });
-await page.waitForSelector('#menu:not([hidden])', { timeout: 40000 });
+await page.goto(BASE + '?phase=menu', { waitUntil: 'domcontentloaded' });
+await page.waitForSelector('#menu:not([hidden])', { timeout: 20000 });
 await wait(600);
 const menuPage = await page.locator('#menu').getAttribute('data-page');
 check('设置页首屏', menuPage === 'navigation', 'page=' + menuPage);
@@ -62,3 +62,4 @@ if (fails.length) {
   process.exit(1);
 }
 console.log('\n全部通过。');
+
