@@ -15,8 +15,8 @@ window.PRANK_CONFIG = {
     portNote: 'Reverse-engineered browser port',
     affiliation: 'Unaffiliated with Rockstar Games',
     playLabel: 'PLAY PRANK',
-    followLabel: 'FOLLOW @YOURNAME',
-    followUrl: 'https://x.com/yourname',
+    followLabel: 'JOIN TELEGRAM',
+    followUrl: 'https://t.me/wj5666619gta',
     countLabel: "PRANK'S COUNT",
     countStart: 1284000,            // 访客数起始值（会缓慢自增）
     onlineStart: 42,

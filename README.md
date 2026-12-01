@@ -104,7 +104,7 @@ prank-port/
 | `portNote` | 启动条左侧小字 | `Reverse-engineered browser port` |
 | `playLabel` | 封面主按钮 | `PLAY PRANK` |
 | `affiliation` | 右下角免责小字 | `Unaffiliated with Rockstar Games` |
-| `followLabel / followUrl` | 页脚 handle 文案与链接 | 自行替换 |
+| `followLabel / followUrl` | 页脚 handle 文案与链接 | `JOIN TELEGRAM` + 项目群 |
 | `countLabel` | 假访客计数标签 | `PRANK'S COUNT` |
 
 ### `media` 前段真实素材（外链）
