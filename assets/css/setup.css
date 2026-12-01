@@ -366,6 +366,31 @@
   letter-spacing: .52px;
 }
 
+/* 选项页的提示：这些设置只是片头观感，别让人以为调错了 */
+#menu .setup-note {
+  position: absolute;
+  left: 50%;
+  top: 692px;
+  right: auto;
+  bottom: auto;
+  transform: translateX(-50%);
+  max-width: 920px;
+  margin: 0;
+  text-align: center;
+  font: 400 18px/1.5 var(--sans);
+  letter-spacing: .4px;
+  color: rgba(255, 255, 255, .34);
+}
+
+/* 亮度页的中部是滑块，提示改到左下角 */
+#menu .setup-note--left {
+  left: 33px;
+  top: 1002px;
+  transform: none;
+  text-align: left;
+  max-width: 880px;
+}
+
 /* ---------- 右下动作条 ---------- */
 #menu .game-actions {
   --nav-height: 41px;

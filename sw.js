@@ -7,10 +7,19 @@ const CORE = [
   './config.js',
   './assets/css/app.css',
   './assets/css/setup.css',
+  './assets/css/studio.css',
+  './assets/css/fonts.css',
   './assets/js/sfx.js',
   './assets/js/setup.js',
   './assets/js/launch.js',
   './assets/js/presets.js',
+  './assets/js/studio.js',
+  './assets/vendor/qr/qrcode.js',
+  './assets/vendor/qr/qrcode_UTF8.js',
+  './assets/img/logo.svg',
+  './assets/img/calibration.svg',
+  './assets/img/cover.jpg',
+  './assets/img/loading-1.jpg',
   './assets/img/icon-192.png',
   './assets/img/icon-512.png',
 ];
@@ -21,7 +30,7 @@ const MEDIA = [
   './assets/media/cinema/opening.mp4',
   './assets/media/rickroll.mp4',
 ];
-const CACHE = 'prank-port-v1';
+const CACHE = 'prank-port-v2';
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
@@ -52,5 +61,6 @@ self.addEventListener('fetch', (e) => {
     })));
     return;
   }
-  e.respondWith(caches.match(req).then((hit) => hit || fetch(req)));
+  // 静态资源忽略 ?v= 版本号也能命中缓存（带版本只是为了让浏览器绕过 HTTP 缓存）
+  e.respondWith(caches.match(req, { ignoreSearch: true }).then((hit) => hit || fetch(req)));
 });

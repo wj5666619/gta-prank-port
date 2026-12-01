@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <rect width="1920" height="1080" fill="#0a0810"/>
+  <g fill="none" stroke="#ffffff" stroke-opacity=".07" stroke-width="2">
+    <path d="M0 540h1920M960 0v1080"/>
+    <rect x="80" y="80" width="1760" height="920"/>
+  </g>
+  <g transform="translate(960 470)" fill="#ffffff" fill-opacity=".16">
+    <circle r="120" fill="none" stroke="#ffffff" stroke-opacity=".13" stroke-width="3"/>
+    <path d="M0-86 74 68-74 68z" stroke="#ffffff" stroke-opacity=".14" stroke-width="2" fill="none"/>
+    <circle r="26"/>
+  </g>
+  <text x="960" y="700" text-anchor="middle" fill="#ffffff" fill-opacity=".1"
+        font-family="Arial, sans-serif" font-size="34" letter-spacing="10">ADJUST UNTIL BARELY VISIBLE</text>
+</svg>

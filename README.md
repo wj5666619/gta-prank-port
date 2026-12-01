@@ -11,9 +11,9 @@
 >
 > 项目交流群（Telegram）：https://t.me/wj5666619gta
 
-一个纯静态、零依赖的整蛊网站模板：**前段（加载页 / 封面 / 片头 / 七步首次设置页）直接使用参考站同一批视频与图片素材、并按量出的数值复刻版式；尾段（整蛊内容）完全由你的图片、视频、音频和文字卡驱动。** 全流程带一套 WebAudio 实时合成的音效层，仓库里没有任何音频文件。
+一个纯静态、零依赖、**零外链**的整蛊网站模板：**前段（加载页 / 封面 / 片头 / 七步首次设置页）使用与参考站同一批画面素材、并按量出的数值复刻版式；尾段（整蛊内容）完全由你的图片、视频、音频和文字卡驱动。** 全流程带一套 WebAudio 实时合成的音效层，仓库里没有任何音频文件；结局二维码由仓库内置的 MIT 库本地生成，断网也能扫。
 
-> **复刻边界**：加载页、封面动态标题、PLAY 后的 studio 与片头四段视频已压缩成 1280p 自托管在 `assets/media/cinema/`（总计约 9MB，片头只保留 0–39s），不再依赖对方的视频 CDN；左上角字标与封面 key art 仍是外链（加载失败自动回落 `assets/img` 里的自制图）。版式、字号、间距、动画节奏按页面量出的数值还原。整蛊段和结局不抄内容，只借用同样的排版语言——图片、视频、音频、字卡都是你自己的。
+> **复刻边界**：加载页、封面动态标题、PLAY 后的 studio 与片头四段视频已重压成 720p / 30fps 自托管在 `assets/media/cinema/`（总计 5.8MB，片头只保留 0–39s），字标 `logo.svg`、封面 `cover.jpg`、亮度校准图全部是仓库自制文件——整个站点不再向任何第三方域名发请求。版式、字号、间距、动画节奏按页面量出的数值还原。整蛊段和结局不抄内容，只借用同样的排版语言——图片、视频、音频、字卡都是你自己的。
 >
 > 片头按参考站节奏只走前 39 秒（37s 切 PRESENTS 字幕场、39s 收片），不会播完那段 4 分钟的主档。
 >
@@ -96,7 +96,8 @@ prank-port/
 │   │   ├── sfx.js          # 音效层（WebAudio 实时合成，无音频文件）
 │   │   └── studio.js       # 编辑器逻辑
 │   ├── fonts/              # 字体源文件（保留，方便替换）
-│   ├── img/                # 自制插画：封面 + 3 张加载图 + favicon
+│   ├── img/                # 自制素材：logo.svg + 封面 + 3 张加载图 + 校准图 + 图标
+│   ├── vendor/qr/          # 本地二维码库（MIT，qrcode-generator 1.4.4）
 │   └── media/              # 放你的整蛊素材（见 README）
 ├── docs/                   # README 截图
 └── .github/workflows/pages.yml
@@ -118,20 +119,20 @@ prank-port/
 | `followLabel / followUrl` | 页脚 handle 文案与链接 | `JOIN TELEGRAM` + 项目群 |
 | `countLabel` | 假访客计数标签 | `PRANK'S COUNT` |
 
-### `media` 前段素材（视频已自托管）
+### `media` 前段素材（全部自托管，零外链）
 
-四段视频压到 1280p 放在 `assets/media/cinema/`，仓库自带、离线可跑；字标与 key art 仍走外链并带回退：
+四段视频重压到 720p / 30fps 放在 `assets/media/cinema/`，字标、封面、校准图都在 `assets/img/`，仓库自带、离线可跑：
 
 | 字段 | 用途 | 默认 |
 | --- | --- | --- |
-| `loading` | 加载页全屏视频 | `assets/media/cinema/loading.mp4`（3.0MB） |
-| `title` | 封面上的动态标题层 | `assets/media/cinema/title.mp4`（0.6MB） |
-| `film.studio` | PLAY 之后第一段 | `assets/media/cinema/studio.mp4`（4.1MB，15.2s） |
-| `film.opening` | 片头（只留前 `openingStop` 秒） | `assets/media/cinema/opening.mp4`（1.3MB，39s） |
+| `loading` | 加载页全屏视频 | `assets/media/cinema/loading.mp4`（2.2MB） |
+| `title` | 封面上的动态标题层 | `assets/media/cinema/title.mp4`（0.35MB） |
+| `film.studio` | PLAY 之后第一段 | `assets/media/cinema/studio.mp4`（2.6MB，15.2s） |
+| `film.opening` | 片头（只留前 `openingStop` 秒） | `assets/media/cinema/opening.mp4`（0.66MB，39s） |
 | `openingStop` | 收片时间点，对齐参考站 37s 切场、39s 收片 | `39` |
 | `poster` | 视频首帧海报（弱网先出图） | `assets/img/loading-1.jpg` |
-| `logo` / `cover` | 字标 / 封面 key art（外链，失败回退） | 参考站资源 |
-| `localPoster` / `localCover` | 断网兜底图 | `assets/img/loading-1.jpg` / `cover.jpg` |
+| `logo` / `cover` | 左上角字标 / 封面 key art | `assets/img/logo.svg` / `cover.jpg`（均自制） |
+| `localPoster` / `localCover` | 兜底图（保留字段，默认与上面一致） | `assets/img/loading-1.jpg` / `cover.jpg` |
 
 想整段替换成自己的片子，直接把同名 mp4 丢进 `assets/media/cinema/`，或在 `config.js` 里改成任意相对/绝对地址。
 
@@ -321,10 +322,11 @@ sound: {
 
 ## 合规与边界
 
-这个仓库只提供**外壳和机制**，不含任何第三方商标、角色或影视素材文件：
+这个仓库只提供**外壳和机制**，代码与自制素材开源；沿用参考站的画面素材仅作整蛊演示：
 
-- 前段四段视频（loading / title / studio / opening 前 39s）已压缩转存到 `assets/media/cinema/` 作为**自托管**素材，避免外链失效；这些画面内容的权利归原站，仓库只作整蛊演示用途，商用或再分发前请务必替换为你自己的素材。字标与封面 key art 仍走外链并带回退。
-- `assets/img/` 下的封面、加载插画、`og-cover.jpg` 分享封面都是本项目生成的原创插画，可以自由替换成你自己的图。
+- 前段四段视频（loading / title / studio / opening 前 39s）已重压转存到 `assets/media/cinema/` 作为**自托管**素材，避免外链失效；这些画面内容的权利归原站，仓库只作整蛊演示用途，商用或再分发前请务必替换为你自己的素材。
+- 左上角字标 `assets/img/logo.svg`、亮度校准 `assets/img/calibration.svg`、加载插画 `loading-1..3.jpg`、`og-cover.jpg` 都是本项目自制文件，以 CC0 释出，可自由替换。
+- 封面 `assets/img/cover.jpg` 沿用参考站位图画面（权利归原站，不属于 CC0）；想彻底规避，把它换你自己的图即可，`config.cover.art` 和 `config.media.cover` 都指向同一路径。
 - `assets/media/rickroll.mp4` / `rickroll.mp3` 默认是本项目生成的原创占位素材（纯代码绘制画面 + 程序合成音轨，CC0），不含任何第三方片段；换成你自己的剪辑时同名覆盖，版权仍归你。
 - 默认文案保留了 `Unaffiliated with Rockstar Games` 之类的免责句和「MAKE YOUR OWN」出口，请按你的实际用途调整，别把它说成官方产品。
 - 整蛊内容请避开恐吓、诈骗、骚扰、违法与未成年人不宜内容；不要用他人的真实照片/隐私信息做梗。
@@ -365,11 +367,12 @@ sound: {
 
 - **主题预设**：地址加 `?preset=office`（公司年会）/ `campus`（校园社团）/ `couple`（情侣互整），整蛊段文案直接换成对应骨架；Studio 顶部「主题预设」下拉可一键套用到 `prank.items`。
 - **拖拽上传**：Studio 顶部虚线框把图片 / 视频 / 音频拖进去，会自动追加到整蛊段并在左侧预览；导出 `config.js` 后把同名文件放进 `assets/media/` 就生效。
-- **二维码分享**：结局页自动生成二维码，内容就是当前地址（带 `?to=` 时也会一起带上），旁边有 `COPY LINK`。
+- **二维码分享**：结局页自动生成二维码，内容就是当前地址（带 `?to=` 时也会一起带上），旁边有 `COPY LINK`。二维码由 `assets/vendor/qr/`（MIT，qrcode-generator 1.4.4）在本地画成 SVG，不请求 `api.qrserver.com` 之类的第三方服务，内网、断网、被墙环境都能扫。
 - **竖屏素材**：`assets/media/rickroll-vertical.mp4` 是 9:16 版本；不换文件也行，窄屏下 `.prank-media` 已改为 `object-fit: cover`，不会留黑边。
+- **整蛊段控制条**：视频段落右下角有迷你控制条——暂停 / 继续、可点可拖的进度条、`当前 / 总时长`；按空格暂停、按 `→` 跳过当前段。暂停时不会触发自动推进或卡死看门狗，关掉它就设 `options.prankControls: false`。
 
 ## 离线与工程
 
 - **PWA 离线**：`sw.js` 缓存首屏静态资源，四段前段视频首次请求后入库，二次打开基本秒开；更新 HTML 仍是网络优先，不会卡在旧版本。
-- **冒烟测试**：`.github/workflows/smoke.yml` 用 Playwright 在每次 push 跑一遍「加载页 / 设置页 / 结局 + 分享卡 + 二维码 / Studio 拖拽区」，截图作为 artifact 上传，坏了直接看红。
+- **冒烟测试**：`.github/workflows/smoke.yml` 用 Playwright 在每次 push 跑一遍「加载页 / 设置页（含解释文案）/ 整蛊控制条与暂停 / 结局 + 分享卡 + 本地二维码 / Studio 拖拽区」，并额外断言**所有网络请求同源**：仓库里一旦有人塞了第三方图片、字体或二维码服务，CI 立刻变红。截图作为 artifact 上传，坏了直接看红。
 - **细节**：`sitemap.xml`、`robots.txt`、`404.html`（自动回首页）；微信内打开会在底部提示「点右上角用浏览器打开」。

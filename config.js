@@ -22,21 +22,21 @@ window.PRANK_CONFIG = {
     onlineStart: 42,
   },
 
-  /* ---------- 前段素材（视频已自托管，图片仍走远端 + 本地兜底） ---------- */
-  // 4 段视频已压缩转存到 assets/media/cinema/（1280p，总计约 9MB），不再依赖对方 CDN；
-  // 字标与 key art 仍为外链，加载失败会自动回落到本地自制素材。
+  /* ---------- 前段素材（全部自托管，零外链、可离线） ---------- */
+  // 4 段视频已重压到 720p / 30fps 放在 assets/media/cinema/（总计 5.8MB），
+  // 字标 logo.svg 与封面 cover.jpg 都是本仓库自制素材，不依赖任何第三方域名。
   media: {
     base: '',
-    loading: 'assets/media/cinema/loading.mp4',               // 加载页全屏视频 · 3.0MB
-    title: 'assets/media/cinema/title.mp4',                   // 封面动态标题层 · 0.6MB
+    loading: 'assets/media/cinema/loading.mp4',               // 加载页全屏视频 · 2.2MB
+    title: 'assets/media/cinema/title.mp4',                   // 封面动态标题层 · 0.35MB
     film: {
-      studio: 'assets/media/cinema/studio.mp4',               // PLAY 后第一段 · 4.1MB
-      opening: 'assets/media/cinema/opening.mp4',             // 只切 0–39s · 1.3MB
+      studio: 'assets/media/cinema/studio.mp4',               // PLAY 后第一段 · 2.6MB
+      opening: 'assets/media/cinema/opening.mp4',             // 只切 0–39s · 0.66MB
     },
     openingStop: 39,                                          // 37s 切 PRESENTS、39s 收片
     poster: 'assets/img/loading-1.jpg',                       // 视频首帧海报，弱网先出图
-    logo: 'https://grandtheftgta.com/assets/download-logo.png',
-    cover: 'https://grandtheftgta.com/assets/cover.webp',
+    logo: 'assets/img/logo.svg',                              // 左上角字标（自制）
+    cover: 'assets/img/cover.jpg',                            // 封面 key art（自制）
     localPoster: 'assets/img/loading-1.jpg',
     localCover: 'assets/img/cover.jpg',
   },
@@ -125,7 +125,7 @@ window.PRANK_CONFIG = {
     replayLabel: 'PLAY AGAIN',
     shareLabel: 'SHARE THE PRANK',
     shareCard: true,   // 结局页生成 1200×630 分享卡（纯 canvas，无依赖）
-    shareQr: true,     // 结局页显示二维码 + 复制链接
+    shareQr: true,     // 结局页显示二维码 + 复制链接（本地生成，不需要外网）
     // 自定义出口：加多少条就渲染多少个按钮，例如
     // links: [{ label: 'JOIN TELEGRAM', url: 'https://t.me/wj5666619gta' }],
     links: [],
@@ -154,6 +154,7 @@ window.PRANK_CONFIG = {
     muted: false,           // 默认有声；用户按 M 的静音选择会记在本机
     showVisitorCount: true, // 页脚假访客数
     jokeBadge: true,        // 整蛊段左上角 JUST A PRANK 角标（避免对方当真）
+    prankControls: true,    // 整蛊视频的暂停/进度条（空格暂停，→ 跳过，也可关掉）
     shareUrl: '',           // 分享链接，留空则用当前地址
   },
 };

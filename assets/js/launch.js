@@ -679,6 +679,82 @@
     return node;
   };
 
+  /* 整蛊视频的迷你控制条：暂停/继续 + 进度条 + 时间码
+     空格键暂停，→ 跳过当前段；暂停时不会触发自动推进（不打断观众的耐心） */
+  const wireControls = (node, video) => {
+    if (CFG.options && CFG.options.prankControls === false) return;
+    const bar = el('div', 'prank-ctl');
+    const toggle = el('button', 'ctl-toggle');
+    toggle.type = 'button';
+    toggle.setAttribute('aria-label', '暂停 / 继续');
+    toggle.textContent = '❚❚';
+    const track = el('div', 'ctl-track');
+    const fill = el('i', 'ctl-fill');
+    track.appendChild(fill);
+    const time = el('span', 'ctl-time', '0:00 / 0:00');
+    bar.appendChild(toggle);
+    bar.appendChild(track);
+    bar.appendChild(time);
+    node.appendChild(bar);
+
+    const fmt = (s) => {
+      if (!Number.isFinite(s) || s < 0) return '0:00';
+      const m = Math.floor(s / 60);
+      const ss = Math.floor(s % 60);
+      return m + ':' + String(ss).padStart(2, '0');
+    };
+    const paint = () => {
+      const d = video.duration || 0;
+      const t = video.currentTime || 0;
+      fill.style.width = (d ? Math.min(100, (t / d) * 100) : 0).toFixed(2) + '%';
+      time.textContent = fmt(t) + ' / ' + fmt(d);
+    };
+    video.addEventListener('timeupdate', paint);
+    video.addEventListener('loadedmetadata', paint);
+    video.addEventListener('durationchange', paint);
+
+    const hold = (on) => {
+      node.dataset.hold = on ? '1' : '0';
+      toggle.textContent = on ? '▶' : '❚❚';
+      toggle.setAttribute('aria-label', on ? '继续播放' : '暂停');
+    };
+    toggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (video.paused) {
+        const p = video.play();
+        if (p && p.catch) p.catch(() => {});
+        hold(false);
+        cue('tab', .35);
+      } else {
+        video.pause();
+        hold(true);
+        cue('down', .35);
+      }
+    });
+    track.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const r = track.getBoundingClientRect();
+      if (!r.width || !Number.isFinite(video.duration)) return;
+      const ratio = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+      video.currentTime = video.duration * ratio;
+      paint();
+    });
+    const onKey = (e) => {
+      if (prank.hidden || !node.isConnected) return;
+      const menuNode = $('#menu');
+      if (menuNode && !menuNode.hidden) return;
+      if (e.code === 'Space') { e.preventDefault(); toggle.click(); }
+      else if (e.code === 'ArrowRight') { e.preventDefault(); skipItem(); }
+    };
+    document.addEventListener('keydown', onKey);
+    const mo = new MutationObserver(() => {
+      if (node.isConnected) return;
+      document.removeEventListener('keydown', onKey);
+      mo.disconnect();
+    });
+    mo.observe(prankStage, { childList: true });
+  };
+
   const runPrank = (token) => {
     prank.hidden = false;
     phaseToken = token;
@@ -711,6 +787,8 @@
     const node = buildItem(item);
     prankStage.appendChild(node);
     requestAnimationFrame(() => node.classList.add('is-live'));
+    const vidNode = node.querySelector('video');
+    if (vidNode) wireControls(node, vidNode);
 
     const reveal = { text: 'tab', image: 'option', video: 'option', audio: 'adjust', embed: 'tab' };
     if (index === 0) {
@@ -732,6 +810,8 @@
       let settled = false;
       const advance = () => {
         if (settled || token !== phaseToken) return;
+        // 观众手动暂停了：不推进，等他按继续
+        if (node.dataset.hold === '1') { after(900, advance); return; }
         settled = true;
         playItem(index + 1, token);
       };
@@ -739,6 +819,7 @@
       // 自动播放被浏览器拦截（停在 0 秒且 paused）：2.5 秒后退回文字卡继续往下走
       after(2500, () => {
         if (settled || token !== phaseToken) return;
+        if (node.dataset.hold === '1') return;
         if (!media.paused || media.currentTime > 0.2) return;
         node.dataset.fallback = '1';
         const note = el('h3');
@@ -752,6 +833,7 @@
       let blocked = 0;
       const watch = () => {
         if (settled || token !== phaseToken) return;
+        if (node.dataset.hold === '1') { after(300, watch); return; }
         if (node.dataset.fallback) { if (media.tagName === 'AUDIO') media.remove(); after(4200, advance); return; }
         // 自动播放被浏览器拦截：3 秒内停在 0 秒且暂停，就退回文字卡往下走
         if (media.paused && media.currentTime === 0) {
@@ -784,6 +866,8 @@
     if (prank.hidden || !prankStage) { stallAt = 0; stallIdx = -1; return; }
     const v = prankStage.querySelector('video');
     if (!v) { stallAt = 0; stallIdx = -1; return; }
+    // 手动按了暂停：不算卡死
+    if (v.closest('.prank-item') && v.closest('.prank-item').dataset.hold === '1') { stallAt = 0; return; }
     if (!(v.paused && v.currentTime < 0.2)) { stallAt = 0; return; }
     if (!stallAt || stallIdx !== currentPrankIndex) { stallAt = Date.now(); stallIdx = currentPrankIndex; return; }
     if (Date.now() - stallAt > 4000) {
@@ -862,6 +946,20 @@
     }, 'image/png');
   };
 
+  /* 本地二维码：assets/vendor/qr/qrcode.js（MIT）现算现画，不发任何外网请求 */
+  const localQrSvg = (data) => {
+    const q = window.qrcode;
+    if (typeof q !== 'function') return '';
+    try {
+      const code = q(0, 'M');
+      code.addData(data);
+      code.make();
+      return code.createSvgTag({ cellSize: 3, margin: 3, scalable: true });
+    } catch {
+      return '';
+    }
+  };
+
   const showEnding = () => {
     if (endingShown) return;
     endingShown = true;
@@ -908,13 +1006,15 @@
       qr.className = 'share-qr';
       qr.innerHTML = `
         <div class="qr-head">扫码直达 · 把这条梗发给朋友</div>
-        <img class="qr-img" alt="分享二维码" width="150" height="150"
-             src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=8&data=${encodeURIComponent(target)}">
+        <div class="qr-code" role="img" aria-label="分享二维码"></div>
         <code class="qr-url">${text(target.replace(/^https?:\/\//, ''))}</code>
         <button type="button" class="qr-copy" data-act="copy">COPY LINK</button>
       `;
       wrap.appendChild(qr);
-      qr.querySelector('.qr-img').addEventListener('error', () => { qr.classList.add('is-failed'); });
+      const host = qr.querySelector('.qr-code');
+      const markup = localQrSvg(target);
+      if (markup) host.innerHTML = markup;
+      else qr.classList.add('is-failed');
       qr.querySelector('.qr-copy').addEventListener('click', async () => {
         try {
           await navigator.clipboard.writeText(target);

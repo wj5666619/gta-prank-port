@@ -129,6 +129,7 @@
       + '<div class="dots">' + dots + '</div>'
       + (key === 'navigation' ? '<div class="minimap"><span class="map-pin">▲</span></div>' : '')
       + '<p class="help">' + esc(opt.help[idx]) + '</p>'
+      + '<p class="setup-note">' + esc(SETUP.note || '这几项只影响片头画面与字幕的观感，不影响结局，也不影响你在整蛊段放的内容。') + '</p>'
       + '<div class="game-actions">' + promptBtn('continue', 'Continue', 'Enter ↵') + back + '</div>'
       + '</div>';
   };
@@ -137,7 +138,7 @@
     const v = Number(prefs.brightness);
     const fill = (v / 30) * 100;
     return '<div class="menu-layout">'
-      + '<img class="calibration" alt="" draggable="false" src="https://grandtheftgta.com/assets/calibration.svg" style="filter:brightness(' + (0.6 + v / 30 * 0.8).toFixed(2) + ')">'
+      + '<img class="calibration" alt="" draggable="false" src="assets/img/calibration.svg" style="filter:brightness(' + (0.6 + v / 30 * 0.8).toFixed(2) + ')">'
       + '<section class="brightness-box">'
       + '<h1 class="small-title">Brightness</h1>'
       + '<div class="range-panel">'
@@ -145,6 +146,7 @@
       + '<input id="brightness" type="range" min="0" max="30" value="' + v + '" style="--fill:' + fill + '%">'
       + '</div>'
       + '<p>Adjust the value until the symbol is barely visible.</p>'
+      + '<p class="setup-note setup-note--left">亮度只影响片头画面，不会改你系统的屏幕亮度。</p>'
       + '</section>'
       + '<div class="game-actions stack">'
       + '<span class="brightness-adjust"><span class="button-label">Adjust</span>'
