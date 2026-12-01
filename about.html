@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>关于 Prank Port · 假 3A 启动器整蛊模板</title>
+<meta name="description" content="Prank Port 是一个纯静态、零外链的假 3A 游戏启动器整蛊模板：前段按参考站复刻，尾段换成你自己的图片、视频、音频与字卡。">
+<link rel="canonical" href="https://www.enqwq.cc.cd/about.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.enqwq.cc.cd/about.html">
+<meta property="og:site_name" content="Prank Port">
+<meta property="og:title" content="关于 Prank Port · 假 3A 启动器整蛊模板">
+<meta property="og:description" content="前段复刻假启动器，尾段换成你自己的整蛊素材。纯静态、零外链、可离线。">
+<meta property="og:image" content="https://www.enqwq.cc.cd/assets/img/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="关于 Prank Port · 假 3A 启动器整蛊模板">
+<meta name="twitter:description" content="前段复刻假启动器，尾段换成你自己的整蛊素材。纯静态、零外链、可离线。">
+<meta name="twitter:image" content="https://www.enqwq.cc.cd/assets/img/og-cover.jpg">
+<meta name="theme-color" content="#150f1c">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="assets/img/favicon-16.png" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="assets/css/fonts.css?v=20261201e">
+<style>
+  :root{
+    --ink:#f6f1fb;
+    --dim:rgba(246,241,251,.62);
+    --line:rgba(255,255,255,.14);
+    --panel:rgba(255,255,255,.04);
+    --accent:#ff8be0;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:#150f1c;color:var(--ink)}
+  body{
+    font-family:"Kumbh Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:
+      radial-gradient(120% 90% at 12% 0%, #4a2a5e 0%, transparent 55%),
+      radial-gradient(110% 80% at 92% 8%, #5c2445 0%, transparent 52%),
+      #150f1c;
+    min-height:100vh;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{width:min(980px,92vw);margin:0 auto;padding:clamp(32px,5vw,72px) 0 clamp(48px,7vw,96px)}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,52px)}
+  .brand{display:flex;align-items:center;gap:14px}
+  .brand img{width:46px;height:46px;border-radius:12px;display:block}
+  .brand b{font-family:"Barlow Condensed","Kumbh Sans",sans-serif;font-size:22px;letter-spacing:.16em;text-transform:uppercase}
+  .nav{display:flex;gap:10px;flex-wrap:wrap}
+  .nav a{
+    display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:2px solid rgba(255,255,255,.55);
+    color:var(--ink);text-decoration:none;font-family:"Barlow Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase;font-size:14px;
+    transition:background .18s,border-color .18s,transform .18s;
+  }
+  .nav a:hover{background:rgba(255,255,255,.1);border-color:#fff;transform:translateY(-1px)}
+  .nav a.primary{border-color:#fff;background:rgba(255,255,255,.12)}
+  h1{
+    font-family:"Barlow Condensed","Kumbh Sans",sans-serif;font-weight:500;text-transform:uppercase;
+    font-size:clamp(38px,6vw,72px);line-height:1.02;letter-spacing:.02em;margin:0 0 14px;
+  }
+  .lede{color:var(--dim);max-width:64ch;margin:0 0 8px;font-size:clamp(15px,1.5vw,18px)}
+  .meta{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 0}
+  .chip{
+    font-family:"Barlow Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase;font-size:13px;
+    padding:5px 10px;border:1px solid var(--line);color:var(--dim);background:var(--panel);
+  }
+  section{margin-top:clamp(36px,5vw,64px)}
+  h2{
+    font-family:"Barlow Condensed",sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.12em;
+    font-size:clamp(20px,2.4vw,28px);margin:0 0 16px;display:flex;align-items:center;gap:12px;
+  }
+  h2::after{content:"";flex:1;height:1px;background:var(--line)}
+  p{margin:0 0 14px;color:var(--dim)}
+  p strong{color:var(--ink);font-weight:600}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .card{border:1px solid var(--line);background:var(--panel);padding:18px 18px 6px}
+  .card h3{font-family:"Barlow Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase;font-size:16px;margin:0 0 8px;color:var(--ink)}
+  .card p{font-size:14px;margin-bottom:12px}
+  ol,ul{margin:0 0 14px;padding-left:22px;color:var(--dim)}
+  ol li,ul li{margin-bottom:8px}
+  code{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;
+    background:rgba(255,255,255,.08);padding:1px 5px;color:#ffd9f5;
+  }
+  table{width:100%;border-collapse:collapse;font-size:14px;margin:0 0 12px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);color:var(--dim)}
+  th{color:var(--ink);font-weight:600}
+  .qa{border-left:3px solid rgba(255,139,224,.5);padding:0 0 0 14px;margin-bottom:18px}
+  .qa b{display:block;color:var(--ink);margin-bottom:4px;font-weight:600}
+  .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+  .links a{
+    color:var(--ink);text-decoration:none;border-bottom:1px solid rgba(255,139,224,.5);
+    font-size:14px;padding-bottom:2px;
+  }
+  .links a:hover{border-color:var(--accent);color:var(--accent)}
+  footer{margin-top:clamp(44px,6vw,80px);padding-top:20px;border-top:1px solid var(--line);color:rgba(246,241,251,.45);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  footer a{color:rgba(246,241,251,.7);text-decoration:none}
+  footer a:hover{color:#fff}
+  @media (max-width:560px){
+    .brand b{font-size:18px}
+    .nav a{font-size:12px;padding:7px 11px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <img src="assets/img/logo.svg" alt="" width="46" height="46">
+      <b>Prank Port</b>
+    </div>
+    <nav class="nav">
+      <a href="./">打开启动器</a>
+      <a href="studio.html">Studio 编辑器</a>
+      <a class="primary" href="https://github.com/wj5666619/gta-prank-port" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+    </nav>
+  </header>
+
+  <h1>一个假的次世代游戏启动器</h1>
+  <p class="lede">Prank Port 用参考站同一批画面与版式，复刻了「加载页 → 封面 → 片头 → 七步首次设置」这一整套 3A 启动器体验；等对方以为要玩到真游戏时，画面切进<strong>你自己放的整蛊内容</strong>。</p>
+  <div class="meta">
+    <span class="chip">纯静态 · 零依赖</span>
+    <span class="chip">零第三方请求</span>
+    <span class="chip">可离线 / PWA</span>
+    <span class="chip">MIT + CC0</span>
+  </div>
+
+  <section>
+    <h2>它是什么</h2>
+    <p>一个可以直接部署的静态站点模板：<strong>前段是复刻</strong>（加载、封面、片头、七步设置全部按参考站量出的数值还原），<strong>尾段是你自己的</strong>（图片、视频、音频、文字卡、网页嵌入都能当整蛊内容）。</p>
+    <p>它不联网、不请求任何第三方域名：字体内嵌成 base64，四段前段视频自托管，音效由 WebAudio 实时合成，结局二维码由仓库内置的 MIT 库本地画成 SVG。断网、内网、被墙环境都能正常跑到结局。</p>
+  </section>
+
+  <section>
+    <h2>怎么玩</h2>
+    <ol>
+      <li>把整蛊素材（截图、语音、视频、梗图）拖进 <code>studio.html</code>，或者直接改 <code>config.js</code> 的 <code>prank.items</code>。</li>
+      <li>点 Studio 的「预览」看一遍完整流程，满意后「下载 config.js」或「导出 ZIP」。</li>
+      <li>把导出的文件按目录覆盖到仓库根，推到 GitHub / Cloudflare Pages，把链接发出去。</li>
+      <li>对方打开链接：加载条走到 36%、<code>READY TO START</code> 亮起、按 Enter 进封面、PLAY、片头、七步设置……然后落进你的整蛊内容，最后是 <code>WASTED</code> 结局页。</li>
+    </ol>
+    <p>想指定某一段直接开场，用 <code>?to=2</code>；想跳过七步设置，用 <code>?nosetup=1</code>；竖屏手机会先看到转屏提示。</p>
+  </section>
+
+  <section>
+    <h2>能改什么</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>文案与署名</h3>
+        <p><code>brand</code> 里改标题、字标、PLAY 文案、页脚 handle、免责小字与假访客计数。</p>
+      </div>
+      <div class="card">
+        <h3>前段素材</h3>
+        <p><code>media</code> 里换加载视频、封面、片头片段；直接同名覆盖 <code>assets/media/cinema/</code> 里的文件也行。</p>
+      </div>
+      <div class="card">
+        <h3>整蛊内容</h3>
+        <p><code>prank.items</code> 支持 <code>text / image / video / audio / embed</code>，可配停留时长、字幕、循环与缺图兜底字卡。</p>
+      </div>
+      <div class="card">
+        <h3>结局与分享</h3>
+        <p><code>ending.title</code>、<code>ending.links</code>、分享按钮与 <code>SAVE SHARE CARD</code>（1200×630 canvas），二维码指向当前地址。</p>
+      </div>
+      <div class="card">
+        <h3>音效</h3>
+        <p>13 个界面 cue + 3 套环境底音全部实时合成；想换成自己的 WAV，填 <code>sound.files</code> 同名覆盖。</p>
+      </div>
+      <div class="card">
+        <h3>主题预设</h3>
+        <p><code>?preset=office / campus / couple</code> 三套整蛊文案骨架，Studio 顶部下拉可一键套用。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>站内页面</h2>
+    <table>
+      <tr><th>路径</th><th>作用</th></tr>
+      <tr><td><code>/</code></td><td>启动器主流程：加载 → 封面 → 片头 → 设置 → 整蛊 → 结局</td></tr>
+      <tr><td><code>/studio.html</code></td><td>图形化编辑器：拖拽素材、主题预设、预览、导出 config.js / ZIP</td></tr>
+      <tr><td><code>/about.html</code></td><td>本页：项目说明、玩法、素材来源与合规边界</td></tr>
+      <tr><td><code>/404.html</code></td><td>找不到页面时自动送回启动器</td></tr>
+      <tr><td><code>/sitemap.xml</code> <code>/robots.txt</code></td><td>搜索引擎索引</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>素材与版权</h2>
+    <p><strong>代码与自制素材</strong>：代码 MIT，自制的字标、亮度校准图、图标、加载插画、原创 Rickroll 占位、截图走 CC0，详见仓库里的 <code>LICENSE</code> 与 <code>LICENSE-ASSETS.md</code>。</p>
+    <p><strong>沿用参考站的画面</strong>：四段前段视频与封面 key art 的画面权利归原站，本仓库只为整蛊演示自托管，商用或再分发前请替换成你自己的素材。这个项目与 Rockstar Games、Take-Two 无任何关联，也不是官方产品。</p>
+    <p><strong>整蛊边界</strong>：请避开恐吓、诈骗、骚扰、违法与未成年人不宜内容，也不要用别人的真实照片和隐私信息做梗。完整条款见 <code>DISCLAIMER.md</code>。</p>
+  </section>
+
+  <section>
+    <h2>常见问题</h2>
+    <div class="qa"><b>打开后没有声音？</b>浏览器要求先有一次点击或按键才能出声，按一下 START / PLAY 就好；整蛊段右上角有静音键，按 <code>M</code> 也能切换。</div>
+    <div class="qa"><b>能直接双击 index.html 吗？</b>可以，字体已内嵌。但 <code>file://</code> 下浏览器会拦本地 fetch，试听自定义音效和部分素材请走本地静态服务器（<code>python -m http.server</code>）。</div>
+    <div class="qa"><b>为什么片头只有 39 秒？</b>按参考站节奏取到 PRESENTS 字幕场就收片，避免几百 MB 的主档空转。想播完整版，把 <code>media.openingStop</code> 改成 <code>0</code>。</div>
+    <div class="qa"><b>视频在我电脑上不播？</b>默认是 H.264 + AAC，并发了一份 VP9/Opus 的 <code>.webm</code> 兜底；开源 Chromium 与 CI 环境取 webm，Safari / Chrome 取 mp4。</div>
+    <div class="qa"><b>换域名要改哪些地方？</b>跑 <code>node scripts/set-site-url.mjs https://你的域名</code>，她一次改完 canonical / og / sitemap / robots / README，并可选生成 CNAME。云主机、GitHub Pages、Cloudflare Pages 三种做法见 <code>docs/DEPLOY.md</code>。</div>
+  </section>
+
+  <section>
+    <h2>联系</h2>
+    <p>问题、想法、自己改出来的整蛊素材，都欢迎丢进群里，或者直接在仓库开 Issue。</p>
+    <div class="links">
+      <a href="https://t.me/wj5666619gta" target="_blank" rel="noopener noreferrer">Telegram 项目交流群</a>
+      <a href="https://github.com/wj5666619/gta-prank-port" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+      <a href="https://github.com/wj5666619/gta-prank-port/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+      <a href="https://github.com/wj5666619/gta-prank-port/releases" target="_blank" rel="noopener noreferrer">版本发布</a>
+    </div>
+  </section>
+
+  <footer>
+    <span>Prank Port · 非官方整蛊项目，与任何游戏发行商无关</span>
+    <span><a href="./">← 回到启动器</a></span>
+  </footer>
+</div>
+</body>
+</html>

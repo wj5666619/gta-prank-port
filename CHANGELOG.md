@@ -2,6 +2,17 @@
 
 版本号遵循 [SemVer](https://semver.org/lang/zh-CN/)；只发静态站点，所以打 tag 即视为一次发布。
 
+## [1.0.2] — 2026-12-01
+
+官网与仓库内容补齐，站点功能与画面不变。
+
+- 新增站内说明页 `about.html`（玩法、可改项、页面索引、素材与版权、FAQ、联系方式），带独立 canonical / og / twitter 卡，已进 `sitemap.xml`。
+- 新增 `SECURITY.md`（私密报告渠道、已知风险表、支持范围）与 `.github/ISSUE_TEMPLATE/config.yml`（关掉空白 Issue，把说明页 / 部署文档 / 群 / 安全报告摆到入口）。
+- `LICENSE-ASSETS.md` 重写为四张清单（代码 MIT / 自制 CC0 / 沿用参考站画面 / 第三方库），修掉加载插画此前"既算 CC0 又算沿用画面"的自相矛盾。
+- README 补「项目信息」「文档索引」「常见问题」三节，同步封面 1920×1080、`loading.mp4` 3.0 MB、全站 10.9 MB 等真实数字；目录树补 `about.html`、`sw.js`、`scripts/`、`vendor/zip`、`.github/`。
+- README.en 与中文版对齐：项目信息表、四张实拍截图、文档索引与 FAQ，徽章补 `Smoke` 与版本号，演示徽章指向 `www.enqwq.cc.cd`。
+- `CONTRIBUTING.md` 增加安全与咨询渠道。
+
 ## [1.0.1] — 2026-12-01
 
 上线后整体巡检的修正：所有页面与素材在自定义域 `www.enqwq.cc.cd` 上逐文件比对齐全，本次只补细节。

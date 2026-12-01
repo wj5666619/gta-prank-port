@@ -2,7 +2,9 @@
 
 [![在线演示](https://img.shields.io/badge/demo-live-brightgreen?style=flat-square)](https://www.enqwq.cc.cd/)
 [![GitHub Pages](https://github.com/wj5666619/gta-prank-port/actions/workflows/pages.yml/badge.svg)](https://github.com/wj5666619/gta-prank-port/actions/workflows/pages.yml)
+[![Smoke](https://github.com/wj5666619/gta-prank-port/actions/workflows/smoke.yml/badge.svg)](https://github.com/wj5666619/gta-prank-port/actions/workflows/smoke.yml)
 [![Link Check](https://github.com/wj5666619/gta-prank-port/actions/workflows/link-check.yml/badge.svg)](https://github.com/wj5666619/gta-prank-port/actions/workflows/link-check.yml)
+[![Version](https://img.shields.io/badge/version-1.0.1-informational?style=flat-square)](CHANGELOG.md)
 [![Stars](https://img.shields.io/github/stars/wj5666619/gta-prank-port?style=flat-square)](https://github.com/wj5666619/gta-prank-port/stargazers)
 [![License: MIT](https://img.shields.io/badge/code-MIT-blue?style=flat-square)](LICENSE)
 [![Assets: CC0](https://img.shields.io/badge/assets-CC0-lightgrey?style=flat-square)](LICENSE-ASSETS.md)
@@ -15,7 +17,22 @@
 
 一个纯静态、零依赖、**零外链**的整蛊网站模板：**前段（加载页 / 封面 / 片头 / 七步首次设置页）使用与参考站同一批画面素材、并按量出的数值复刻版式；尾段（整蛊内容）完全由你的图片、视频、音频和文字卡驱动。** 全流程带一套 WebAudio 实时合成的音效层，仓库里没有任何音频文件；结局二维码由仓库内置的 MIT 库本地生成，断网也能扫。
 
-> **复刻边界**：加载页、封面动态标题、PLAY 后的 studio 与片头四段视频已重压成 720p / 30fps 自托管在 `assets/media/cinema/`（总计 5.8MB，片头只保留 0–39s），字标 `logo.svg`、封面 `cover.jpg`、亮度校准图全部是仓库自制文件——整个站点不再向任何第三方域名发请求。版式、字号、间距、动画节奏按页面量出的数值还原。整蛊段和结局不抄内容，只借用同样的排版语言——图片、视频、音频、字卡都是你自己的。
+## 项目信息
+
+| 项 | 值 |
+| --- | --- |
+| 在线演示 | https://www.enqwq.cc.cd/ （Cloudflare Pages，绑定本仓库 `main`，push 自动发布） |
+| 项目说明页 | https://www.enqwq.cc.cd/about.html |
+| 仓库 | https://github.com/wj5666619/gta-prank-port |
+| 版本 | `v1.0.1`，改动见 [`CHANGELOG.md`](CHANGELOG.md)，压缩包见 [Releases](https://github.com/wj5666619/gta-prank-port/releases) |
+| 技术栈 | 纯 HTML/CSS/JS，无框架、无包管理器、无构建步骤 |
+| 首屏体积 | HTML + CSS + JS 原始 231 KB（字体 base64 内嵌，gzip 后约 90 KB）；前段视频按需加载，全站素材合计 10.9 MB |
+| 浏览器 | Chrome / Edge / Safari 15+ / Firefox 100+；iOS 需横屏 |
+| 依赖 | 运行时零依赖；仓库内自带二维码、ZIP 两个 MIT 库 |
+| 许可 | 代码 MIT，自制素材 CC0，参考站画面不在授权范围内（见 [`LICENSE-ASSETS.md`](LICENSE-ASSETS.md)） |
+| 交流 | Telegram 项目群 https://t.me/wj5666619gta |
+
+> **复刻边界**：加载页、封面动态标题、PLAY 后的 studio 与片头四段视频已按参考站同码率转存成 720p / 30fps、自托管在 `assets/media/cinema/`（总计 6.6MB，片头只保留 0–39s），字标 `logo.svg`、亮度校准图 `calibration.svg` 是仓库自制文件，封面 key art 沿用参考站画面（版权见 `LICENSE-ASSETS.md`）。版式、字号、间距、动画节奏按页面量出的数值还原。整蛊段和结局不抄内容，只借用同样的排版语言——图片、视频、音频、字卡都是你自己的。
 >
 > 片头按参考站节奏只走前 39 秒（37s 切 PRESENTS 字幕场、39s 收片），不会播完那段 4 分钟的主档。
 >
@@ -56,6 +73,8 @@ studio 播完会弹出复刻的七步设置页——选完才真正开片：
 
 ![Studio](docs/shot-studio.jpg)
 
+站上还有一页项目说明 [`/about.html`](https://www.enqwq.cc.cd/about.html)：玩法、能改什么、素材来源与版权边界一次讲完，适合直接发给被整蛊的人看。
+
 音效不用准备任何素材，默认就是实时合成的；`studio.html` 里可以逐条试听、调音量、换成自己的 WAV：
 
 ![音效面板](docs/shot-sound.jpg)
@@ -85,7 +104,12 @@ python -m http.server 8080
 prank-port/
 ├── index.html              # 启动流程（加载 → 封面 → 过场 → 整蛊 → 结局）
 ├── studio.html             # 配置编辑器
+├── about.html              # 项目说明页（玩法 / 素材来源 / 常见问题）
+├── 404.html                # 未命中时自动回启动器
 ├── config.js               # 唯一配置入口
+├── sw.js                   # Service Worker（离线 + 版本切换）
+├── site.webmanifest        # PWA 清单
+├── _headers                # Cloudflare Pages 长缓存与安全头
 ├── assets/
 │   ├── css/
 │   │   ├── app.css         # 复刻外壳 + 整蛊舞台 + 结局
@@ -96,13 +120,26 @@ prank-port/
 │   │   ├── launch.js       # 流程状态机
 │   │   ├── setup.js        # 设置页（7 步、键盘/鼠标、localStorage）
 │   │   ├── sfx.js          # 音效层（WebAudio 实时合成，无音频文件）
-│   │   └── studio.js       # 编辑器逻辑
+│   │   └── studio.js       # 编辑器逻辑（含拖拽、ZIP 导出）
 │   ├── fonts/              # 字体源文件（保留，方便替换）
-│   ├── img/                # 自制素材：logo.svg + 封面 + 3 张加载图 + 校准图 + 图标
+│   ├── img/                # 字标 / 封面 / 加载图 / 校准图 / 图标全套 / og-cover
 │   ├── vendor/qr/          # 本地二维码库（MIT，qrcode-generator 1.4.4）
-│   └── media/              # 放你的整蛊素材（见 README）
-├── docs/                   # README 截图
-└── .github/workflows/pages.yml
+│   ├── vendor/zip/         # 本地 ZIP 库（MIT，fflate 0.8.2）
+│   └── media/
+│       ├── cinema/         # 前段四段视频（720p，见 LICENSE-ASSETS）
+│       ├── rickroll.*      # 原创占位整蛊片（mp4 / webm / 竖版 / mp3）
+│       └── README.md       # 放你自己的整蛊素材
+├── docs/                   # 部署说明与 README 截图
+│   ├── DEPLOY.md           # Cloudflare Pages / 自有服务器 / GitHub Pages
+│   └── shot-*.jpg, demo.gif
+├── scripts/                # 发版与巡检脚本（node，构建不需要）
+│   ├── set-site-url.mjs    # 一条命令换域名
+│   ├── smoke.mjs           # 五段流程 + 同源断言
+│   └── check-links.mjs     # 外链巡检
+└── .github/
+    ├── workflows/          # smoke / link-check / pages / cloudflare-pages
+    ├── ISSUE_TEMPLATE/     # Bug 与功能建议表单
+    └── pull_request_template.md
 ```
 
 ---
@@ -127,13 +164,13 @@ prank-port/
 
 | 字段 | 用途 | 默认 |
 | --- | --- | --- |
-| `loading` | 加载页全屏视频 | `assets/media/cinema/loading.mp4`（2.2MB） |
+| `loading` | 加载页全屏视频 | `assets/media/cinema/loading.mp4?v=…`（3.0MB，与参考站同码率） |
 | `title` | 封面上的动态标题层 | `assets/media/cinema/title.mp4`（0.35MB） |
 | `film.studio` | PLAY 之后第一段 | `assets/media/cinema/studio.mp4`（2.6MB，15.2s） |
 | `film.opening` | 片头（只留前 `openingStop` 秒） | `assets/media/cinema/opening.mp4`（0.66MB，39s） |
 | `openingStop` | 收片时间点，对齐参考站 37s 切场、39s 收片 | `39` |
 | `poster` | 视频首帧海报（弱网先出图） | `assets/img/loading-1.jpg` |
-| `logo` / `cover` | 左上角字标 / 封面 key art | `assets/img/logo.svg` / `cover.jpg`（均自制） |
+| `logo` / `cover` | 左上角字标（自制） / 封面 key art（1920×1080，沿用参考站画面） | `assets/img/logo.svg` / `cover.jpg?v=…` |
 | `localPoster` / `localCover` | 兜底图（保留字段，默认与上面一致） | `assets/img/loading-1.jpg` / `cover.jpg` |
 
 想整段替换成自己的片子，直接把同名 mp4 丢进 `assets/media/cinema/`，或在 `config.js` 里改成任意相对/绝对地址。
@@ -329,8 +366,8 @@ sound: {
 这个仓库只提供**外壳和机制**，代码与自制素材开源；沿用参考站的画面素材仅作整蛊演示：
 
 - 前段四段视频（loading / title / studio / opening 前 39s）已重压转存到 `assets/media/cinema/` 作为**自托管**素材，避免外链失效；这些画面内容的权利归原站，仓库只作整蛊演示用途，商用或再分发前请务必替换为你自己的素材。
-- 左上角字标 `assets/img/logo.svg`、亮度校准 `assets/img/calibration.svg`、加载插画 `loading-1..3.jpg`、`og-cover.jpg` 都是本项目自制文件，以 CC0 释出，可自由替换。
-- 封面 `assets/img/cover.jpg` 沿用参考站位图画面（权利归原站，不属于 CC0）；想彻底规避，把它换你自己的图即可，`config.cover.art` 和 `config.media.cover` 都指向同一路径。
+- 左上角字标 `assets/img/logo.svg`、亮度校准 `assets/img/calibration.svg`、图标全套、`og-cover.jpg`、原创 Rickroll 占位都是本项目自制文件，以 CC0 释出，可自由替换。
+- 加载兜底插画 `loading-1..3.jpg` 取自前段视频画面、封面 `cover.jpg` 沿用参考站位图，两者与四段 `cinema/*.mp4` 一样**权利归原站**，不属于 CC0；想彻底规避，同名覆盖成你自己的图即可（`config.media.cover`、`config.media.localCover` 都指向同一个文件）。
 - `assets/media/rickroll.mp4` / `rickroll.mp3` 默认是本项目生成的原创占位素材（纯代码绘制画面 + 程序合成音轨，CC0），不含任何第三方片段；换成你自己的剪辑时同名覆盖，版权仍归你。同时带一份同名的 `rickroll.webm`（VP9 + Opus）：Chrome / Safari 取 mp4，开源 Chromium（如 CI 里的 Playwright）取 webm，两边都能播、都能测。
 - 默认文案保留了 `Unaffiliated with Rockstar Games` 之类的免责句和「MAKE YOUR OWN」出口，请按你的实际用途调整，别把它说成官方产品。
 - 整蛊内容请避开恐吓、诈骗、骚扰、违法与未成年人不宜内容；不要用他人的真实照片/隐私信息做梗。
@@ -352,6 +389,28 @@ sound: {
 
 - Telegram 交流群：https://t.me/wj5666619gta
 - 问题、想法、自己改出来的整蛊素材，都欢迎丢进群里；也可以直接在仓库开 Issue。
+
+## 文档索引
+
+| 文档 | 内容 |
+| --- | --- |
+| [`README.en.md`](README.en.md) | 英文说明（功能、部署、许可） |
+| [`CHANGELOG.md`](CHANGELOG.md) | 版本记录（含每轮修正的细节） |
+| [`docs/DEPLOY.md`](docs/DEPLOY.md) | 三种部署路径：Cloudflare Pages / 自有服务器 / GitHub Pages |
+| [`LICENSE-ASSETS.md`](LICENSE-ASSETS.md) | 素材许可拆分：MIT / CC0 / 参考站画面 / 第三方库 |
+| [`DISCLAIMER.md`](DISCLAIMER.md) | 免责声明与使用边界 |
+| [`SECURITY.md`](SECURITY.md) | 安全问题怎么报、这个项目承认哪些风险 |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | 提 Issue / PR 的约定与自查清单 |
+| [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) | 社区行为准则 |
+| `.github/ISSUE_TEMPLATE/` | Bug 与功能建议表单，提 Issue 时自动带出必填项 |
+
+## 常见问题
+
+- **打开没声音？** 浏览器要先有一次点击/按键才解锁音频，按一下 START / PLAY 就行；整蛊段右上角有静音键，`M` 也能切。
+- **能双击 `index.html` 打开吗？** 可以，字体内嵌。但 `file://` 下浏览器拦本地 fetch，试听自定义音效与拖拽素材请用本地静态服务器。
+- **片头为什么只有 39 秒？** 按参考站节奏取到 PRESENTS 字幕场就收片；想播完整版把 `media.openingStop` 改成 `0`。
+- **换域名改哪些？** `node scripts/set-site-url.mjs https://你的域名` 一条命令改完 canonical / og / sitemap / robots / README，具体见 [`docs/DEPLOY.md`](docs/DEPLOY.md)。
+- **能商用吗？** 代码 MIT、自制素材 CC0 可以；沿用参考站的画面（四段视频、封面、加载插画）不行，商用前必须替换成自己的素材。
 
 ## License
 

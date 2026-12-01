@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 项目说明与常见问题
+    url: https://www.enqwq.cc.cd/about.html
+    about: 先看这一页：玩法、能改什么、素材来源、换域名与常见问题都在这里。
+  - name: 部署文档（Cloudflare Pages / 自有服务器 / GitHub Pages）
+    url: https://github.com/wj5666619/gta-prank-port/blob/main/docs/DEPLOY.md
+    about: 打不开站点、证书、自定义域名、构建失败，先对照三种部署方式排查。
+  - name: 交流群（Telegram）
+    url: https://t.me/wj5666619gta
+    about: 想聊整蛊玩法、要素材、反馈体验问题，直接进群。
+  - name: 安全问题私下报告
+    url: https://github.com/wj5666619/gta-prank-port/security/advisories/new
+    about: 涉及 XSS、缓存投毒、依赖漏洞的，请走私密报告而不是公开 Issue。

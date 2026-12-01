@@ -38,6 +38,11 @@ node --check config.js
 - 隐私信息：真实姓名、手机号、聊天记录截图等。
 - 大体积媒体文件（单个 > 20MB 请用外链或 Git LFS）。
 
+## 其他渠道
+
+- 安全类问题（XSS、缓存投毒、依赖漏洞）不要开公开 Issue，走 [`SECURITY.md`](SECURITY.md) 里的私密报告渠道。
+- 不确定怎么改、想先问清楚，去项目说明页 https://www.enqwq.cc.cd/about.html 或 Telegram 群 https://t.me/wj5666619gta。
+
 ## 授权
 
 提交即表示你同意以 MIT 协议授权你的代码贡献。
