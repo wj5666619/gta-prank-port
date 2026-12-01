@@ -1,0 +1,19 @@
+# 静态资源长缓存：assets 下都带 ?v= 版本号，可放心 immutable
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# HTML 与 Service Worker 永远回源，发版立刻生效
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+/sw.js
+  Cache-Control: public, max-age=0, must-revalidate
+  Service-Worker-Allowed: /
+/config.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+# 基础安全头
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), microphone=(), camera=()

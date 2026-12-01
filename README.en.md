@@ -8,7 +8,7 @@
 [![Assets: CC0](https://img.shields.io/badge/assets-CC0-lightgrey?style=flat-square)](LICENSE-ASSETS.md)
 [![Telegram](https://img.shields.io/badge/Telegram-join-2CA5E0?style=flat-square&logo=telegram)](https://t.me/wj5666619gta)
 
-> Live: https://wj5666619.github.io/gta-prank-port/
+> Live: https://minitoolbox.ipv64.de/
 > Community (Telegram): https://t.me/wj5666619gta
 > 中文说明：[README.md](README.md)
 
@@ -91,7 +91,7 @@ Cues (`ready`, `confirm`, `whoosh`, `sting`, `glitch`, `tab`, `option`, `adjust`
 2. **Settings → Pages → Source: GitHub Actions** (a ready `pages.yml` is included), or deploy from the branch.
 3. Open `https://<user>.github.io/<repo>/`.
 
-Custom domain: run `node scripts/set-site-url.mjs https://your.domain` (add `--dry` first) — it rewrites `og:url`, `og:image`, `canonical`, `robots.txt`, `sitemap.xml`, `site.webmanifest` and the README demo links, and writes `CNAME`. Then set the same domain in **Settings → Pages** and tick *Enforce HTTPS*.
+Custom domain: run `node scripts/set-site-url.mjs https://your.domain` (add `--dry` first) — it rewrites `og:url`, `og:image`, `canonical`, `robots.txt`, `sitemap.xml`, `site.webmanifest` and the README demo links, and (unless you pass `--no-cname`) writes `CNAME`. Three deployment paths — Cloudflare Pages, your own server, GitHub Pages with a custom domain — are spelled out in [`docs/DEPLOY.md`](docs/DEPLOY.md); the root `_headers` file already carries long-cache and security headers for Cloudflare Pages.
 
 ## CI
 

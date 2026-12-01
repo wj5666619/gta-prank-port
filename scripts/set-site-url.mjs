@@ -71,10 +71,16 @@ for (const file of targets) {
 }
 
 const cname = path.join(ROOT, 'CNAME');
-if (!dry) fs.writeFileSync(cname, host + '\n');
-console.log(`${dry ? '将写' : '已写'} CNAME → ${host}`);
+if (process.argv.includes('--no-cname')) {
+  console.log('跳过 CNAME（部署到 Cloudflare Pages / Netlify 时不需要它）');
+} else if (!dry) {
+  fs.writeFileSync(cname, host + '\n');
+  console.log(`已写 CNAME → ${host}`);
+} else {
+  console.log(`将写 CNAME → ${host}`);
+}
 
 console.log(`\n完成：站点地址 ${OLD} → ${origin}`);
 if (touched === 0) console.log('（没有文件命中旧地址，请确认之前没有手动改过）');
-console.log('下一步：git add -A && git commit -m "chore: 绑定自定义域名"，然后推送；');
-console.log('并在 GitHub 仓库 Settings → Pages → Custom domain 填同一个域名、勾上 Enforce HTTPS。');
+console.log('下一步：git add -A && git commit -m "chore: 绑定自定义域名"，然后推送。');
+console.log('DNS：GitHub Pages 指向 CNAME → <用户名>.github.io；Cloudflare Pages 在面板里加自定义域名即可。');

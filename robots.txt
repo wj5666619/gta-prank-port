@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://wj5666619.github.io/gta-prank-port/sitemap.xml
+Sitemap: https://minitoolbox.ipv64.de/sitemap.xml

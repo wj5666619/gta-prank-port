@@ -1,13 +1,13 @@
 # Prank Port · 假 3A 启动器整蛊模板
 
-[![在线演示](https://img.shields.io/badge/demo-live-brightgreen?style=flat-square)](https://wj5666619.github.io/gta-prank-port/)
+[![在线演示](https://img.shields.io/badge/demo-live-brightgreen?style=flat-square)](https://minitoolbox.ipv64.de/)
 [![GitHub Pages](https://github.com/wj5666619/gta-prank-port/actions/workflows/pages.yml/badge.svg)](https://github.com/wj5666619/gta-prank-port/actions/workflows/pages.yml)
 [![Link Check](https://github.com/wj5666619/gta-prank-port/actions/workflows/link-check.yml/badge.svg)](https://github.com/wj5666619/gta-prank-port/actions/workflows/link-check.yml)
 [![Stars](https://img.shields.io/github/stars/wj5666619/gta-prank-port?style=flat-square)](https://github.com/wj5666619/gta-prank-port/stargazers)
 [![License: MIT](https://img.shields.io/badge/code-MIT-blue?style=flat-square)](LICENSE)
 [![Assets: CC0](https://img.shields.io/badge/assets-CC0-lightgrey?style=flat-square)](LICENSE-ASSETS.md)
 [![Telegram](https://img.shields.io/badge/Telegram-join-2CA5E0?style=flat-square&logo=telegram)](https://t.me/wj5666619gta)
-> 线上演示：https://wj5666619.github.io/gta-prank-port/
+> 线上演示：https://minitoolbox.ipv64.de/
 >
 > 项目交流群（Telegram）：https://t.me/wj5666619gta
 >
@@ -294,6 +294,8 @@ sound: {
 
 仓库里同时带了 `.github/workflows/pages.yml`，如果你更习惯 Actions 部署，把 Pages 的来源改成 **GitHub Actions** 即可。
 
+想换成自己的域名（Cloudflare Pages / 自有服务器 / GitHub Pages 自定义域名三种做法），看 [`docs/DEPLOY.md`](docs/DEPLOY.md)：`node scripts/set-site-url.mjs https://你的域名` 会一次改完 `og:url`、`canonical`、`sitemap`、`robots`、`manifest` 与 README 里的地址，并可选生成 `CNAME`；仓库根目录的 `_headers` 给 Cloudflare Pages 备好了长缓存与安全头。
+
 > 建议同时把仓库根目录的 `docs/shot-cover.jpg` 换成你自己的封面图，`index.html` 的 `og:image` 指向 `assets/img/cover.jpg`，分享到社交平台时就带预览卡了。
 
 ---
@@ -381,5 +383,5 @@ sound: {
 - **PWA 离线**：`sw.js` 缓存首屏静态资源，四段前段视频首次请求后入库，二次打开基本秒开；更新 HTML 仍是网络优先，不会卡在旧版本。
 - **冒烟测试**：`.github/workflows/smoke.yml` 用 Playwright 在每次 push 跑一遍「加载页 / 设置页（含解释文案）/ 整蛊控制条与暂停 / 结局 + 分享卡 + 本地二维码 / Studio 拖拽区」，并额外断言**所有网络请求同源**：仓库里一旦有人塞了第三方图片、字体或二维码服务，CI 立刻变红。截图作为 artifact 上传，坏了直接看红。
 - **细节**：`sitemap.xml`、`robots.txt`、`404.html`（自动回首页）；微信内打开会在底部提示「点右上角用浏览器打开」。
-- **换独立域名**：`node scripts/set-site-url.mjs https://你的域名` 会把 `og:url` / `og:image` / `canonical` / `robots.txt` / `sitemap.xml` / `site.webmanifest` / README 里的演示地址一次改完，并写好 `CNAME`；加 `--dry` 可以先看要改哪些文件。改完推送，再去仓库 **Settings → Pages** 填同一个域名并勾上 Enforce HTTPS。
+- **换独立域名**：`node scripts/set-site-url.mjs https://你的域名` 会把 `og:url` / `og:image` / `canonical` / `robots.txt` / `sitemap.xml` / `site.webmanifest` / README 里的演示地址一次改完，并写好 `CNAME`；加 `--dry` 可以先看要改哪些文件，加 `--no-cname` 则用于 Cloudflare Pages / 自有服务器。具体三种部署方式见 [`docs/DEPLOY.md`](docs/DEPLOY.md)。
 - **发版记录**：改动都记在 [`CHANGELOG.md`](CHANGELOG.md)；英文说明见 [`README.en.md`](README.en.md)。
