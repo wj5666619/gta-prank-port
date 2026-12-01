@@ -1241,7 +1241,8 @@
         phaseToken = 2; loading.classList.add('is-out'); hud.hidden = true;
         stopFocusCycle();
         if (loadingVideo) { try { loadingVideo.pause(); } catch { /* 忽略 */ } }
-        cover.hidden = true; footer.hidden = false;
+        // 参考站进设置页时底部 HUD（计数 / 分享）是收起的，免得和 CONTINUE 撞在一起
+        cover.hidden = true; footer.hidden = true;
         if (window.PRANK_SETUP) window.PRANK_SETUP.open(); else runCinema(2);
         break;
       }

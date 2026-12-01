@@ -337,7 +337,12 @@
     switch (t.dataset.action) {
       case 'increase': change(1); break;
       case 'decrease': change(-1); break;
-      case 'continue': next(); break;
+      case 'continue':
+        // 法律页底部的 SELECT 按钮要和键盘 Enter 一致：先选中当前条目，选满两条再进下一步
+        if (steps[step] === 'legal') {
+          if (legalRow === 2) next(); else selectRow(legalRow);
+        } else next();
+        break;
       case 'back': back(); break;
       case 'reset': prefs.brightness = 15; render(); break;
       default: break;
