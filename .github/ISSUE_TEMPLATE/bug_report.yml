@@ -1,0 +1,38 @@
+name: Bug 报告
+description: 页面跑不起来、画面对不上、音效/跳转异常等
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提之前先确认：用的浏览器、是否 `?fast=1`、是否在有网环境。
+  - type: input
+    id: env
+    attributes:
+      label: 环境
+      description: 浏览器 + 版本，桌面还是手机，线上 Pages 还是本地
+      placeholder: Chrome 131 / Windows 11 / 线上 Pages
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 从打开页面开始，一步一步写
+      placeholder: |
+        1. 打开 ?fast=1
+        2. 点 PLAY
+        3. …
+    validations:
+      required: true
+  - type: textarea
+    id: expect
+    attributes:
+      label: 期望 vs 实际
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: 截图 / 控制台报错 / 改过的 config
+      render: text

@@ -982,3 +982,23 @@ body.is-fullscreen #fullscreen-toggle .expand { display: none; }
   .prank-item[data-type="image"] .prank-media { animation: none; }
   #wasted { animation: none; }
 }
+
+/* 整蛊段角标：提醒观众这只是一个玩笑 */
+.joke-badge {
+  position: absolute;
+  top: 18px;
+  left: 22px;
+  z-index: 6;
+  padding: 6px 12px 5px;
+  border: 1px solid rgba(255, 255, 255, .22);
+  background: rgba(10, 6, 16, .55);
+  color: rgba(255, 255, 255, .72);
+  font: 600 11px/1 var(--font-ui, system-ui, sans-serif);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  pointer-events: none;
+  backdrop-filter: blur(6px);
+}
+@media (max-width: 620px) {
+  .joke-badge { top: 12px; left: 14px; font-size: 10px; padding: 5px 9px 4px; }
+}

@@ -679,11 +679,24 @@
   const runPrank = (token) => {
     prank.hidden = false;
     phaseToken = token;
-    currentPrankIndex = 0;
+    // ?to=2 可直接从第 2 段整蛊内容开始（1 起算，方便分享指定梗）
+    const to = Number(params.get('to'));
+    const start = Number.isFinite(to) && to >= 1 ? Math.min(items.length - 1, Math.floor(to) - 1) : 0;
+    currentPrankIndex = start;
     toolsStatus(true);
     footer.hidden = false;
+    if (CFG.options && CFG.options.jokeBadge === false) {
+      const old = $('#joke-badge');
+      if (old) old.remove();
+    } else if (!$('#joke-badge')) {
+      const badge = document.createElement('div');
+      badge.id = 'joke-badge';
+      badge.className = 'joke-badge';
+      badge.textContent = 'JUST A PRANK';
+      prank.appendChild(badge);
+    }
     if (items.length === 0) { showEnding(); return; }
-    playItem(0, token);
+    playItem(start, token);
   };
 
   const playItem = (index, token) => {
@@ -850,6 +863,8 @@
     if (endingShown) return;
     endingShown = true;
     const token = ++phaseToken;
+    const badgeNode = $('#joke-badge');
+    if (badgeNode) badgeNode.remove();
     clearAll();
     clearStage();
     prank.hidden = false;
@@ -1062,16 +1077,12 @@
         break;
       }
       case 'prank': {
-        phaseToken = 2; loading.classList.add('is-out'); hud.hidden = true;
-        cover.hidden = true; footer.hidden = false;
-        prank.hidden = false;
-        toolsStatus(true);
-        const first = items[0];
-        if (first) {
-          const node = buildItem(Object.assign({ duration: 0 }, first));
-          prankStage.appendChild(node);
-          node.classList.add('is-live');
-        }
+        phaseToken = 2;
+        loading.classList.add('is-out');
+        hud.hidden = true;
+        cover.hidden = true;
+        footer.hidden = false;
+        runPrank(2);
         break;
       }
       default:

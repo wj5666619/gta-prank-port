@@ -152,6 +152,7 @@ window.PRANK_CONFIG = {
     letterbox: true,        // 20:9 画框外的深色留白
     muted: false,           // 默认有声；用户按 M 的静音选择会记在本机
     showVisitorCount: true, // 页脚假访客数
+    jokeBadge: true,        // 整蛊段左上角 JUST A PRANK 角标（避免对方当真）
     shareUrl: '',           // 分享链接，留空则用当前地址
   },
 };

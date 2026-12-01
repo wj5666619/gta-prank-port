@@ -1,6 +1,10 @@
 name: Link Check
 
 on:
+  push:
+    paths:
+      - 'config.js'
+      - 'scripts/check-links.mjs'
   schedule:
     - cron: '0 3 * * 1'   # 每周一 03:00 UTC
   workflow_dispatch:
@@ -15,3 +19,4 @@ jobs:
           node-version: 20
       - name: Check media + page links
         run: node scripts/check-links.mjs
+

@@ -1,0 +1,21 @@
+name: 功能建议
+description: 想加的主题、交互、部署方式
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: 想要什么
+      description: 一句话说清场景，不要只写"优化一下"
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: 为什么需要
+      description: 你现在是怎么凑合用的，缺了它会多麻烦
+  - type: textarea
+    id: idea
+    attributes:
+      label: 你设想的实现
+      description: 可选，比如"在 config.ending.links 里加一条"
