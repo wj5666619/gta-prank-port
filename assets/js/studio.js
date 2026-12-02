@@ -132,12 +132,12 @@
     </div>`;
 
   const TYPES = [
-    ['text', '文字卡'], ['image', '图片'], ['video', '视频'], ['audio', '音频'], ['embed', '网页嵌入'],
+    ['text', '文字卡'], ['image', '图片'], ['video', '视频'], ['audio', '音频'], ['embed', '网页嵌入'], ['download', '假下载'],
   ];
 
   const rowItem = (item, i) => {
     const type = item.type || 'text';
-    const needSrc = type !== 'text';
+    const needSrc = type !== 'text' && type !== 'download';
     const canLoop = ['video', 'audio'].includes(type);
     return `
     <div class="row-item" data-list="items" data-i="${i}" data-type="${type}">
@@ -162,6 +162,7 @@
         <div class="field"><span>标题</span><input data-key="title" value="${esc(item.title || '')}"></div>
         <div class="field wide"><span>正文 / 说明</span><input data-key="body" value="${esc(item.body || '')}"></div>
         <div class="field"><span>角标字幕</span><input data-key="caption" value="${esc(item.caption || '')}" placeholder="图片/视频底部字幕"></div>
+        ${type === 'download' ? `<div class="field"><span>卡在 %</span><input data-key="stallAt" data-kind="number" type="number" step="0.1" min="10" max="99.9" value="${item.stallAt || ''}" placeholder="99.9"></div>` : ''}
       </div>
     </div>`;
   };

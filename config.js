@@ -27,7 +27,7 @@ window.PRANK_CONFIG = {
   // 字标 logo.svg 为自制；封面 key art 沿用参考站画面，版权归属见 LICENSE-ASSETS.md。
   media: {
     base: '',
-    loading: 'assets/media/cinema/loading.mp4?v=20261202c',   // 加载页全屏视频 · 3.0MB，与参考站同码率
+    loading: 'assets/media/cinema/loading.mp4?v=20261202d',   // 加载页全屏视频 · 3.0MB，与参考站同码率
     title: 'assets/media/cinema/title.mp4',                   // 封面动态标题层 · 0.35MB
     film: {
       studio: 'assets/media/cinema/studio.mp4',               // PLAY 后第一段 · 2.6MB
@@ -36,9 +36,9 @@ window.PRANK_CONFIG = {
     openingStop: 39,                                          // 37s 切 PRESENTS、39s 收片
     poster: 'assets/img/loading-1.jpg',                       // 视频首帧海报，弱网先出图
     logo: 'assets/img/logo.svg',                              // 左上角字标（自制）
-    cover: 'assets/img/cover.jpg?v=20261202c',                // 封面 key art · 1920×1080（沿用参考站画面，见 LICENSE-ASSETS.md）
+    cover: 'assets/img/cover.jpg?v=20261202d',                // 封面 key art · 1920×1080（沿用参考站画面，见 LICENSE-ASSETS.md）
     localPoster: 'assets/img/loading-1.jpg',
-    localCover: 'assets/img/cover.jpg?v=20261202c',
+    localCover: 'assets/img/cover.jpg?v=20261202d',
   },
 
   /* ---------- PLAY 之后的首次设置（复刻段） ---------- */
@@ -86,7 +86,7 @@ window.PRANK_CONFIG = {
 
   /* ---------- 封面（复刻段） ---------- */
   cover: {
-    art: 'assets/img/cover.jpg?v=20261202c',   // 远程封面加载失败时的兜底；正常走 media.cover
+    art: 'assets/img/cover.jpg?v=20261202d',   // 远程封面加载失败时的兜底；正常走 media.cover
     video: '',                                  // 可选：封面换成循环视频，例如 'assets/media/cover.mp4'；空则用静态 key art
   },
 
@@ -116,6 +116,8 @@ window.PRANK_CONFIG = {
         body: '别生气 —— 这一段是我自己剪的。',
         duration: 3.2,
       },
+      // 假下载也是内置类型：进度条爬到 99.x% 卡住，按 RETRY 重来，播完自动进下一段
+      // { type: 'download', title: 'GRAND THEFT AUTO VI · PRELOAD', body: '正在校验 3.1 GB 安装包…', duration: 14, stallAt: 99.9 },
     ],
   },
 
@@ -131,6 +133,8 @@ window.PRANK_CONFIG = {
     // links: [{ label: 'JOIN TELEGRAM', url: 'https://t.me/wj5666619gta' }],
     links: [],
     note: 'Unofficial parody project · not affiliated with any game publisher.',
+    // 分享卡配色（可留空，默认紫粉）：bg 三色渐变、accent 字标渐变起止
+    // card: { bg: ['#0d1b2a', '#14283c', '#07111c'], accent: '#59e6ff', accent2: '#ff4fd8' },
   },
 
   /* ---------- 音效（复刻段与自定义段共用一套） ---------- */

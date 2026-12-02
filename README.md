@@ -4,7 +4,7 @@
 [![GitHub Pages](https://github.com/wj5666619/gta-prank-port/actions/workflows/pages.yml/badge.svg)](https://github.com/wj5666619/gta-prank-port/actions/workflows/pages.yml)
 [![Smoke](https://github.com/wj5666619/gta-prank-port/actions/workflows/smoke.yml/badge.svg)](https://github.com/wj5666619/gta-prank-port/actions/workflows/smoke.yml)
 [![Link Check](https://github.com/wj5666619/gta-prank-port/actions/workflows/link-check.yml/badge.svg)](https://github.com/wj5666619/gta-prank-port/actions/workflows/link-check.yml)
-[![Version](https://img.shields.io/badge/version-1.1.0-informational?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.2.0-informational?style=flat-square)](CHANGELOG.md)
 [![Stars](https://img.shields.io/github/stars/wj5666619/gta-prank-port?style=flat-square)](https://github.com/wj5666619/gta-prank-port/stargazers)
 [![License: MIT](https://img.shields.io/badge/code-MIT-blue?style=flat-square)](LICENSE)
 [![Assets: CC0](https://img.shields.io/badge/assets-CC0-lightgrey?style=flat-square)](LICENSE-ASSETS.md)
@@ -24,7 +24,7 @@
 | 在线演示 | https://www.enqwq.cc.cd/ （Cloudflare Pages，绑定本仓库 `main`，push 自动发布） |
 | 项目说明页 | https://www.enqwq.cc.cd/about |
 | 仓库 | https://github.com/wj5666619/gta-prank-port |
-| 版本 | `v1.1.0`，改动见 [`CHANGELOG.md`](CHANGELOG.md)，压缩包见 [Releases](https://github.com/wj5666619/gta-prank-port/releases) |
+| 版本 | `v1.2.0`，改动见 [`CHANGELOG.md`](CHANGELOG.md)，压缩包见 [Releases](https://github.com/wj5666619/gta-prank-port/releases) |
 | 技术栈 | 纯 HTML/CSS/JS，无框架、无包管理器、无构建步骤 |
 | 首屏体积 | HTML + CSS + JS 原始 231 KB（字体 base64 内嵌，gzip 后约 90 KB）；前段视频按需加载，全站素材合计 10.9 MB |
 | 浏览器 | Chrome / Edge / Safari 15+ / Firefox 100+；iOS 需横屏 |
@@ -245,7 +245,7 @@ prank: {
 
 | 字段 | 适用 | 说明 |
 | --- | --- | --- |
-| `type` | 全部 | `text` / `image` / `video` / `audio` / `embed` |
+| `type` | 全部 | `text` / `image` / `video` / `audio` / `embed` / `download` |
 | `src` | 除 text | 相对路径或 `https://` 外链 |
 | `title / body` | text、audio | 大字标题与说明 |
 | `caption` | image、video | 左下角字幕 |
@@ -256,11 +256,15 @@ prank: {
 
 出厂默认只放两段：`assets/media/rickroll.mp4`（等播完自动前进）+ 一张 `RICKROLLED` 字卡。仓库已带一段 8 秒原创占位（见上），替换成你自己的剪辑时同名覆盖即可；文件缺失时会显示 `fallbackTitle / fallbackBody` 的那张卡，不会出现黑屏或白屏。
 
+`download` 是内置的“假下载”类型，不需要任何素材：进度条爬到 `stallAt`（默认 99.9%）就卡住，配一句 `CONNECTION LOST`，`RETRY` 可以再演一遍，播完 `duration` 秒自动进下一段。字段：`title / body / note / stalledNote / speed / duration / stallAt`。
+
 ### `ending` 结局与 `options`
 
 `ending.title` 默认 `WASTED`，可改成 `PRANKED` / `GG` 等；`options` 控制默认静音、20:9 画框留白、假访客数显示、分享链接、手柄（`gamepad`）与快捷键表（`helpKeys`）。
 
 结局的 `SHARE` 按钮在支持 `navigator.share` 的设备上直接拉起系统分享面板（手机发给微信/Telegram 好友更顺），桌面或不支持时回落到 X 的网页分享；旁边的二维码和 `COPY LINK` 始终可用。
+
+分享卡可以换配色：`ending.card = { bg: ['#0d1b2a','#14283c','#07111c'], accent: '#59e6ff', accent2: '#ff4fd8', footer: '…' }`，`bg` 是三段渐变、`accent / accent2` 是字标渐变起止，`footer` 是底部那行免责小字。
 
 ### `sound` 音效
 
@@ -466,6 +470,8 @@ sound: {
 
 ## 直达与角标
 
+- `?lite=1`：省流模式，跳过加载页与封面的大视频（浏览器开了省流或 2G 时也会自动进入）；`?lite=0` 可强制关。
+- `?motion=0`：减少动态效果，关掉换焦点、glitch 与大部分入场动画（系统开了「减少动态」时自动生效）。
 - `?to=2`：跳过前面所有段落，直接从第 2 段整蛊内容开始（1 起算，越界自动夹到首/尾），适合把某个梗单独发给朋友。
 - `options.jokeBadge`：整蛊段左上角 `JUST A PRANK` 角标，默认开；关掉它画面更"像真的"，但对方更容易当真，慎用。
 - 仓库已带 Issue 表单（Bug / 功能建议）、PR 自查清单与 `CODE_OF_CONDUCT.md`；外链巡检除了每周一，改到 `config.js` 或巡检脚本时也会自动跑。
@@ -473,6 +479,7 @@ sound: {
 ## 预设、拖拽与分享
 
 - **主题预设**：地址加 `?preset=office`（公司年会）/ `campus`（校园社团）/ `couple`（情侣互整），整蛊段文案直接换成对应骨架；Studio 顶部「主题预设」下拉可一键套用到 `prank.items`。
+- **假下载**：`prank.items` 里放 `{ type: 'download', title: '…', duration: 14 }`，就有一段自带进度条、卡在 99.9% 的“装包失败”戏，不用任何素材；`stallAt` 控制卡住的百分比，`RETRY` 可重演。
 - **拖拽上传**：Studio 顶部虚线框把图片 / 视频 / 音频拖进去，会自动追加到整蛊段并在左侧预览；导出 `config.js` 后把同名文件放进 `assets/media/` 就生效。
 - **导出 ZIP**：Studio 右上角「导出 ZIP」会把当前 `config.js` 和你拖进来的素材打进一个 `prank-port-media.zip`——只打包配置里还在用的文件，解压后按目录覆盖到仓库根即可，不用再手动搬素材。
 - **二维码分享**：结局页自动生成二维码，内容就是当前地址（带 `?to=` 时也会一起带上），旁边有 `COPY LINK`。二维码由 `assets/vendor/qr/`（MIT，qrcode-generator 1.4.4）在本地画成 SVG，不请求 `api.qrserver.com` 之类的第三方服务，内网、断网、被墙环境都能扫。

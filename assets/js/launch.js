@@ -112,6 +112,14 @@
 
   /* ---------------- 参考站素材（外链 + 本地兜底） ---------------- */
   const MEDIA = CFG.media || {};
+  // 省流：?lite=1 或浏览器开了省流模式 / 2G 网络时，跳过加载页与封面的大视频
+  const CONN = navigator.connection || navigator.mozConnection || {};
+  const liteParam = params.get('lite');
+  const LITE = liteParam === '1' || (liteParam !== '0' && !!(CONN.saveData || /(^|-)2g/.test(String(CONN.effectiveType || ''))));
+  // 减少动态：?motion=0 或系统开启了「减少动态效果」
+  const motionParam = params.get('motion');
+  const REDUCED = motionParam === '0' || (motionParam !== '1' && !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches));
+  if (LITE) document.body.classList.add('is-lite');
   const remote = (p) => {
     if (!p) return '';
     if (/^(https?:|\.\/|assets\/)/.test(p)) return p;
@@ -126,7 +134,7 @@
 
   const wireMedia = () => {
     // 加载页：参考站的全屏 loading 视频
-    if (loadingVideo && MEDIA.loading) {
+    if (loadingVideo && MEDIA.loading && !LITE) {
       loadingVideo.src = remote(MEDIA.loading);
       if (MEDIA.poster) loadingVideo.poster = MEDIA.poster;
       loadingVideo.addEventListener('error', () => {
@@ -156,7 +164,7 @@
     if (titleMotion && MEDIA.title) titleMotion.src = remote(MEDIA.title);
     // 封面视频：可选，用循环 mp4 替代静态 key art（失败自动回落到 key art）
     const coverSection = $('#cover');
-    if (coverSection && CFG.cover && CFG.cover.video) {
+    if (coverSection && CFG.cover && CFG.cover.video && !LITE) {
       const v = document.createElement('video');
       v.id = 'cover-video';
       v.className = 'cover-video';
@@ -183,7 +191,7 @@
   const FOCUS_STEPS = ['65%', '59%', '45%', '41%', '65%'];
   let focusTimer = 0;
   const startFocusCycle = () => {
-    if (!loadingVideo || loadingVideo.hidden) return;
+    if (REDUCED || !loadingVideo || loadingVideo.hidden) return;
     let i = 0;
     const tick = () => {
       loadingSection && loadingSection.style.setProperty('--focus', FOCUS_STEPS[i % FOCUS_STEPS.length]);
@@ -707,6 +715,60 @@
       return node;
     }
 
+    // 假下载：进度条爬到 99.x% 卡住，配一句连接失败，笑点比黑屏稳
+    if (type === 'download') {
+      const wrap = el('div', 'prank-text prank-download');
+      if (item.title) wrap.appendChild(el('h2', null, text(item.title)));
+      if (item.body) wrap.appendChild(el('p', null, text(item.body)));
+      const bar = el('div', 'dl-bar');
+      const fill = el('i', 'dl-fill');
+      bar.appendChild(fill);
+      const meta = el('div', 'dl-meta');
+      const pct = el('span', 'dl-pct', '0.0%');
+      const speed = el('span', 'dl-speed', text(item.speed || '12.4 MB/s · 3.1 GB / 3.1 GB'));
+      meta.appendChild(pct);
+      meta.appendChild(speed);
+      wrap.appendChild(bar);
+      wrap.appendChild(meta);
+      const note = el('p', 'dl-note', text(item.note || 'CONNECTING TO CDN…'));
+      wrap.appendChild(note);
+      const retry = el('button', 'dl-retry');
+      retry.type = 'button';
+      retry.textContent = text(item.retryLabel || 'RETRY');
+      wrap.appendChild(retry);
+
+      const total = Math.max(2000, Number(item.duration || 12) * 1000);
+      const cap = Math.min(99.9, Math.max(10, Number(item.stallAt || 99.9)));
+      const stalledNote = text(item.stalledNote || 'CONNECTION LOST · 校验失败，请重试');
+      let start = Date.now();
+      const reset = () => {
+        start = Date.now();
+        note.textContent = text(item.note || 'CONNECTING TO CDN…');
+        note.classList.remove('is-stalled');
+        cue('tab', .4);
+      };
+      retry.addEventListener('click', (e) => { e.stopPropagation(); reset(); });
+      const tick = () => {
+        if (!wrap.isConnected) return;
+        const p = Date.now() - start;
+        const value = Math.min(cap, (p / (total * 0.8)) * cap);
+        fill.style.width = value.toFixed(2) + '%';
+        pct.textContent = value.toFixed(1) + '%';
+        if (value >= cap - 0.05) {
+          note.textContent = stalledNote;
+          note.classList.add('is-stalled');
+        } else {
+          const left = Math.max(0, total - p) / 1000;
+          const head = item.note || 'CONNECTING TO CDN…';
+          note.textContent = head + ' · ' + (left > 1 ? Math.ceil(left) + 's' : 'VERIFYING');
+        }
+        if (wrap.isConnected) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+      node.appendChild(wrap);
+      return node;
+    }
+
     const wrap = el('div', 'prank-text');
     if (item.title) wrap.appendChild(el('h2', null, text(item.title)));
     if (item.body) wrap.appendChild(el('p', null, text(item.body)));
@@ -828,7 +890,7 @@
     const reveal = { text: 'tab', image: 'option', video: 'option', audio: 'adjust', embed: 'tab' };
     if (index === 0) {
       cue('sting', .9);
-      after(110, () => cue('glitch', .7));
+      if (!REDUCED) after(110, () => cue('glitch', .7));
     } else {
       cue(reveal[item.type] || 'tab', .75);
     }
@@ -840,7 +902,7 @@
       if (p && p.then) p.then(() => { if (SFX) SFX.duck(8); }).catch(() => {});
     }
 
-    const dur = Number(item.duration) || (item.type === 'text' ? 3.5 : 5);
+    const dur = Number(item.duration) || (item.type === 'text' ? 3.5 : item.type === 'download' ? 12 : 5);
     if (item.type === 'video' && !item.duration && media) {
       let settled = false;
       const advance = () => {
@@ -891,7 +953,9 @@
       after(200, watch);
       return;
     }
-    after(dur * 1000, () => { if (token === phaseToken) playItem(index + 1, token); });
+    // 假下载多停 1.2s，让「卡在 99.9%」这一帧被看见
+    const holdMs = item.type === 'download' ? 1200 : 0;
+    after(dur * 1000 + holdMs, () => { if (token === phaseToken) playItem(index + 1, token); });
   };
 
   /* 卡死看门狗：视频因自动播放被拦或 token 被抢占停在 0 秒时，4 秒后强推下一段 */
@@ -934,14 +998,19 @@
   const saveShareCard = (ending) => {
     const brand = (CFG.brand && CFG.brand.name) || 'PRANK PORT';
     const url = (CFG.options && CFG.options.shareUrl) || location.href.split('?')[0];
+    // 分享卡配色 / 落款可在 ending.card 里换
+    const card = (ending && ending.card) || {};
+    const stops = Array.isArray(card.bg) && card.bg.length >= 3 ? card.bg : ['#1b0f2a', '#3a1230', '#120a18'];
+    const accent = card.accent || '#59e6ff';
+    const accent2 = card.accent2 || '#ff4fd8';
     const cvs = document.createElement('canvas');
     cvs.width = 1200;
     cvs.height = 630;
     const g = cvs.getContext('2d');
     const bg = g.createLinearGradient(0, 0, 1200, 630);
-    bg.addColorStop(0, '#1b0f2a');
-    bg.addColorStop(0.55, '#3a1230');
-    bg.addColorStop(1, '#120a18');
+    bg.addColorStop(0, stops[0]);
+    bg.addColorStop(0.55, stops[1]);
+    bg.addColorStop(1, stops[2]);
     g.fillStyle = bg;
     g.fillRect(0, 0, 1200, 630);
     g.strokeStyle = 'rgba(255,255,255,.10)';
@@ -953,8 +1022,8 @@
       g.stroke();
     }
     const grad = g.createLinearGradient(80, 0, 520, 0);
-    grad.addColorStop(0, '#59e6ff');
-    grad.addColorStop(1, '#ff4fd8');
+    grad.addColorStop(0, accent);
+    grad.addColorStop(1, accent2);
     g.fillStyle = grad;
     g.font = '700 84px "Barlow Condensed", Impact, sans-serif';
     g.fillText(brand.toUpperCase(), 80, 150);
@@ -964,12 +1033,12 @@
     g.fillStyle = 'rgba(255,255,255,.72)';
     g.font = '400 34px "Kumbh Sans", system-ui, sans-serif';
     g.fillText(String(ending.subtitle || 'You have been pranked.'), 80, 400);
-    g.fillStyle = '#ffd7f6';
+    g.fillStyle = card.urlColor || '#ffd7f6';
     g.font = '600 30px "Kumbh Sans", system-ui, sans-serif';
     g.fillText(url.replace(/^https?:\/\//, ''), 80, 500);
     g.fillStyle = 'rgba(255,255,255,.35)';
     g.font = '400 22px "Kumbh Sans", system-ui, sans-serif';
-    g.fillText('UNOFFICIAL PARODY · NOT AFFILIATED WITH ANY GAME PUBLISHER', 80, 570);
+    g.fillText(card.footer || 'UNOFFICIAL PARODY · NOT AFFILIATED WITH ANY GAME PUBLISHER', 80, 570);
     cvs.toBlob((blob) => {
       if (!blob) { toast('分享卡生成失败，可尝试截图'); return; }
       const a = document.createElement('a');
@@ -1412,7 +1481,7 @@
 
   /* ---------------- 启动 ---------------- */
   const boot = () => {
-    if (reduced) document.documentElement.classList.add('reduced');
+    if (reduced || REDUCED) document.documentElement.classList.add('reduced');
     if (!CFG.options.letterbox) $('#frame').style.background = 'transparent';
     if (hud) hud.style.setProperty('--ready-at', clamp(Number(CFG.loading.readyAt) || 55, 5, 100) + '%');
     if (!soundOn()) {
@@ -1438,7 +1507,7 @@
     const d = $('#download-detail');
     if (d) { d.textContent = stages[0]; d.classList.add('is-on'); }
     // 加载页视频：muted 自动播放；被浏览器拦下时静默降级到自制插画
-    if (loadingVideo && MEDIA.loading) {
+    if (loadingVideo && MEDIA.loading && !LITE) {
       const p = loadingVideo.play();
       if (p && p.catch) {
         p.catch(() => {

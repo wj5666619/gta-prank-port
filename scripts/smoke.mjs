@@ -99,6 +99,18 @@ check('Studio 拖拽区', true);
 check('主题预设有 4 项', presetOptions === 4, 'options=' + presetOptions);
 await page.screenshot({ path: `${OUT}/5-studio.jpg`, quality: 80, type: 'jpeg' });
 
+// 6. 假下载类型（用本机覆盖配置，不动物料）
+await page.addInitScript(() => {
+  try {
+    localStorage.setItem('prankPort:config', JSON.stringify({ prank: { items: [{ type: 'download', title: 'TEST', duration: 2, stallAt: 99.9 }] } }));
+  } catch {}
+});
+await page.goto(BASE + '?phase=prank&fast=1', { waitUntil: 'domcontentloaded' });
+await page.waitForSelector('.prank-download', { timeout: 15000 }).catch(() => {});
+const dlFill = await page.locator('.dl-fill').count();
+const dlPct = await page.locator('.dl-pct').count();
+check('假下载进度条', dlFill === 1 && dlPct === 1, 'fill=' + dlFill);
+
 check('零外链（所有请求同源）', externals.length === 0, externals.slice(0, 3).join(' | '));
 
 await browser.close();

@@ -1261,3 +1261,89 @@ body.is-fullscreen #fullscreen-toggle .expand { display: none; }
   #key-help li { gap: 10px; }
   #key-help li kbd { flex-basis: 104px; }
 }
+
+/* 手动「减少动态」：?motion=0，与系统偏好同等生效 */
+.reduced .loading-art img { transition: opacity 1.2s ease; transform: none !important; }
+.reduced .loading-spinner { animation-duration: 1.6s; }
+.reduced .launch-play > button { animation: none; }
+.reduced .prank-item[data-type="image"] .prank-media { animation: none; }
+.reduced #wasted { animation: none; }
+
+/* ============ 假下载进度条（prank.items type: download） ============ */
+
+.prank-download {
+  align-items: flex-start;
+  width: min(640px, 74vw);
+  text-align: left;
+}
+
+.prank-download h2 { margin-bottom: 8px; }
+
+.dl-bar {
+  width: 100%;
+  height: 10px;
+  margin-top: 14px;
+  background: rgba(255, 255, 255, .13);
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.dl-fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #59e6ff, #ff4fd8);
+  box-shadow: 0 0 14px rgba(255, 79, 216, .45);
+  transition: width .18s linear;
+}
+
+.dl-meta {
+  width: 100%;
+  margin-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font: 600 13px/1.2 var(--cond, system-ui);
+  letter-spacing: 1.1px;
+  color: #bfb0d4;
+  text-transform: uppercase;
+}
+
+.dl-pct { color: #fff; }
+
+.dl-note {
+  width: 100%;
+  margin: 12px 0 0;
+  min-height: 1.5em;
+  font: 500 13px/1.5 var(--cond, system-ui);
+  letter-spacing: .8px;
+  color: #9d8bb8;
+}
+
+.dl-note.is-stalled {
+  color: #ff7aa8;
+  animation: dl-blink 1.2s steps(2, start) infinite;
+}
+
+@keyframes dl-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: .45; }
+}
+
+.reduced .dl-note.is-stalled { animation: none; }
+
+.dl-retry {
+  margin-top: 16px;
+  padding: 8px 18px 7px;
+  font: 600 13px/1 var(--cond, system-ui);
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: #ecdcff;
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.dl-retry:hover { background: rgba(255, 255, 255, .13); border-color: rgba(255, 255, 255, .5); }
