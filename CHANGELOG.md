@@ -10,7 +10,8 @@
 - **快捷键表**：任意界面按 `?` 弹出，列出 `Enter/Space`、`Esc`、`←/→`、`M`、`X/A`、`F` 与手柄映射；`options.helpKeys: false` 可关。`F` 是新加的全屏快捷键。
 - **封面视频**：`cover.video` 可把静态 key art 换成静音循环 mp4，加载失败自动回落到 `cover.art`；Studio 的「封面视频（可选）」支持本地选片并导出。
 - **系统分享**：结局 `SHARE` 在支持 `navigator.share` 的设备上直接拉起系统分享面板，不支持时回落 X 网页分享；二维码与 `COPY LINK` 不变。
-- 版本号升 `20261202b`（CSS / JS / 封面 / 视频全带），Service Worker 缓存名升 `prank-port-v5`，避免发版后继续吃旧脚本。
+- 版本号升 `20261202c`（CSS / JS / 封面 / 视频全带），Service Worker 缓存名升 `prank-port-v5`，避免发版后继续吃旧脚本。
+- `?` 同时接受 `Shift+/` 的底层键值（Playwright / 部分键盘布局），Smoke 里能直接断言快捷键表。
 
 ## [1.0.2] — 2026-12-01
 
