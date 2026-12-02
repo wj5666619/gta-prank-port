@@ -1238,8 +1238,9 @@
     helpBox.hidden = !helpBox.hidden;
     if (!helpBox.hidden) cue('tab', .5);
   };
+  const isHelpKey = (e) => e.key === '?' || (e.key === '/' && e.shiftKey);
   document.addEventListener('keydown', (e) => {
-    if (e.key !== '?') return;
+    if (!isHelpKey(e)) return;
     e.preventDefault();
     e.stopImmediatePropagation();
     toggleHelp();

@@ -84,7 +84,7 @@ await page.screenshot({ path: `${OUT}/4-ending.jpg`, quality: 80, type: 'jpeg' }
 // 4.5 快捷键表：? 打开、Esc 关闭
 await page.goto(BASE + '?phase=cover&fast=1', { waitUntil: 'domcontentloaded' });
 await page.waitForSelector('#cover:not([hidden])', { timeout: 15000 }).catch(() => {});
-await page.keyboard.press('Shift+/');
+await page.keyboard.press('Shift+Slash');
 await page.waitForSelector('#key-help:not([hidden])', { timeout: 5000 }).catch(() => {});
 const helpRows = await page.locator('#key-help li').count();
 check('快捷键表可打开（8 条）', helpRows === 8, 'rows=' + helpRows);
