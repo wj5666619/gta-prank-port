@@ -1148,3 +1148,116 @@ body.is-fullscreen #fullscreen-toggle .expand { display: none; }
 }
 
 .rotate-skip:hover { color: #fff; border-color: rgba(255, 255, 255, .5); }
+
+/* ============ 封面视频（可选 cover.video） ============ */
+
+.cover-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 40%;
+  pointer-events: none;
+}
+
+#cover.has-cover-video .key-art { opacity: 0; }
+
+/* ============ 快捷键表（? 键） ============ */
+
+#key-help {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(6, 3, 12, .72);
+  backdrop-filter: blur(6px);
+  font: 500 14px/1.5 var(--cond, system-ui);
+  color: #d8cbe8;
+}
+
+.key-help-panel {
+  width: min(560px, 100%);
+  max-height: 82vh;
+  overflow: auto;
+  padding: 18px 22px 16px;
+  background: #140d1e;
+  border: 1px solid #3a2a52;
+  border-radius: 14px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, .62);
+}
+
+.key-help-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  font: 600 15px/1 var(--cond, system-ui);
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.key-help-tip {
+  margin-left: auto;
+  font-size: 11px;
+  letter-spacing: .4px;
+  text-transform: none;
+  color: #8d7ba8;
+}
+
+.key-help-close {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  color: #b7a5cf;
+  background: #241936;
+  border: 1px solid #3d2b57;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.key-help-close:hover { color: #fff; border-color: #6e4fa0; }
+
+#key-help ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+#key-help li {
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #261b38;
+}
+
+#key-help li:last-child { padding-bottom: 0; border-bottom: 0; }
+
+#key-help li kbd {
+  flex: 0 0 124px;
+  padding: 6px 8px;
+  text-align: center;
+  font: 600 12px/1 var(--cond, system-ui);
+  letter-spacing: .7px;
+  color: #ecdcff;
+  background: #251a36;
+  border: 1px solid #3d2b57;
+  border-radius: 6px;
+}
+
+#key-help li span { color: #bfb0d4; }
+
+@media (max-width: 560px) {
+  #key-help li { gap: 10px; }
+  #key-help li kbd { flex-basis: 104px; }
+}

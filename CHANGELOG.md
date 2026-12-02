@@ -2,6 +2,16 @@
 
 版本号遵循 [SemVer](https://semver.org/lang/zh-CN/)；只发静态站点，所以打 tag 即视为一次发布。
 
+## [1.1.0] — 2026-12-02
+
+功能更新：补上主机式输入与更顺的分享链路，前段画面不变。
+
+- **手柄支持**：原生 Gamepad API 轮询（零依赖），`A` 确认、`B` 返回、十字键或左摇杆导航；接上/断开都有提示。`options.gamepad: false` 可关。
+- **快捷键表**：任意界面按 `?` 弹出，列出 `Enter/Space`、`Esc`、`←/→`、`M`、`X/A`、`F` 与手柄映射；`options.helpKeys: false` 可关。`F` 是新加的全屏快捷键。
+- **封面视频**：`cover.video` 可把静态 key art 换成静音循环 mp4，加载失败自动回落到 `cover.art`；Studio 的「封面视频（可选）」支持本地选片并导出。
+- **系统分享**：结局 `SHARE` 在支持 `navigator.share` 的设备上直接拉起系统分享面板，不支持时回落 X 网页分享；二维码与 `COPY LINK` 不变。
+- 版本号升 `20261202b`（CSS / JS / 封面 / 视频全带），Service Worker 缓存名升 `prank-port-v5`，避免发版后继续吃旧脚本。
+
 ## [1.0.2] — 2026-12-01
 
 官网与仓库内容补齐，站点功能与画面不变。

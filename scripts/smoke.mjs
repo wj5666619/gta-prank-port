@@ -81,6 +81,16 @@ const qrLen = await page.evaluate(() => (document.querySelector('.qr-code svg') 
 check('二维码有内容', qrLen > 100, 'svgLen=' + qrLen);
 await page.screenshot({ path: `${OUT}/4-ending.jpg`, quality: 80, type: 'jpeg' });
 
+// 4.5 快捷键表：? 打开、Esc 关闭
+await page.goto(BASE + '?phase=cover&fast=1', { waitUntil: 'domcontentloaded' });
+await page.waitForSelector('#cover:not([hidden])', { timeout: 15000 }).catch(() => {});
+await page.keyboard.press('Shift+/');
+await page.waitForSelector('#key-help:not([hidden])', { timeout: 5000 }).catch(() => {});
+const helpRows = await page.locator('#key-help li').count();
+check('快捷键表可打开（8 条）', helpRows === 8, 'rows=' + helpRows);
+await page.keyboard.press('Escape');
+check('Esc 关闭快捷键表', await page.locator('#key-help').isHidden().catch(() => true));
+
 // 5. Studio：拖拽区与预设
 await page.goto(BASE + 'studio.html', { waitUntil: 'domcontentloaded' });
 await page.waitForSelector('#dropzone', { timeout: 15000 });

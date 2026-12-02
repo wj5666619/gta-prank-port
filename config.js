@@ -27,7 +27,7 @@ window.PRANK_CONFIG = {
   // 字标 logo.svg 为自制；封面 key art 沿用参考站画面，版权归属见 LICENSE-ASSETS.md。
   media: {
     base: '',
-    loading: 'assets/media/cinema/loading.mp4?v=20261201e',   // 加载页全屏视频 · 3.0MB，与参考站同码率
+    loading: 'assets/media/cinema/loading.mp4?v=20261202b',   // 加载页全屏视频 · 3.0MB，与参考站同码率
     title: 'assets/media/cinema/title.mp4',                   // 封面动态标题层 · 0.35MB
     film: {
       studio: 'assets/media/cinema/studio.mp4',               // PLAY 后第一段 · 2.6MB
@@ -36,9 +36,9 @@ window.PRANK_CONFIG = {
     openingStop: 39,                                          // 37s 切 PRESENTS、39s 收片
     poster: 'assets/img/loading-1.jpg',                       // 视频首帧海报，弱网先出图
     logo: 'assets/img/logo.svg',                              // 左上角字标（自制）
-    cover: 'assets/img/cover.jpg?v=20261201e',                // 封面 key art · 1920×1080（沿用参考站画面，见 LICENSE-ASSETS.md）
+    cover: 'assets/img/cover.jpg?v=20261202b',                // 封面 key art · 1920×1080（沿用参考站画面，见 LICENSE-ASSETS.md）
     localPoster: 'assets/img/loading-1.jpg',
-    localCover: 'assets/img/cover.jpg?v=20261201e',
+    localCover: 'assets/img/cover.jpg?v=20261202b',
   },
 
   /* ---------- PLAY 之后的首次设置（复刻段） ---------- */
@@ -86,7 +86,8 @@ window.PRANK_CONFIG = {
 
   /* ---------- 封面（复刻段） ---------- */
   cover: {
-    art: 'assets/img/cover.jpg?v=20261201e',   // 远程封面加载失败时的兜底；正常走 media.cover
+    art: 'assets/img/cover.jpg?v=20261202b',   // 远程封面加载失败时的兜底；正常走 media.cover
+    video: '',                                  // 可选：封面换成循环视频，例如 'assets/media/cover.mp4'；空则用静态 key art
   },
 
   /* ---------- 过场（复刻段：黑场字卡） ---------- */
@@ -156,5 +157,7 @@ window.PRANK_CONFIG = {
     jokeBadge: true,        // 整蛊段左上角 JUST A PRANK 角标（避免对方当真）
     prankControls: true,    // 整蛊视频的暂停/进度条（空格暂停，→ 跳过，也可关掉）
     shareUrl: '',           // 分享链接，留空则用当前地址
+    gamepad: true,          // 手柄支持：A 确认、B 返回、方向键/摇杆导航（接上自动提示）
+    helpKeys: true,         // 按 ? 弹出快捷键表（Enter / Esc / M / X / A / F）
   },
 };

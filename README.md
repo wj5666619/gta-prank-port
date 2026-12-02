@@ -4,7 +4,7 @@
 [![GitHub Pages](https://github.com/wj5666619/gta-prank-port/actions/workflows/pages.yml/badge.svg)](https://github.com/wj5666619/gta-prank-port/actions/workflows/pages.yml)
 [![Smoke](https://github.com/wj5666619/gta-prank-port/actions/workflows/smoke.yml/badge.svg)](https://github.com/wj5666619/gta-prank-port/actions/workflows/smoke.yml)
 [![Link Check](https://github.com/wj5666619/gta-prank-port/actions/workflows/link-check.yml/badge.svg)](https://github.com/wj5666619/gta-prank-port/actions/workflows/link-check.yml)
-[![Version](https://img.shields.io/badge/version-1.0.2-informational?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.1.0-informational?style=flat-square)](CHANGELOG.md)
 [![Stars](https://img.shields.io/github/stars/wj5666619/gta-prank-port?style=flat-square)](https://github.com/wj5666619/gta-prank-port/stargazers)
 [![License: MIT](https://img.shields.io/badge/code-MIT-blue?style=flat-square)](LICENSE)
 [![Assets: CC0](https://img.shields.io/badge/assets-CC0-lightgrey?style=flat-square)](LICENSE-ASSETS.md)
@@ -24,7 +24,7 @@
 | 在线演示 | https://www.enqwq.cc.cd/ （Cloudflare Pages，绑定本仓库 `main`，push 自动发布） |
 | 项目说明页 | https://www.enqwq.cc.cd/about |
 | 仓库 | https://github.com/wj5666619/gta-prank-port |
-| 版本 | `v1.0.2`，改动见 [`CHANGELOG.md`](CHANGELOG.md)，压缩包见 [Releases](https://github.com/wj5666619/gta-prank-port/releases) |
+| 版本 | `v1.1.0`，改动见 [`CHANGELOG.md`](CHANGELOG.md)，压缩包见 [Releases](https://github.com/wj5666619/gta-prank-port/releases) |
 | 技术栈 | 纯 HTML/CSS/JS，无框架、无包管理器、无构建步骤 |
 | 首屏体积 | HTML + CSS + JS 原始 231 KB（字体 base64 内嵌，gzip 后约 90 KB）；前段视频按需加载，全站素材合计 10.9 MB |
 | 浏览器 | Chrome / Edge / Safari 15+ / Firefox 100+；iOS 需横屏 |
@@ -78,6 +78,8 @@ studio 播完会弹出复刻的七步设置页——选完才真正开片：
 音效不用准备任何素材，默认就是实时合成的；`studio.html` 里可以逐条试听、调音量、换成自己的 WAV：
 
 ![音效面板](docs/shot-sound.jpg)
+
+键盘和手柄都能走完整条链路：`?` 随时弹出快捷键表，手柄 `A / B` 确认与返回，封面也可以换成循环视频（`cover.video`）。
 
 ---
 
@@ -144,6 +146,24 @@ prank-port/
 
 ---
 
+## 快捷键与手柄
+
+不想用鼠标也能走完整条链路。`?` 随时弹出这张表，`config.options.helpKeys` 可关。
+
+| 输入 | 作用 |
+| --- | --- |
+| `Enter` / `Space` | 确认、开始、暂停/继续当前整蛊视频 |
+| `Esc` | 返回上一步；整蛊段跳过当前内容 |
+| `←` / `→` | 设置页切选项；整蛊视频里拖动进度 |
+| `M` | 静音开关（记住本机选择） |
+| `X` / `A` | 打开页脚分享 / 关注链接 |
+| `F` | 全屏切换 |
+| `?` | 快捷键表 |
+
+接上手柄（Xbox / DualShock / Switch Pro 都行）会自动识别并提示：`A` 确认、`B` 返回、十字键或左摇杆导航；`options.gamepad: false` 可关。实现是原生 Gamepad API 轮询，没有引入任何库，手柄断开也会提示。
+
+---
+
 ## 配置速查
 
 ### `brand` 文案与署名
@@ -174,6 +194,15 @@ prank-port/
 | `localPoster` / `localCover` | 兜底图（保留字段，默认与上面一致） | `assets/img/loading-1.jpg` / `cover.jpg` |
 
 想整段替换成自己的片子，直接把同名 mp4 丢进 `assets/media/cinema/`，或在 `config.js` 里改成任意相对/绝对地址。
+
+### `cover` 封面
+
+| 字段 | 作用 | 默认 |
+| --- | --- | --- |
+| `art` | 静态 key art，也是 `media.cover` 加载失败时的兜底 | `assets/img/cover.jpg` |
+| `video` | 可选：用静音循环视频替代静态图；加载失败自动回落到 `art` | 空 |
+
+`cover.video` 适合放一段 8–15 秒的城市空镜或标题动效，1080p 以内、不带音轨最省流量。Studio 的「封面视频（可选）」一栏可以本地选片后导出。
 
 ### `setup` 首次设置页
 
@@ -229,7 +258,9 @@ prank: {
 
 ### `ending` 结局与 `options`
 
-`ending.title` 默认 `WASTED`，可改成 `PRANKED` / `GG` 等；`options` 控制默认静音、20:9 画框留白、假访客数显示、分享链接。
+`ending.title` 默认 `WASTED`，可改成 `PRANKED` / `GG` 等；`options` 控制默认静音、20:9 画框留白、假访客数显示、分享链接、手柄（`gamepad`）与快捷键表（`helpKeys`）。
+
+结局的 `SHARE` 按钮在支持 `navigator.share` 的设备上直接拉起系统分享面板（手机发给微信/Telegram 好友更顺），桌面或不支持时回落到 X 的网页分享；旁边的二维码和 `COPY LINK` 始终可用。
 
 ### `sound` 音效
 

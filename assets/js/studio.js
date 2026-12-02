@@ -12,7 +12,7 @@
   const $$ = (s) => Array.from(document.querySelectorAll(s));
 
   const DEFAULTS = {
-    brand: {}, loading: { art: [], stages: [] }, cover: { art: '' }, cinema: [],
+    brand: {}, loading: { art: [], stages: [] }, cover: { art: '', video: '' }, cinema: [],
     prank: { bgm: '', bgmVolume: .8, items: [] },
     sound: { enabled: true, master: .85, ui: .7, beds: .55, loadingBed: 'boot', menuBed: 'pad', files: {}, volumes: {} },
     ending: {}, options: {},
@@ -174,6 +174,7 @@
     }
     if (listCover) {
       const art = (state.cover && state.cover.art) || '';
+      const video = (state.cover && state.cover.video) || '';
       listCover.innerHTML = `
         <div class="row-item">
           <div class="row-head">
@@ -183,6 +184,16 @@
           <div class="src-field">
             <input data-path="cover.art" value="${esc(art)}" placeholder="assets/img/cover.jpg">
             <button type="button" data-act="pick-cover">本地选图</button>
+          </div>
+        </div>
+        <div class="row-item">
+          <div class="row-head">
+            <span class="idx">封面视频（可选）</span>
+            <span class="note">填了就替代静态图，静音循环播放</span>
+          </div>
+          <div class="src-field">
+            <input data-path="cover.video" value="${esc(video)}" placeholder="assets/media/cover.mp4">
+            <button type="button" data-act="pick-cover-video">本地选视频</button>
           </div>
         </div>`;
     }
@@ -217,9 +228,11 @@
     const btn = e.target.closest('[data-act]');
     if (btn) {
       const act = btn.dataset.act;
-      if (act === 'pick' || act === 'pick-cover') {
+      if (act === 'pick' || act === 'pick-cover' || act === 'pick-cover-video') {
         const row = btn.closest('.row-item');
-        pickFile(act === 'pick-cover' ? 'cover.art' : rowPath(row, 'src'), act === 'pick-cover' ? 'image/*' : 'image/*,video/*,audio/*');
+        if (act === 'pick-cover') pickFile('cover.art', 'image/*');
+        else if (act === 'pick-cover-video') pickFile('cover.video', 'video/*');
+        else pickFile(rowPath(row, 'src'), 'image/*,video/*,audio/*');
         return;
       }
       const row = btn.closest('[data-list]');

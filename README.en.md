@@ -4,7 +4,7 @@
 [![Pages](https://github.com/wj5666619/gta-prank-port/actions/workflows/pages.yml/badge.svg)](https://github.com/wj5666619/gta-prank-port/actions/workflows/pages.yml)
 [![Link check](https://github.com/wj5666619/gta-prank-port/actions/workflows/link-check.yml/badge.svg)](https://github.com/wj5666619/gta-prank-port/actions/workflows/link-check.yml)
 [![Smoke](https://github.com/wj5666619/gta-prank-port/actions/workflows/smoke.yml/badge.svg)](https://github.com/wj5666619/gta-prank-port/actions/workflows/smoke.yml)
-[![Version](https://img.shields.io/badge/version-1.0.2-informational?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.1.0-informational?style=flat-square)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/code-MIT-blue?style=flat-square)](LICENSE)
 [![Assets: CC0](https://img.shields.io/badge/assets-CC0-lightgrey?style=flat-square)](LICENSE-ASSETS.md)
 [![Telegram](https://img.shields.io/badge/Telegram-join-2CA5E0?style=flat-square&logo=telegram)](https://t.me/wj5666619gta)
@@ -22,7 +22,7 @@ A purely static, dependency-free, **zero-third-party-request** prank site templa
 | Live demo | https://www.enqwq.cc.cd/ (Cloudflare Pages, builds straight from `main`) |
 | About page | https://www.enqwq.cc.cd/about |
 | Repository | https://github.com/wj5666619/gta-prank-port |
-| Version | `v1.0.2` — see [`CHANGELOG.md`](CHANGELOG.md) and [Releases](https://github.com/wj5666619/gta-prank-port/releases) |
+| Version | `v1.1.0` — see [`CHANGELOG.md`](CHANGELOG.md) and [Releases](https://github.com/wj5666619/gta-prank-port/releases) |
 | Stack | plain HTML/CSS/JS — no framework, no package manager, no build step |
 | First screen | 231 KB raw (fonts inlined as base64, ~90 KB gzipped); footage is lazy-loaded, all media 10.9 MB |
 | Browsers | Chrome / Edge / Safari 15+ / Firefox 100+; landscape on iOS |
@@ -108,6 +108,8 @@ prank-port/
 | `ending.title` | Ending headline | `WASTED` |
 | `ending.links[]` | Extra buttons under the ending | empty |
 | `options.muted` / `prankControls` / `jokeBadge` / `shareQr` | Default mute, playback controls, corner badge, ending QR | `true` |
+| `options.gamepad` / `helpKeys` | Gamepad polling (A confirm, B back, d-pad/stick navigate) / `?` shortcut sheet | `true` |
+| `cover.video` | Optional looping cover clip, falls back to `cover.art` | empty |
 | `sound.enabled` / `master` / `files` / `volumes` | SFX switch, volume, cue overrides | `true` / `0.85` / `{}` |
 
 Cues (`ready`, `confirm`, `whoosh`, `sting`, `glitch`, `tab`, `option`, `adjust`, `down`, `impact`, `up`, `tick`) map to the reference site's UI sounds; point `sound.files.confirm` at a WAV to replace the synthesised one.
@@ -115,6 +117,10 @@ Cues (`ready`, `confirm`, `whoosh`, `sting`, `glitch`, `tab`, `option`, `adjust`
 ### URL switches
 
 `?fast=1` speeds everything up · `?phase=loading|cover|cinema|menu|prank` jumps to a stage · `?to=2` starts at the 2nd prank item · `?preset=office|campus|couple` loads a copy preset · `?nosetup=1` skips the setup dialog · `?rotate=0` suppresses the portrait hint.
+
+### Keyboard & gamepad
+
+`Enter`/`Space` confirm · `Esc` back or skip a prank item · `←`/`→` change options and scrub video · `M` mute · `X`/`A` footer share/follow · `F` fullscreen · `?` the shortcut sheet. A connected gamepad is detected automatically (A confirm, B back, d-pad or left stick navigation); the ending `SHARE` button uses `navigator.share` when available and falls back to the X composer.
 
 ## Deploy
 
@@ -165,7 +171,7 @@ Please keep pranks harmless: no scare tactics, fraud, harassment, illegal conten
 | [`SECURITY.md`](SECURITY.md) | How to report vulnerabilities, known risks |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Issue / PR conventions and checklist |
 
-Repo settings already configured: description, homepage `https://www.enqwq.cc.cd/`, 14 topics, Discussions on, latest release `v1.0.2`. Social preview ships as `docs/social-preview.jpg` (1280×640) — upload it once under **Settings → Social preview**.
+Repo settings already configured: description, homepage `https://www.enqwq.cc.cd/`, 14 topics, Discussions on, latest release `v1.1.0`. Social preview ships as `docs/social-preview.jpg` (1280×640) — upload it once under **Settings → Social preview**.
 
 ## FAQ
 

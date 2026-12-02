@@ -154,6 +154,28 @@
       keyArt.src = MEDIA.cover;
     }
     if (titleMotion && MEDIA.title) titleMotion.src = remote(MEDIA.title);
+    // 封面视频：可选，用循环 mp4 替代静态 key art（失败自动回落到 key art）
+    const coverSection = $('#cover');
+    if (coverSection && CFG.cover && CFG.cover.video) {
+      const v = document.createElement('video');
+      v.id = 'cover-video';
+      v.className = 'cover-video';
+      v.muted = true;
+      v.loop = true;
+      v.playsInline = true;
+      v.setAttribute('aria-hidden', 'true');
+      v.setAttribute('muted', '');
+      v.preload = 'auto';
+      v.src = remote(CFG.cover.video);
+      v.addEventListener('error', () => { v.remove(); }, { once: true });
+      v.addEventListener('loadeddata', () => {
+        coverSection.classList.add('has-cover-video');
+        const p = v.play();
+        if (p && p.catch) p.catch(() => {});
+      }, { once: true });
+      if (titleMotion && titleMotion.parentNode === coverSection) coverSection.insertBefore(v, titleMotion);
+      else coverSection.appendChild(v);
+    }
   };
   wireMedia();
 
@@ -996,7 +1018,7 @@
       ${ending.subtitle ? `<p class="wasted-sub">${text(ending.subtitle)}</p>` : ''}
       <div class="wasted-actions">
         <button type="button" data-act="replay">${text(ending.replayLabel || 'PLAY AGAIN')}</button>
-        <a href="${share ? share.href : '#'}" target="_blank" rel="noopener noreferrer">${text(ending.shareLabel || 'SHARE')}</a>
+        <a href="${share ? share.href : '#'}" data-act="share" target="_blank" rel="noopener noreferrer">${text(ending.shareLabel || 'SHARE')}</a>
         ${ending.shareCard === false ? '' : '<button type="button" data-act="card">SAVE SHARE CARD</button>'}
         ${exits.map((l) => `<a href="${text(l.url)}" target="_blank" rel="noopener noreferrer">${text(l.label || 'OPEN')}</a>`).join('')}
         <a href="studio.html">MAKE YOUR OWN</a>
@@ -1011,6 +1033,22 @@
 
     const cardBtn = wrap.querySelector('[data-act="card"]');
     if (cardBtn) cardBtn.addEventListener('click', () => saveShareCard(ending));
+
+    // 分享按钮：手机/新浏览器优先走系统分享面板，桌面回落 X 网页
+    const shareBtn = wrap.querySelector('[data-act="share"]');
+    if (shareBtn && navigator.share) {
+      shareBtn.addEventListener('click', (e) => {
+        const payload = {
+          title: brand.title || 'Prank Port',
+          text: (ending.title || 'WASTED') + ' — ' + (ending.subtitle || 'You have been pranked.'),
+          url: shareUrl,
+        };
+        e.preventDefault();
+        navigator.share(payload).catch(() => {
+          if (shareBtn.href && shareBtn.href !== '#') window.open(shareBtn.href, '_blank', 'noopener');
+        });
+      });
+    }
 
     // 结局页二维码：扫码即可把同一条梗发给朋友（?to= 直达会一起带过去）
     if (ending.shareQr !== false) {
@@ -1090,6 +1128,11 @@
       toast(muted ? '已静音' : '已开启声音');
       return;
     }
+    if (key === 'f' || key === 'F') {
+      const fs = $('#fullscreen-toggle');
+      if (fs) { e.preventDefault(); fs.click(); }
+      return;
+    }
     // 参考站：页脚两个快捷键 X / A
     const hint = key.toLowerCase();
     if ((hint === 'x' || hint === 'a') && footer && !footer.hidden) {
@@ -1103,6 +1146,110 @@
     }
   };
   document.addEventListener('keydown', onKey);
+
+  /* ---------------- 手柄（Gamepad API） ---------------- */
+  // 不用第三方库：A 确认 / B 返回 / 十字键与左摇杆导航，接上自动提示
+  const pressKey = (key, code) => {
+    document.dispatchEvent(new KeyboardEvent('keydown', { key, code: code || key, bubbles: true, cancelable: true }));
+  };
+  const initGamepad = () => {
+    if (!(navigator.getGamepads && CFG.options && CFG.options.gamepad !== false)) return;
+    const DEAD = 0.65;
+    const MAP = {
+      0: ['Enter', 'Enter'],        // A
+      1: ['Escape', 'Escape'],      // B
+      9: ['Enter', 'Enter'],        // Start
+      12: ['ArrowUp', 'ArrowUp'],   // 十字键上
+      13: ['ArrowDown', 'ArrowDown'],
+      14: ['ArrowLeft', 'ArrowLeft'],
+      15: ['ArrowRight', 'ArrowRight'],
+    };
+    const held = new Map();
+    let connected = false;
+    let raf = 0;
+    const pressed = (b) => !!(b && (typeof b === 'object' ? b.pressed || b.value > 0.5 : b));
+    const tick = () => {
+      raf = requestAnimationFrame(tick);
+      const pads = navigator.getGamepads() || [];
+      let pad = null;
+      for (let i = 0; i < pads.length; i += 1) { if (pads[i] && pads[i].connected) { pad = pads[i]; break; } }
+      if (!pad) {
+        if (connected) { connected = false; toast('手柄已断开'); }
+        return;
+      }
+      if (!connected) { connected = true; toast('手柄已连接'); cue('confirm', .5); }
+      const prev = held.get(pad.index) || {};
+      const now = {};
+      Object.keys(MAP).forEach((i) => { now[i] = pressed(pad.buttons[Number(i)]); });
+      const ax = pad.axes[0] || 0;
+      const ay = pad.axes[1] || 0;
+      if (Math.abs(ay) > DEAD) now[ay < 0 ? '12' : '13'] = true;
+      if (Math.abs(ax) > DEAD) now[ax < 0 ? '14' : '15'] = true;
+      Object.keys(now).forEach((i) => {
+        if (now[i] && !prev[i]) { pressKey(MAP[i][0], MAP[i][1]); }
+      });
+      held.set(pad.index, now);
+    };
+    raf = requestAnimationFrame(tick);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) { cancelAnimationFrame(raf); raf = 0; }
+      else if (!raf) raf = requestAnimationFrame(tick);
+    });
+  };
+  initGamepad();
+
+  /* ---------------- 快捷键表（? 键） ---------------- */
+  const HELP_ROWS = [
+    ['Enter / Space', '确认 · 开始 · 暂停/继续当前视频'],
+    ['Esc', '返回上一步 · 跳过当前整蛊内容'],
+    ['← / →', '设置页切换选项 · 拖动视频进度'],
+    ['M', '静音开关'],
+    ['X / A', '打开页脚分享 / 关注链接'],
+    ['F', '全屏切换'],
+    ['?', '打开这张快捷键表'],
+    ['手柄 A / B', '确认 / 返回（十字键或左摇杆导航）'],
+  ];
+  let helpBox = null;
+  const closeHelp = () => { if (helpBox) helpBox.hidden = true; };
+  const toggleHelp = () => {
+    if (!(CFG.options && CFG.options.helpKeys !== false)) return;
+    if (!helpBox) {
+      helpBox = document.createElement('div');
+      helpBox.id = 'key-help';
+      helpBox.hidden = true;
+      helpBox.setAttribute('role', 'dialog');
+      helpBox.setAttribute('aria-label', '快捷键');
+      helpBox.innerHTML = `
+        <div class="key-help-panel">
+          <div class="key-help-head">
+            <span>快捷键</span>
+            <span class="key-help-tip">按 ? 或 Esc 关闭</span>
+            <button type="button" class="key-help-close" data-close aria-label="关闭">✕</button>
+          </div>
+          <ul>
+            ${HELP_ROWS.map(([k, d]) => `<li><kbd>${k}</kbd><span>${d}</span></li>`).join('')}
+          </ul>
+        </div>`;
+      document.body.appendChild(helpBox);
+      helpBox.addEventListener('click', (e) => {
+        if (e.target === helpBox || e.target.closest('[data-close]')) closeHelp();
+      });
+    }
+    helpBox.hidden = !helpBox.hidden;
+    if (!helpBox.hidden) cue('tab', .5);
+  };
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== '?') return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    toggleHelp();
+  }, true);
+  document.addEventListener('keydown', (e) => {
+    if (!helpBox || helpBox.hidden) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    if (e.key === 'Escape' || e.key === '?') closeHelp();
+  }, true);
 
   const gradientHit = () => {
     // 移动端：整块封面可点，避免小屏按钮太小
