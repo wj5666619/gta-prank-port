@@ -4,7 +4,7 @@
 [![Pages](https://github.com/wj5666619/gta-prank-port/actions/workflows/pages.yml/badge.svg)](https://github.com/wj5666619/gta-prank-port/actions/workflows/pages.yml)
 [![Link check](https://github.com/wj5666619/gta-prank-port/actions/workflows/link-check.yml/badge.svg)](https://github.com/wj5666619/gta-prank-port/actions/workflows/link-check.yml)
 [![Smoke](https://github.com/wj5666619/gta-prank-port/actions/workflows/smoke.yml/badge.svg)](https://github.com/wj5666619/gta-prank-port/actions/workflows/smoke.yml)
-[![Version](https://img.shields.io/badge/version-1.2.0-informational?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.3.0-informational?style=flat-square)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/code-MIT-blue?style=flat-square)](LICENSE)
 [![Assets: CC0](https://img.shields.io/badge/assets-CC0-lightgrey?style=flat-square)](LICENSE-ASSETS.md)
 [![Telegram](https://img.shields.io/badge/Telegram-join-2CA5E0?style=flat-square&logo=telegram)](https://t.me/wj5666619gta)
@@ -22,7 +22,7 @@ A purely static, dependency-free, **zero-third-party-request** prank site templa
 | Live demo | https://www.enqwq.cc.cd/ (Cloudflare Pages, builds straight from `main`) |
 | About page | https://www.enqwq.cc.cd/about |
 | Repository | https://github.com/wj5666619/gta-prank-port |
-| Version | `v1.2.0` — see [`CHANGELOG.md`](CHANGELOG.md) and [Releases](https://github.com/wj5666619/gta-prank-port/releases) |
+| Version | `v1.3.0` — see [`CHANGELOG.md`](CHANGELOG.md) and [Releases](https://github.com/wj5666619/gta-prank-port/releases) |
 | Stack | plain HTML/CSS/JS — no framework, no package manager, no build step |
 | First screen | 231 KB raw (fonts inlined as base64, ~90 KB gzipped); footage is lazy-loaded, all media 10.9 MB |
 | Browsers | Chrome / Edge / Safari 15+ / Firefox 100+; landscape on iOS |
@@ -37,7 +37,7 @@ A purely static, dependency-free, **zero-third-party-request** prank site templa
 2. **Cover** — key art with a `PLAY PRANK` button and an "unaffiliated" disclaimer.
 3. **Cinema** — two self-hosted clips (15 s + first 39 s of the opening), then the seven-step setup dialog.
 4. **Setup** — navigation / type / subtitles / brightness / finish / legal / terms, keyboard-driven, results stored in `localStorage` only (they change nothing on screen; it is part of the act).
-5. **Prank** — your `prank.items`: `text` / `image` / `video` / `audio` / `embed` / `download` (built-in fake progress bar that stalls at 99.9%), each with an optional duration, caption and 404-safe fallback card.
+5. **Prank** — your `prank.items`: `text` / `image` / `video` / `audio` / `embed` / `download` / `queue` (built-in fake progress bar that stalls at 99.9%, or a queue that gets jumped), each with an optional duration, caption and 404-safe fallback card.
 6. **Ending** — `WASTED` (renameable), replay, share card export, and a locally generated QR code.
 
 ![ending](docs/shot-ending.jpg)
@@ -104,7 +104,7 @@ prank-port/
 | `loading.readyAt` | Progress % that unlocks Start | `36` |
 | `setup.enabled` / `remember` | Show the seven-step dialog / persist choices | `true` / `true` |
 | `prank.bgm` / `bgmVolume` | Optional music under the prank | empty / `0.8` |
-| `prank.items[]` | `text` / `image` / `video` / `audio` / `embed` / `download` + `duration`, `caption`, `loop`, `keepMuted`, `fallbackTitle` | one video + one card |
+| `prank.items[]` | `text` / `image` / `video` / `audio` / `embed` / `download` / `queue` + `duration`, `caption`, `loop`, `keepMuted`, `fallbackTitle` | one video + one card |
 | `ending.title` | Ending headline | `WASTED` |
 | `ending.links[]` | Extra buttons under the ending | empty |
 | `options.muted` / `prankControls` / `jokeBadge` / `shareQr` | Default mute, playback controls, corner badge, ending QR | `true` |
@@ -114,9 +114,11 @@ prank-port/
 
 Cues (`ready`, `confirm`, `whoosh`, `sting`, `glitch`, `tab`, `option`, `adjust`, `down`, `impact`, `up`, `tick`) map to the reference site's UI sounds; point `sound.files.confirm` at a WAV to replace the synthesised one.
 
+`download` needs no media: the bar climbs to `stallAt` (99.9% by default), freezes with `CONNECTION LOST`, `RETRY` replays it, then it advances after `duration`. `queue` starts at `start`, ticks down by `rate` per second and gets jumped back at `bumpAt` (62%) with `QUEUE REBUILT · PRIORITY PASS REQUIRED` — also no media.
+
 ### URL switches
 
-`?lite=1` skips the heavy loading/cover videos (auto under save-data) · `?motion=0` reduces motion · `?fast=1` speeds everything up · `?phase=loading|cover|cinema|menu|prank` jumps to a stage · `?to=2` starts at the 2nd prank item · `?preset=office|campus|couple` loads a copy preset · `?nosetup=1` skips the setup dialog · `?rotate=0` suppresses the portrait hint.
+`?lite=1` skips the heavy loading/cover videos (auto under save-data) · `?motion=0` reduces motion · `?mute=1` starts muted (`?mute=0` forces sound) · `?fast=1` speeds everything up · `?phase=loading|cover|cinema|menu|prank` jumps to a stage · `?to=2` starts at the 2nd prank item · `?preset=office|campus|couple` loads a copy preset · `?nosetup=1` skips the setup dialog · `?rotate=0` suppresses the portrait hint.
 
 ### Keyboard & gamepad
 
@@ -171,7 +173,7 @@ Please keep pranks harmless: no scare tactics, fraud, harassment, illegal conten
 | [`SECURITY.md`](SECURITY.md) | How to report vulnerabilities, known risks |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Issue / PR conventions and checklist |
 
-Repo settings already configured: description, homepage `https://www.enqwq.cc.cd/`, 14 topics, Discussions on, latest release `v1.2.0`. Social preview ships as `docs/social-preview.jpg` (1280×640) — upload it once under **Settings → Social preview**.
+Repo settings already configured: description, homepage `https://www.enqwq.cc.cd/`, 14 topics, Discussions on, latest release `v1.3.0`. Social preview ships as `docs/social-preview.jpg` (1280×640) — upload it once under **Settings → Social preview**.
 
 ## FAQ
 

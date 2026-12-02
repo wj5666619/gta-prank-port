@@ -220,6 +220,10 @@
   };
 
   let muted = readMuted();
+  // ?mute=1 直接静音开场（学校/办公室场景），?mute=0 反过来强制有声
+  const muteParam = params.get('mute');
+  if (muteParam === '1') muted = true;
+  else if (muteParam === '0') muted = false;
 
   const bgm = new Audio();
   bgm.loop = true;
@@ -769,6 +773,60 @@
       return node;
     }
 
+    // 排队中：位次缓慢减少，中途被“插队”弹回更后面，讽刺拉满，同样不需要素材
+    if (type === 'queue') {
+      const wrap = el('div', 'prank-text prank-queue');
+      if (item.title) wrap.appendChild(el('h2', null, text(item.title)));
+      if (item.body) wrap.appendChild(el('p', null, text(item.body)));
+      const start = Math.max(1, Number(item.start) || 1284004);
+      const fmt = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      const pos = el('div', 'q-pos');
+      const num = el('span', 'q-num', '#' + fmt(start));
+      const label = el('span', 'q-label', text(item.label || 'PLAYERS AHEAD'));
+      pos.appendChild(num);
+      pos.appendChild(label);
+      wrap.appendChild(pos);
+      const bar = el('div', 'q-bar');
+      bar.appendChild(el('i', 'q-fill'));
+      wrap.appendChild(bar);
+      const note = el('p', 'q-note');
+      wrap.appendChild(note);
+
+      const total = Math.max(2000, Number(item.duration || 14) * 1000);
+      const rate = Math.max(1, Number(item.rate) || 180);
+      const bumpAt = clamp(Number(item.bumpAt) || 62, 5, 95);
+      const bumpTo = Math.max(start, Number(item.bumpedTo) || Math.round(start * 1.55));
+      const noteBase = item.note || 'ESTIMATED WAIT';
+      const bumpedNote = item.bumpedNote || 'QUEUE REBUILT · PRIORITY PASS REQUIRED';
+      const t0 = Date.now();
+      let bumped = false;
+      let bumpedAt = 0;
+      const tick = () => {
+        if (!wrap.isConnected) return;
+        const p = Math.min(total, Date.now() - t0);
+        let n;
+        if (bumped) {
+          n = Math.max(1, bumpTo - rate * ((p - bumpedAt) / 1000));
+        } else {
+          n = Math.max(1, start - rate * (p / 1000));
+          if ((p / total) * 100 >= bumpAt) {
+            bumped = true;
+            bumpedAt = p;
+            n = Math.max(n, bumpTo);
+            wrap.classList.add('is-bumped');
+            cue('glitch', .5);
+          }
+        }
+        num.textContent = '#' + fmt(n);
+        const left = Math.max(0, total - p) / 1000;
+        note.textContent = (bumped ? bumpedNote : noteBase) + ' · ' + (left > 1 ? Math.ceil(left) + 's' : 'CHECKING SESSION');
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+      node.appendChild(wrap);
+      return node;
+    }
+
     const wrap = el('div', 'prank-text');
     if (item.title) wrap.appendChild(el('h2', null, text(item.title)));
     if (item.body) wrap.appendChild(el('p', null, text(item.body)));
@@ -887,7 +945,7 @@
     const vidNode = node.querySelector('video');
     if (vidNode) wireControls(node, vidNode);
 
-    const reveal = { text: 'tab', image: 'option', video: 'option', audio: 'adjust', embed: 'tab' };
+    const reveal = { text: 'tab', image: 'option', video: 'option', audio: 'adjust', embed: 'tab', download: 'adjust', queue: 'adjust' };
     if (index === 0) {
       cue('sting', .9);
       if (!REDUCED) after(110, () => cue('glitch', .7));
@@ -902,7 +960,7 @@
       if (p && p.then) p.then(() => { if (SFX) SFX.duck(8); }).catch(() => {});
     }
 
-    const dur = Number(item.duration) || (item.type === 'text' ? 3.5 : item.type === 'download' ? 12 : 5);
+    const dur = Number(item.duration) || (item.type === 'text' ? 3.5 : item.type === 'download' ? 12 : item.type === 'queue' ? 14 : 5);
     if (item.type === 'video' && !item.duration && media) {
       let settled = false;
       const advance = () => {
@@ -953,8 +1011,8 @@
       after(200, watch);
       return;
     }
-    // 假下载多停 1.2s，让「卡在 99.9%」这一帧被看见
-    const holdMs = item.type === 'download' ? 1200 : 0;
+    // 假下载/排队多停 1.2s，让「卡住/被插队」那一帧被看见
+    const holdMs = item.type === 'download' || item.type === 'queue' ? 1200 : 0;
     after(dur * 1000 + holdMs, () => { if (token === phaseToken) playItem(index + 1, token); });
   };
 
@@ -1266,6 +1324,30 @@
     });
   };
   initGamepad();
+
+  /* 切到后台自动暂停整蛊段媒体，回来只恢复被自动暂停的那些：
+     避免锁屏/开会时背景里继续放歌，也不覆盖观众自己按下的暂停 */
+  document.addEventListener('visibilitychange', () => {
+    if (!prankStage) return;
+    const media = Array.from(prankStage.querySelectorAll('video, audio'));
+    if (document.hidden) {
+      media.forEach((m) => {
+        if (m.paused) return;
+        m.dataset.autoPaused = '1';
+        m.pause();
+      });
+      return;
+    }
+    media.forEach((m) => {
+      if (m.dataset.autoPaused !== '1') return;
+      delete m.dataset.autoPaused;
+      if (!m.isConnected || !prank || prank.hidden) return;
+      const item = m.closest('.prank-item');
+      if (item && item.dataset.hold === '1') return;
+      const p = m.play();
+      if (p && p.catch) p.catch(() => {});
+    });
+  });
 
   /* ---------------- 快捷键表（? 键） ---------------- */
   const HELP_ROWS = [

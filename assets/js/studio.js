@@ -132,12 +132,12 @@
     </div>`;
 
   const TYPES = [
-    ['text', '文字卡'], ['image', '图片'], ['video', '视频'], ['audio', '音频'], ['embed', '网页嵌入'], ['download', '假下载'],
+    ['text', '文字卡'], ['image', '图片'], ['video', '视频'], ['audio', '音频'], ['embed', '网页嵌入'], ['download', '假下载'], ['queue', '排队中'],
   ];
 
   const rowItem = (item, i) => {
     const type = item.type || 'text';
-    const needSrc = type !== 'text' && type !== 'download';
+    const needSrc = !['text', 'download', 'queue'].includes(type);
     const canLoop = ['video', 'audio'].includes(type);
     return `
     <div class="row-item" data-list="items" data-i="${i}" data-type="${type}">
@@ -163,6 +163,9 @@
         <div class="field wide"><span>正文 / 说明</span><input data-key="body" value="${esc(item.body || '')}"></div>
         <div class="field"><span>角标字幕</span><input data-key="caption" value="${esc(item.caption || '')}" placeholder="图片/视频底部字幕"></div>
         ${type === 'download' ? `<div class="field"><span>卡在 %</span><input data-key="stallAt" data-kind="number" type="number" step="0.1" min="10" max="99.9" value="${item.stallAt || ''}" placeholder="99.9"></div>` : ''}
+        ${type === 'queue' ? `<div class="field"><span>起始位次</span><input data-key="start" data-kind="number" type="number" min="1" value="${item.start || ''}" placeholder="1284004"></div>
+        <div class="field"><span>每秒减少</span><input data-key="rate" data-kind="number" type="number" min="1" value="${item.rate || ''}" placeholder="180"></div>
+        <div class="field"><span>插队反弹 %</span><input data-key="bumpAt" data-kind="number" type="number" min="5" max="95" value="${item.bumpAt || ''}" placeholder="62"></div>` : ''}
       </div>
     </div>`;
   };
@@ -371,7 +374,7 @@
     const art = (state.prank.items || []);
     const total = Number(state.loading.duration || 0)
       + (state.cinema || []).reduce((n, c) => n + (Number(c.duration) || 0), 0)
-      + art.reduce((n, it) => n + (Number(it.duration) || (it.type === 'text' ? 3.5 : 5)), 0);
+      + art.reduce((n, it) => n + (Number(it.duration) || (it.type === 'text' ? 3.5 : it.type === 'queue' ? 14 : 5)), 0);
     const thumb = $('#cover-thumb');
     if (thumb) thumb.style.backgroundImage = state.cover && state.cover.art ? `url("${state.cover.art}")` : 'none';
     const summary = $('#summary');

@@ -2,6 +2,16 @@
 
 版本号遵循 [SemVer](https://semver.org/lang/zh-CN/)；只发静态站点，所以打 tag 即视为一次发布。
 
+## [1.3.0] — 2026-12-02
+
+再加一个零素材玩法，并把“安静地整蛊”补齐。
+
+- **新类型 `queue`**：位次从 `start` 往下走，到 `bumpAt` 时被插队弹回 1.55 倍，配 `QUEUE REBUILT · PRIORITY PASS REQUIRED`；`rate / bumpedTo / bumpedNote` 可调，Studio 类型下拉已加「排队中」。
+- **`?mute=1`**：静音开场（`?mute=0` 强制有声），不改本机记住的静音状态，适合教室和办公室。
+- **切后台自动暂停**：`visibilitychange` 时暂停整蛊段里正在播的视频/音频，回来只恢复被自动暂停的，不覆盖观众手动按的暂停。
+- 版本号升 `20261202e`，Service Worker 缓存名升 `prank-port-v7`。
+- Smoke 增加排队类型与 `?mute=1` 断言。
+
 ## [1.2.0] — 2026-12-02
 
 整蛊段新增一个不用素材的玩法，补上弱网与无障碍降级，分享卡可换配色。
